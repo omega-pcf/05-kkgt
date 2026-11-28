@@ -1,6 +1,6 @@
-"""figuras_v134.py: el código de generación de las cinco figuras de
-«One object instead of a choice of vacuum to put the observer in de Sitter space» (kk_golden_throat_v134.tex),
-extraído de reproduce_v134.py; lo dibujado y lo comprobado no cambia.
+"""figuras_v201.py: el código de generación de las cinco figuras de
+«One object instead of a choice of vacuum to put the observer in de Sitter space» (kk_golden_throat_v201.tex),
+extraído de reproduce_v201.py; lo dibujado y lo comprobado no cambia.
 
   Figura 1  fig_background.pdf       sección 44  (§2, Background)
   Figura 2  fig_mobius_throat.pdf    sección 13  (§11.1, las dos familias recíprocas)
@@ -8,31 +8,20 @@ extraído de reproduce_v134.py; lo dibujado y lo comprobado no cambia.
   Figura 4  fig_throat_tiling.pdf    sección 39  (el throat con el teselado de Fibonacci)
   Figura 5  fig_tilings_strip.pdf    sección 41  (cinco teselados regulares frente a los niveles)
 
-Uso:  python3 figuras_v134.py          las cinco
-      python3 figuras_v134.py 1 4      solo esas figuras (numeración del artículo)
+Uso:  python3 figuras_v201.py          las cinco
+      python3 figuras_v201.py 1 4      solo esas figuras (numeración del artículo)
 Cada sección comprueba numéricamente lo que dibuja (assert) antes de guardar el PDF.
 Python 3.13, NumPy, SciPy, Matplotlib.
 """
-# ── Module-level imports (SPEC-002 §1.4: no in-function imports) ──────────
-import itertools
-import math
 import sys
-from decimal import Decimal, getcontext
-
-import matplotlib
-import numpy as np
-
-matplotlib.use("Agg")  # headless pipeline: never open a window
-import matplotlib.pyplot as plt  # noqa: E402  (after the Agg pin)
-from matplotlib.lines import Line2D
-from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 
 
 # ======================================================================
 # Figura 3 (sección 10): granularidad
 # ======================================================================
-def generate_fig_granularity() -> None:
+def seccion_10():
     """Granularidad: niveles enteros, diádicos y áureos; fase de la línea de mundo."""
+    import numpy as np
     phi=(1+5**.5)/2; lp=np.log(phi)
     def gaps(x):
         x=np.sort(np.r_[0,np.mod(x,1),1]); g=np.diff(x); g=g[g>1e-12]; return g
@@ -51,6 +40,7 @@ def generate_fig_granularity() -> None:
     print("N <= 5000 con razon distinta de phi^2:", exc, "(N+1, las marcas con el origen, es de Fibonacci: dos longitudes, razon phi)")
 
     # ---------- figura: granularidad, sin color ----------
+    import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
     fig, ax = plt.subplots(1, 3, figsize=(10, 3.3), gridspec_kw=dict(width_ratios=[1.3, 1.3, 1]))
     for i, k in enumerate([1, 2, 3, 4, 5]):
         y = -i
@@ -78,16 +68,27 @@ def generate_fig_granularity() -> None:
 # ======================================================================
 # Figura 2 (sección 13): las dos familias recíprocas
 # ======================================================================
-def generate_fig_mobius_throat() -> None:
+def seccion_13():
     """Figura 2 exacta: en cada nivel sigma = 12..18,
      izquierda: el anillo de la garganta, radio proporcional a z(sigma) = phi^sigma (normalizado phi^(sigma-18));
      derecha: la fibra de Möbius sobre su propio lazo, el periodo de media vuelta tau(sigma) = M phi^-sigma
      (radio normalizado phi^-(sigma-12)), con media vuelta por vuelta (epsilon(sigma) tau(sigma) = pi,
      closure_each_level) y semiancho 1/2 del radio de su lazo (|Omega| = 1/2, convención de dibujo de B1).
      El producto de los dos radios es constante, phi^-6: z tau = M."""
+    import numpy as np, matplotlib
+    matplotlib.use("Agg"); import matplotlib.pyplot as plt
     phi=(1+5**.5)/2; lev=np.arange(12,19); tt=np.linspace(0,2*np.pi,400)
     rz=lambda s: phi**(s-18); rt=lambda s: phi**(-(s-12))
     for s in lev: assert abs(rz(s)*rt(s)-phi**-6)<1e-12          # z*tau constante
+    # La banda que barre el diametro real de la fibra: el diametro gira u/2 en el lazo (fase pi por vuelta).
+    #   -1 tiene det +1 en C = R^2 (rotacion del circulo |v| = 1/2) y det -1 en la recta (reflexion del diametro).
+    assert np.linalg.det(-np.eye(2)) > 0 and np.linalg.det(-np.eye(1)) < 0
+    def Xb(u, w): return np.array([(1+w*np.cos(u/2))*np.cos(u), (1+w*np.cos(u/2))*np.sin(u), w*np.sin(u/2)])
+    def nb(u, e=1e-6):
+        n = np.cross((Xb(u+e,0)-Xb(u-e,0))/(2*e), (Xb(u,e)-Xb(u,-e))/(2*e)); return n/np.linalg.norm(n)
+    assert np.allclose(Xb(2*np.pi, 0.3), Xb(0, -0.3))          # el diametro vuelve invertido: x -> -x
+    assert abs(nb(0) @ nb(2*np.pi) + 1) < 1e-9                  # la normal vuelve con el signo opuesto: una cara
+    print("banda del diametro: n(0).n(2pi) =", round(float(nb(0) @ nb(2*np.pi)), 6), "-> Mobius, de una cara")
     K=dict(color="k", lw=0.4)
     fig=plt.figure(figsize=(8.6,5.0))
     def clean(ax,lim):
@@ -117,11 +118,13 @@ def generate_fig_mobius_throat() -> None:
 # ======================================================================
 # Figura 4 (sección 39): el throat con el teselado de Fibonacci
 # ======================================================================
-def generate_fig_throat_tiling() -> None:
+def seccion_39():
     """La seccion del throat es la cuspide; cada anillo se cubre con tejas largas (A) y cortas (B) por la
     sustitucion A->AB, B->A, con semilla AAB en sigma=0. Antes de dibujar se comprueba: las fronteras de
     un anillo continuan en el siguiente, y S = pi(A/phi^2 + B/phi^3) en cada nivel. La inclinacion de la
     vista, el reparto de los puntos y la escala de los lazos son convenciones del dibujo."""
+    import numpy as np, math
+    import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
     phi=(1+5**.5)/2; L=math.log(phi); LEV=list(range(7))
     # ---- teselado: palabra de cada anillo (A larga, B corta), semilla AAB en sigma=0
     words=["AAB"]
@@ -185,10 +188,11 @@ def generate_fig_throat_tiling() -> None:
 # ======================================================================
 # Figura 5 (sección 41): cinco teselados regulares frente a los niveles
 # ======================================================================
-def generate_fig_tilings_strip() -> None:
+def seccion_41():
     """Cinco teselados {p,q} de discos de radio arcsinh phi^sigma, centros exactos (reflejados con los
     vertices): teselas dentro de cada disco, tangencias del borde de un nivel con aristas, y por que una
     cuenta no sigue a phi: las razones de Fibonacci se acercan a phi como 1/(sqrt5 q^2) y no mas."""
+    import math, numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
     phi=(1+5**.5)/2
     def circ(a,b):
         A=np.array([[2*a.real,2*a.imag],[2*b.real,2*b.imag]]); c=complex(*np.linalg.solve(A,[abs(a)**2+1,abs(b)**2+1]))
@@ -298,7 +302,7 @@ def generate_fig_tilings_strip() -> None:
         seen|=nxt; lay.append(nxt)
     nl=[len(x) for x in lay]; assert nl==[1,15,45,120,315,825,2160], nl
     print("  {3,7} por vertices compartidos:",nl,"-> phi^2; por aristas ~1.6")
-    getcontext().prec=80
+    from decimal import Decimal, getcontext; getcontext().prec=80
     def hconst(X,N=60):
         h0,h1,k0,k1=0,1,1,0; y=X; out=[]
         for i_ in range(N):
@@ -320,9 +324,12 @@ def generate_fig_tilings_strip() -> None:
     print("  crecimiento por capa (aristas):",{k:round(v,3) for k,v in gr.items()},"; {5,4}: cosh e = phi; {6,10}: sinh r = phi; {5,4} con qubits:",round(c54*math.log(2),4),"S")
 
 
-def generate_fig_background() -> None:
+def seccion_44():
     """Figura del Background (fig:background): el toro y la tercera dirección; de la diagonal a la cara;
     cada dimensión desde la siguiente; los anillos del throat teselados. Cada enunciado dibujado se comprueba."""
+    import numpy as np, math, itertools, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    from mpl_toolkits.mplot3d.art3d import Poly3DCollection
     plt.rcParams.update({"font.family":"serif","mathtext.fontset":"cm","font.size":12})
     phi=(1+5**.5)/2; pb=(1-5**.5)/2; L=math.log(phi); M=6*3**.5*math.pi/L
     INK="#333333"; RED="#c0392b"; BLU="#2f6db3"; GOLD="#c99a2e"; GRN="#2e8b57"; TEAL="#5aa6a6"; VIO="#7b4fa0"
@@ -360,7 +367,7 @@ def generate_fig_background() -> None:
         ax.plot([v.real]*2,[v.imag]*2,[-1.2,phi*v.imag],color=col,lw=.7,ls=":"); ax.text(v.real*1.5,v.imag*1.5,phi*v.imag,nm,color=col,fontsize=24,weight="bold")
     ax.view_init(elev=18,azim=-125); ax.set_box_aspect((1,1,1.4)); ax.set_axis_off()
     head(X3[1],0.955,"(b)")
-    ax=fig.add_axes([0.70,0.80,0.26,0.15]); ax.set_aspect("equal"); ax.axis("off")
+    ax=fig.add_axes([0.70,0.80,0.26,0.132]); ax.set_aspect("equal"); ax.axis("off")
     sq=R/2**.5
     for i in range(-3,4): ax.plot([i*sq]*2,[-3*sq,3*sq],color="#9fd6d6",lw=.5); ax.plot([-3*sq,3*sq],[i*sq]*2,color="#9fd6d6",lw=.5)
     ax.plot(R*np.cos(t),R*np.sin(t),"--",color="0.5",lw=.9)
@@ -411,7 +418,7 @@ def generate_fig_background() -> None:
     sep(0.5900)
 
     # ======== fila 3: el cubo que gira
-    ax=fig.add_axes([0.05,0.3950,0.26,0.135])
+    ax=fig.add_axes([0.05,0.3950,0.26,0.125])
     pts=[(a,b) for a in range(-12,13) for b in range(-9,10)]
     X1=np.array([a+b*phi for a,b in pts]); X2=np.array([a+b*pb for a,b in pts])
     k=(abs(X1)<12)&(abs(X2)<4); ax.plot(X1[k],X2[k],".",color="0.65",ms=3)
@@ -488,7 +495,7 @@ def generate_fig_background() -> None:
         axH.text(-0.03,yrow(s_)+.27,f"$\\sigma={s_}$",ha="right",va="center",fontsize=20,color="0.25")
         axH.text(1.03,yrow(s_)+.27,f"{A_+B_} = {A_}+{B_}",ha="left",va="center",fontsize=18,color="0.3")
     axH.set_xlim(-0.16,1.3); axH.set_ylim(-0.2,NL-0.3)
-    head(0.17,0.322,"(h)")
+    head(0.19,0.322,"(h)")
     # (i) el throat, niveles 0..6, con las tejas largas sombreadas en la cara frontal
     axG=fig.add_axes([0.40,0.085,0.57,0.21]); axG.set_axis_off()
     def hgt(r): return np.arccosh(1/r)-np.sqrt(1-r*r)
@@ -516,7 +523,7 @@ def generate_fig_background() -> None:
         axG.text(xs_,-1.16,f"{s_}",ha="center",fontsize=22,color="0.25")
     axG.text(Lh/2,-1.36,"level $\\sigma$",ha="center",fontsize=22,color="0.4")
     axG.set_xlim(-0.05,Lh+0.3); axG.set_ylim(-1.42,1.12)
-    head(0.685,0.322,"(i)")
+    head(0.62,0.322,"(i)")
     fig.canvas.draw()
     FH=lambda xy: fig.transFigure.inverted().transform(axH.transData.transform(xy))
     FG=lambda xy: fig.transFigure.inverted().transform(axG.transData.transform(xy))
@@ -529,11 +536,11 @@ def generate_fig_background() -> None:
 
 
 # número de figura del artículo -> (sección de reproduce_v134.py, función, nombre)
-FIGURAS = {1: (44, generate_fig_background, "fig_background.pdf"),
-           2: (13, generate_fig_mobius_throat, "fig_mobius_throat.pdf"),
-           3: (10, generate_fig_granularity, "fig_granularity.pdf"),
-           4: (39, generate_fig_throat_tiling, "fig_throat_tiling.pdf"),
-           5: (41, generate_fig_tilings_strip, "fig_tilings_strip.pdf")}
+FIGURAS = {1: (44, seccion_44, "fig_background.pdf"),
+           2: (13, seccion_13, "fig_mobius_throat.pdf"),
+           3: (10, seccion_10, "fig_granularity.pdf"),
+           4: (39, seccion_39, "fig_throat_tiling.pdf"),
+           5: (41, seccion_41, "fig_tilings_strip.pdf")}
 
 if __name__ == "__main__":
     pedir = {int(a) for a in sys.argv[1:]} or set(FIGURAS)

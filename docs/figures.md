@@ -10,11 +10,13 @@
 
 `pnpm run figures` (alias of `pnpm run generate:figures`) runs
 `scripts/figures/main.py`, which registers the
-author's five generators (`scripts/figures/figuras_v134.py`, shipped with the
-v134 round; entry points `generate_fig_*`, SPEC-002 §1.4) and redirects their
+author's five generators (`scripts/figures/figuras_v201.py`, shipped with the
+v201 round and taking the place of the v134/v138 line; registered as the
+`generate_fig_*` entry points by `scripts/figures/generators/v201.py`) and
+redirects their
 `savefig` into `images/`. The author's drawing code is
-left alone except for `generate_fig_background` (figure 1, then named
-`seccion_44`), which was adapted in place —
+left alone except for `seccion_44` (figure 1), which was re-adapted in place
+when the v201 generator arrived (the author's round re-embedded the prose):
 that adaptation is a repository-tied incident and is recorded in
 [FIG-001](reports/20261116_FIG-001_figure_1_deembed.md), not here; every other
 setting below lives in our layer (`scripts/figures/generators/rc.py`).
@@ -76,7 +78,7 @@ pdftotext images/fig_granularity.pdf -     # reads {nφ}, σ, φ², …
 
 The PDFs shipped in the author's `articulo9_v134.zip` were produced on his
 machine with **matplotlib 3.11.2**, plain text resolved to **Inter** (his
-`matplotlibrc`, not the code — `figuras_v134.py` sets no font), and a
+`matplotlibrc`, not the code — `figuras_v201.py` sets no font), and a
 `/CreationDate` of his wall clock. Regenerating byte-identically would require
 reproducing his clock and his font configuration, which is not possible, so the
 committed `images/` are regenerated once with the settings above and then stay
