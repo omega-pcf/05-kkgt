@@ -1,4 +1,4 @@
-"""Sections 1-26 of ``reproduce_v201.py``, as tests of the note.
+"""Sections 1-26 of the v201 round's script, as tests of the note.
 
 This module ports the claims of the round-v201 script's first twenty-six
 sections that the suite did not yet check.  It does not re-test what

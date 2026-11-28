@@ -1,6 +1,7 @@
 """Sections 27-52 of the incoming round v201: what the suite did not yet check.
 
-The port of ``reproduce_v201.py`` is split in two files.  Sections 1-26 live
+The port of the round's script (folded into the suite and dropped, as the
+family does) is split in two files.  Sections 1-26 live
 in ``test_v201_sections_a.py``; this module carries 27-52.  The suite
 already covers most of 27-47 in the per-section modules (``test_sections_17_28``
 through ``test_sections_47``); those claims are *not* duplicated here, and
