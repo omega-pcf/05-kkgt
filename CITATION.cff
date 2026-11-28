@@ -3606,3 +3606,565 @@ references:
     publisher:
       name: John Wiley & Sons
     type: book
+  - authors:
+      - family-names: Arkani-Hamed
+        given-names: N.
+      - family-names: Bai
+        given-names: Y.
+      - family-names: Lam
+        given-names: T.
+    doi: 10.1007/JHEP11(2017)039
+    identifiers:
+      - type: doi
+        value: 10.1007/JHEP11(2017)039
+      - type: url
+        value: https://doi.org/10.1007/JHEP11(2017)039
+    title: Positive geometries and canonical forms
+    url: https://doi.org/10.1007/JHEP11(2017)039
+    date-published: 2017-01-01
+    year: 2017
+    issue: "11"
+    journal: Journal of High Energy Physics
+    start: "39"
+    type: article
+    volume: "2017"
+  - authors:
+      - family-names: Arkani-Hamed
+        given-names: N.
+      - family-names: Trnka
+        given-names: J.
+    doi: 10.1007/JHEP10(2014)030
+    identifiers:
+      - type: doi
+        value: 10.1007/JHEP10(2014)030
+      - type: url
+        value: https://doi.org/10.1007/JHEP10(2014)030
+    title: The amplituhedron
+    url: https://doi.org/10.1007/JHEP10(2014)030
+    date-published: 2014-01-01
+    year: 2014
+    issue: "10"
+    journal: Journal of High Energy Physics
+    start: "30"
+    type: article
+    volume: "2014"
+  - authors:
+      - family-names: Al-Amoudi
+        given-names: I.
+      - family-names: O'Mahoney
+        given-names: J.
+    title: "Ontology: philosophical discussions and implications for organization
+      studies"
+    date-published: 2015-01-01
+    year: 2015
+    editors:
+      - family-names: Greenwood
+        given-names: M.
+      - family-names: Mir
+        given-names: R.
+      - family-names: Willmott
+        given-names: H.
+    journal: Routledge Companion to Philosophy in Organization Studies
+    notes: Routledge Companions in Business, Management and Accounting; no DOI in
+      Crossref for the chapter itself
+    publisher:
+      name: Routledge
+    start: "15"
+    end: "32"
+    type: generic
+  - authors:
+      - name: ATLAS Collaboration
+    doi: 10.1140/epjc/s10052-021-09013-y
+    identifiers:
+      - type: doi
+        value: 10.1140/epjc/s10052-021-09013-y
+      - type: url
+        value: https://doi.org/10.1140/epjc/s10052-021-09013-y
+    title: Search for heavy resonances decaying into a pair of Z bosons in the
+      four-lepton and the two-lepton-two-neutrino final states using 139
+      fb⁻<sup>1</sup> of proton–proton collisions at √s = 13 TeV with the ATLAS
+      detector
+    url: https://doi.org/10.1140/epjc/s10052-021-09013-y
+    date-published: 2021-01-01
+    year: 2021
+    issue: "4"
+    journal: The European Physical Journal C
+    notes: published title gives the two final states in symbols (four charged
+      leptons, and two charged leptons plus a neutrino--antineutrino pair); the
+      superscript and combining marks are not carried by the BibLaTeX pipeline,
+      so they are spelled out here
+    start: "332"
+    type: article
+    volume: "81"
+  - authors:
+      - family-names: Bohigas
+        given-names: O.
+      - family-names: Giannoni
+        given-names: M.-J.
+      - family-names: Schmit
+        given-names: C.
+    doi: 10.1103/PhysRevLett.52.1
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevLett.52.1
+      - type: url
+        value: https://doi.org/10.1103/PhysRevLett.52.1
+    title: Characterization of chaotic quantum spectra and universality of level
+      fluctuation laws
+    url: https://doi.org/10.1103/PhysRevLett.52.1
+    date-published: 1984-01-01
+    year: 1984
+    issue: "1"
+    journal: Physical Review Letters
+    start: "1"
+    end: "4"
+    type: article
+    volume: "52"
+  - authors:
+      - family-names: Banks
+        given-names: T.
+    doi: 10.3389/fphy.2020.00111
+    identifiers:
+      - type: doi
+        value: 10.3389/fphy.2020.00111
+      - type: url
+        value: https://doi.org/10.3389/fphy.2020.00111
+    title: Holographic space-time and quantum information
+    url: https://doi.org/10.3389/fphy.2020.00111
+    date-published: 2020-01-01
+    year: 2020
+    journal: Frontiers in Physics
+    notes: arXiv:2001.08205
+    start: "111"
+    type: article
+    volume: "8"
+  - authors:
+      - family-names: Consoli
+        given-names: M.
+      - family-names: Cosmai
+        given-names: L.
+      - family-names: Fabbri
+        given-names: F.
+      - family-names: Rupp
+        given-names: G.
+    doi: 10.48550/arXiv.2501.03708
+    identifiers:
+      - type: doi
+        value: 10.48550/arXiv.2501.03708
+      - type: url
+        value: https://arxiv.org/abs/2501.03708
+    title: Additional evidence of a new 690 GeV scalar resonance
+    url: https://arxiv.org/abs/2501.03708
+    date-published: 2025-01-01
+    year: 2025
+    notes: arXiv:2501.03708
+    type: historical-work
+  - authors:
+      - name: CMS Collaboration
+    identifiers:
+      - type: url
+        value: https://cms-results.web.cern.ch/cms-results/public-results/preliminary-results/HIG-20-016/index.html
+    title: Search for high mass resonances decaying into W+W− in the dileptonic
+      final state with 138 fb⁻<sup>1</sup> of proton–proton collisions at √s =
+      13 TeV
+    url: https://cms-results.web.cern.ch/cms-results/public-results/preliminary-results/HIG-20-016/index.html
+    date-published: 2020-01-01
+    year: 2020
+    journal: CMS Physics Analysis Summary
+    notes: CMS-PAS-HIG-20-016; as quoted in KLMR22
+    type: report
+  - authors:
+      - name: CMS Collaboration
+    doi: 10.48550/arXiv.2605.26462
+    identifiers:
+      - type: doi
+        value: 10.48550/arXiv.2605.26462
+      - type: url
+        value: https://arxiv.org/abs/2605.26462
+    title: Search for a new heavy scalar resonance decaying to a pair of Z bosons in
+      the four-lepton final state in proton-proton collisions at √s = 13 TeV
+    url: https://arxiv.org/abs/2605.26462
+    date-published: 2026-01-01
+    year: 2026
+    notes: arXiv:2605.26462
+    type: historical-work
+  - authors:
+      - family-names: Chen
+        given-names: Y.
+      - family-names: Stanford
+        given-names: D.
+      - family-names: Tang
+        given-names: H.
+      - family-names: Yang
+        given-names: Z.
+    doi: 10.1007/JHEP05(2026)068
+    identifiers:
+      - type: doi
+        value: 10.1007/JHEP05(2026)068
+      - type: url
+        value: https://doi.org/10.1007/JHEP05(2026)068
+    title: On the phase of the de Sitter density of states
+    url: https://doi.org/10.1007/JHEP05(2026)068
+    date-published: 2026-01-01
+    year: 2026
+    issue: "5"
+    journal: Journal of High Energy Physics
+    notes: arXiv:2511.01400
+    start: "68"
+    type: article
+    volume: "2026"
+  - authors:
+      - family-names: Davoudiasl
+        given-names: H.
+      - family-names: Hewett
+        given-names: J. L.
+      - family-names: Rizzo
+        given-names: T. G.
+    doi: 10.1088/1126-6708/2003/08/034
+    identifiers:
+      - type: doi
+        value: 10.1088/1126-6708/2003/08/034
+      - type: url
+        value: https://doi.org/10.1088/1126-6708/2003/08/034
+    title: Brane localized curvature for warped gravitons
+    url: https://doi.org/10.1088/1126-6708/2003/08/034
+    date-published: 2003-01-01
+    year: 2003
+    issue: "8"
+    journal: Journal of High Energy Physics
+    start: "034"
+    type: article
+    volume: "2003"
+  - authors:
+      - family-names: Dettmann
+        given-names: C. P.
+      - family-names: Taylor-West
+        given-names: L.
+    doi: 10.1080/17459737.2023.2234126
+    identifiers:
+      - type: doi
+        value: 10.1080/17459737.2023.2234126
+      - type: url
+        value: https://doi.org/10.1080/17459737.2023.2234126
+    title: Algebraic tunings
+    url: https://doi.org/10.1080/17459737.2023.2234126
+    date-published: 2024-01-01
+    year: 2024
+    issue: "2"
+    journal: Journal of Mathematics and Music
+    notes: published online 2023; issue year 2024
+    start: "203"
+    end: "216"
+    type: article
+    volume: "18"
+  - authors:
+      - family-names: Dawson
+        given-names: S.
+    doi: 10.1016/0550-3213(85)90038-0
+    identifiers:
+      - type: doi
+        value: 10.1016/0550-3213(85)90038-0
+      - type: url
+        value: https://doi.org/10.1016/0550-3213(85)90038-0
+    title: The effective W approximation
+    url: https://doi.org/10.1016/0550-3213(85)90038-0
+    date-published: 1985-01-01
+    year: 1985
+    issue: "1"
+    journal: Nuclear Physics B
+    start: "42"
+    end: "60"
+    type: article
+    volume: "249"
+  - authors:
+      - family-names: Descartes
+        given-names: R.
+    title: Discours de la méthode pour bien conduire sa raison, et chercher la
+      vérité dans les sciences
+    date-published: 1637-01-01
+    year: 1637
+    notes: first edition; no DOI
+    publisher:
+      name: Ian Maire
+    type: book
+  - authors:
+      - family-names: Dyson
+        given-names: F. J.
+    doi: 10.1063/1.1703863
+    identifiers:
+      - type: doi
+        value: 10.1063/1.1703863
+      - type: url
+        value: https://doi.org/10.1063/1.1703863
+    title: The threefold way. Algebraic structure of symmetry groups and ensembles
+      in quantum mechanics
+    url: https://doi.org/10.1063/1.1703863
+    date-published: 1962-01-01
+    year: 1962
+    issue: "6"
+    journal: Journal of Mathematical Physics
+    start: "1199"
+    end: "1215"
+    type: article
+    volume: "3"
+  - authors:
+      - family-names: Freund
+        given-names: P. G. O.
+      - family-names: Witten
+        given-names: E.
+    doi: 10.1016/0370-2693(87)91357-8
+    identifiers:
+      - type: doi
+        value: 10.1016/0370-2693(87)91357-8
+      - type: url
+        value: https://doi.org/10.1016/0370-2693(87)91357-8
+    title: Adelic string amplitudes
+    url: https://doi.org/10.1016/0370-2693(87)91357-8
+    date-published: 1987-01-01
+    year: 1987
+    issue: "2"
+    journal: Physics Letters B
+    start: "191"
+    end: "194"
+    type: article
+    volume: "199"
+  - authors:
+      - family-names: Hung
+        given-names: L.-Y.
+      - family-names: Li
+        given-names: W.
+      - family-names: Melby-Thompson
+        given-names: C. M.
+    doi: 10.1007/JHEP04(2019)170
+    identifiers:
+      - type: doi
+        value: 10.1007/JHEP04(2019)170
+      - type: url
+        value: https://doi.org/10.1007/JHEP04(2019)170
+    title: p-adic CFT is a holographic tensor network
+    url: https://doi.org/10.1007/JHEP04(2019)170
+    date-published: 2019-01-01
+    year: 2019
+    issue: "4"
+    journal: Journal of High Energy Physics
+    start: "170"
+    type: article
+    volume: "2019"
+  - authors:
+      - family-names: Harlow
+        given-names: D.
+      - family-names: Shenker
+        given-names: S. H.
+      - family-names: Stanford
+        given-names: D.
+      - family-names: Susskind
+        given-names: L.
+    doi: 10.1103/PhysRevD.85.063516
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevD.85.063516
+      - type: url
+        value: https://doi.org/10.1103/PhysRevD.85.063516
+    title: "Tree-like structure of eternal inflation: a solvable model"
+    url: https://doi.org/10.1103/PhysRevD.85.063516
+    date-published: 2012-01-01
+    year: 2012
+    issue: "6"
+    journal: Physical Review D
+    start: "063516"
+    type: article
+    volume: "85"
+  - authors:
+      - family-names: Kundu
+        given-names: A.
+      - family-names: Le Yaouanc
+        given-names: A.
+      - family-names: Mondal
+        given-names: P.
+      - family-names: Richard
+        given-names: F.
+    doi: 10.48550/arXiv.2211.11723
+    identifiers:
+      - type: doi
+        value: 10.48550/arXiv.2211.11723
+      - type: url
+        value: https://arxiv.org/abs/2211.11723
+    title: Searches for scalars at LHC and interpretation of the findings
+    url: https://arxiv.org/abs/2211.11723
+    date-published: 2022-01-01
+    year: 2022
+    notes: arXiv:2211.11723
+    type: historical-work
+  - authors:
+      - family-names: Kodama
+        given-names: Y.
+      - family-names: Williams
+        given-names: L.
+    doi: 10.1007/s00222-014-0506-3
+    identifiers:
+      - type: doi
+        value: 10.1007/s00222-014-0506-3
+      - type: url
+        value: https://doi.org/10.1007/s00222-014-0506-3
+    title: KP solitons and total positivity for the Grassmannian
+    url: https://doi.org/10.1007/s00222-014-0506-3
+    date-published: 2014-01-01
+    year: 2014
+    issue: "3"
+    journal: Inventiones mathematicae
+    start: "637"
+    end: "699"
+    type: article
+    volume: "198"
+  - authors:
+      - family-names: Lenz
+        given-names: F.
+    doi: 10.1103/PhysRev.82.554.2
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRev.82.554.2
+      - type: url
+        value: https://doi.org/10.1103/PhysRev.82.554.2
+    title: The ratio of proton and electron masses
+    url: https://doi.org/10.1103/PhysRev.82.554.2
+    date-published: 1951-01-01
+    year: 1951
+    issue: "4"
+    journal: Physical Review
+    start: "554"
+    type: article
+    volume: "82"
+  - authors:
+      - family-names: Lindström
+        given-names: P.
+    doi: 10.1111/j.1755-2567.1969.tb00356.x
+    identifiers:
+      - type: doi
+        value: 10.1111/j.1755-2567.1969.tb00356.x
+      - type: url
+        value: https://doi.org/10.1111/j.1755-2567.1969.tb00356.x
+    title: On extensions of elementary logic
+    url: https://doi.org/10.1111/j.1755-2567.1969.tb00356.x
+    date-published: 1969-01-01
+    year: 1969
+    issue: "1"
+    journal: Theoria
+    start: "1"
+    end: "11"
+    type: article
+    volume: "35"
+  - authors:
+      - family-names: Moss
+        given-names: F. C.
+      - family-names: Neuwirth
+        given-names: M.
+      - family-names: Rohrmeier
+        given-names: M.
+    doi: 10.1080/17459737.2022.2044927
+    identifiers:
+      - type: doi
+        value: 10.1080/17459737.2022.2044927
+      - type: url
+        value: https://doi.org/10.1080/17459737.2022.2044927
+    title: The line of fifths and the co-evolution of tonal pitch-classes
+    url: https://doi.org/10.1080/17459737.2022.2044927
+    date-published: 2023-01-01
+    year: 2023
+    issue: "2"
+    journal: Journal of Mathematics and Music
+    notes: published online 2022; issue year 2023
+    start: "173"
+    end: "197"
+    type: article
+    volume: "17"
+  - authors:
+      - name: R. D. Ball et al.
+    doi: 10.1016/j.nuclphysb.2013.10.010
+    identifiers:
+      - type: doi
+        value: 10.1016/j.nuclphysb.2013.10.010
+      - type: url
+        value: https://doi.org/10.1016/j.nuclphysb.2013.10.010
+    title: Parton distributions with QED corrections
+    url: https://doi.org/10.1016/j.nuclphysb.2013.10.010
+    date-published: 2013-01-01
+    year: 2013
+    issue: "2"
+    journal: Nuclear Physics B
+    notes: NNPDF Collaboration; the set NNPDF23_lo_as_0130_qed
+    start: "290"
+    end: "320"
+    type: article
+    volume: "877"
+  - authors:
+      - family-names: Page
+        given-names: D. N.
+    doi: 10.1103/PhysRevLett.71.1291
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevLett.71.1291
+      - type: url
+        value: https://doi.org/10.1103/PhysRevLett.71.1291
+    title: Average entropy of a subsystem
+    url: https://doi.org/10.1103/PhysRevLett.71.1291
+    date-published: 1993-01-01
+    year: 1993
+    issue: "9"
+    journal: Physical Review Letters
+    start: "1291"
+    end: "1294"
+    type: article
+    volume: "71"
+  - authors:
+      - family-names: Postnikov
+        given-names: A.
+    doi: 10.48550/arXiv.math/0609764
+    identifiers:
+      - type: doi
+        value: 10.48550/arXiv.math/0609764
+      - type: url
+        value: https://arxiv.org/abs/math/0609764
+    title: Total positivity, Grassmannians, and networks
+    url: https://arxiv.org/abs/math/0609764
+    date-published: 2006-01-01
+    year: 2006
+    notes: arXiv:math/0609764
+    type: historical-work
+  - authors:
+      - family-names: Spradlin
+        given-names: M.
+      - family-names: Strominger
+        given-names: A.
+      - family-names: Volovich
+        given-names: A.
+    doi: 10.48550/arXiv.hep-th/0110007
+    identifiers:
+      - type: doi
+        value: 10.48550/arXiv.hep-th/0110007
+      - type: url
+        value: https://arxiv.org/abs/hep-th/0110007
+    title: Les Houches lectures on de Sitter space
+    url: https://arxiv.org/abs/hep-th/0110007
+    date-published: 2001-01-01
+    year: 2001
+    notes: arXiv:hep-th/0110007
+    type: historical-work
+  - authors:
+      - family-names: Veneziano
+        given-names: G.
+    doi: 10.1007/BF02824451
+    identifiers:
+      - type: doi
+        value: 10.1007/BF02824451
+      - type: url
+        value: https://doi.org/10.1007/BF02824451
+    title: Construction of a crossing-symmetric, Regge-behaved amplitude for
+      linearly rising trajectories
+    url: https://doi.org/10.1007/BF02824451
+    date-published: 1968-01-01
+    year: 1968
+    journal: Il Nuovo Cimento A
+    start: "190"
+    end: "197"
+    type: article
+    volume: "57"
