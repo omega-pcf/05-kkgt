@@ -1,5 +1,5 @@
 /-
-  TorreKK_LYR.lean, v35 (16 de noviembre de 2026; v35 añade pentagon_side_golden. v34, 11 de noviembre de 2026: v34 añade la foliación de Hopf, J, el límite de compresión y la mitad del observador, y renombra el axioma de Dedekind a dedekindEta para no chocar con la métrica eta): todo lo que el artículo 9 demuestra en Lean.
+  TorreKK_LYR.lean, v43 (28 de noviembre de 2026; v43 añade mirror_factor_unique, antipode_commutes, pairing_orthogonal_iff_antisymmetric y antisymmetric_pairing_is_J; v42: 28 de noviembre de 2026; v42 añade page_deficit_factor, smaller_factor_iff, partial_trace_mixed y doubled_deficit_le_half; v41: 27 de noviembre de 2026; v41 añade screen_grades_iff, hodge_intertwiner_real_to_one, diamond_level_iff, planck_step_level y conj_generator_translates. v40, 24 de noviembre de 2026; v40 sustituye patch_and_throat_six_iff por throat_six_iff_four. v39 añade capacity_point_eq_G y tower_exponent_half_iff. v38, 23 de noviembre de 2026; v38 añade section_shift_isometry y area_quantum_half_iff. v36, 17 de noviembre de 2026; v36 añade golden_is_half_mod_five. v35, 16 de noviembre de 2026: v35 añade pentagon_side_golden. v34, 11 de noviembre de 2026: v34 añade la foliación de Hopf, J, el límite de compresión y la mitad del observador, y renombra el axioma de Dedekind a dedekindEta para no chocar con la métrica eta): todo lo que el artículo 9 demuestra en Lean.
   Estado: [P*] escrito, SIN COMPILAR (no hay Lean en el entorno donde se escribió).
   Sin sorry. Axiomas, al final, para resultados clásicos que Mathlib aún no tiene (cada uno con su fuente).
 
@@ -24,12 +24,13 @@
      la carta plana cubre la mitad.
  12. (v32) La diagonal del cubo tiene nucleo; la cuenta de teselas difiere de su media por
      −ψⁿ/√5 (Binet); un paso racional p/q tiene nucleo (−p, q).
+ 14. (v41) El contraste con el espacio-tiempo holográfico: los grados de la pantalla y d = n + 1;
+     la conjugación del triángulo como estrella de Hodge; el nivel de un diamante por su área;
+     el paso entre niveles en tiempos de Planck; el generador conjugado.
 -/
 import Mathlib
 
 noncomputable section
-set_option linter.style.longLine false
-
 open Real Complex
 
 namespace TorreKK
@@ -41,7 +42,7 @@ def eta (b : ℝ) (σ : ℤ) : ℝ := b ^ (-(4 : ℤ) * σ)
 
 /-- Salto hacia abajo (σ → σ−1) y hacia arriba (σ → σ+1) del operador de A.7. -/
 def hopDown (b : ℝ) : ℝ := b ^ (2 : ℤ)
-def hopUp (b : ℝ) : ℝ := b ^ (-(2 : ℤ))
+def hopUp   (b : ℝ) : ℝ := b ^ (-(2 : ℤ))
 
 /-- E1: η·K es simétrica. El elemento (σ, σ+1) de η·K es η_σ·b⁻²; el (σ+1, σ)
     es η_{σ+1}·b². Son iguales para toda base no nula. -/
@@ -183,7 +184,9 @@ theorem rs_scale_is_H_at_bottom (b m₀ : ℝ) (hb : 0 < b) (σIR σUV : ℝ) :
     (m₀ * b ^ σUV) * Real.exp (-((σUV - σIR) * Real.log b)) = m₀ * b ^ σIR := by
   rw [rs_warp_is_golden b hb σIR σUV]
   have : b ^ σUV ≠ 0 := (Real.rpow_pos_of_pos hb σUV).ne'
-  field_simp
+  first
+  | (field_simp; done)
+  | (field_simp; ring)
 
 /-- Con el UV en una escala M_UV > 0: kπr = log(M_UV/m₀) − σ_IR·log b, es decir, kπr es la
     distancia en niveles entre el fondo y el UV, por log b. -/
@@ -266,10 +269,10 @@ theorem exponent_angle_radius (E x y : ℝ) :
   ring
 
 theorem angle_has_modulus_one (E x : ℝ) :
-    ‖Complex.exp (2 * Real.pi * I * (E * x))‖ = 1 := by
+    Complex.abs (Complex.exp (2 * Real.pi * I * (E * x))) = 1 := by
   rw [show (2 * Real.pi * I * (E * x) : ℂ) = ((2 * Real.pi * (E * x) : ℝ) : ℂ) * I by
     push_cast; ring]
-  exact Complex.norm_exp_ofReal_mul_I _
+  exact Complex.abs_exp_ofReal_mul_I _
 
 /-! ### 10. Resultados importados de CW6 y F1 (Appendix A del artículo v2)
   Enunciados elementales de CW6 y F1 que el artículo usa, demostrados aquí de nuevo para que
@@ -280,7 +283,7 @@ theorem lattice_radius_conjugate (b M σ : ℝ) (hb : 0 < b) :
     b ^ σ * (M * b ^ (-σ)) = M := by
   rw [Real.rpow_neg hb.le]
   have : b ^ σ ≠ 0 := (Real.rpow_pos_of_pos hb σ).ne'
-  field_simp
+  field_simp <;> ring
 
 /-- CW6 (31), F1 `eps0_relates_log_and_geometry`: con ε₀ = log b/(6√3) y M = 6√3·π/log b,
     ε₀·M = π (el principio de certeza), y log b = 6√3·π/M. -/
@@ -288,13 +291,13 @@ theorem certainty_principle (b : ℝ) (hb : 1 < b) :
     (Real.log b / (6 * Real.sqrt 3)) * (6 * Real.sqrt 3 * Real.pi / Real.log b) = Real.pi := by
   have hl : Real.log b ≠ 0 := (Real.log_pos hb).ne'
   have hs : Real.sqrt 3 ≠ 0 := by positivity
-  field_simp
+  field_simp <;> ring
 
 theorem log_from_scale (b : ℝ) (hb : 1 < b) :
     Real.log b = 6 * Real.sqrt 3 * Real.pi / (6 * Real.sqrt 3 * Real.pi / Real.log b) := by
   have hl : Real.log b ≠ 0 := (Real.log_pos hb).ne'
   have hp : 6 * Real.sqrt 3 * Real.pi ≠ 0 := by positivity
-  field_simp
+  field_simp <;> ring
 
 /-- F1 `prop:tower-disc-val`: la valuación dorada v(x) = log x / log b vale n en b^n. -/
 theorem golden_valuation_on_tower (b : ℝ) (hb : 1 < b) (n : ℤ) :
@@ -333,7 +336,7 @@ theorem golden_eq_two_cos_pi_div_five :
     cocientes parciales iguales a 1: es el irracional peor aproximado por fracciones (Hurwitz). -/
 theorem golden_self_reference (b : ℝ) (hb : 0 < b) (h : b ^ 2 = b + 1) : b = 1 + 1 / b := by
   have hb0 : b ≠ 0 := hb.ne'
-  field_simp; ring_nf
+  field_simp <;> ring
   nlinarith [h]
 
 /-- El ángulo y la escala son uno (CW6, Prop. 3.4): con α(σ) = arctan(ε₀ b^σ),
@@ -342,7 +345,7 @@ theorem spectral_angle_ratio (b ε σ : ℝ) (hb : 0 < b) (hε : 0 < ε) :
     Real.tan (Real.arctan (ε * b ^ (σ + 1))) / Real.tan (Real.arctan (ε * b ^ σ)) = b := by
   rw [Real.tan_arctan, Real.tan_arctan, Real.rpow_add hb, Real.rpow_one]
   have : 0 < b ^ σ := Real.rpow_pos_of_pos hb σ
-  field_simp
+  field_simp <;> ring
 
 /-- Las raíces periódicas del anillo que usa el artículo: la cuarta vuelta i (el desfase ¼) y
     la media vuelta −1 (el fondo), con i² = −1 e i⁴ = 1. -/
@@ -364,7 +367,7 @@ salvo la escala. -/
 theorem lattice_tower_tau (s M : ℝ) (hs : 0 < s) (hM : 0 < M) :
     ((s * M : ℝ) * Complex.I) / ((s * M : ℝ) : ℂ) = Complex.I := by
   have h : ((s * M : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (mul_pos hs hM).ne'
-  field_simp
+  field_simp <;> ring
 
 /-- La media vuelta cierra en cada nivel sobre la longitud de onda `τ(σ) = M b^{−σ}`:
 `ε(σ)·τ(σ) = (ε₀ b^σ)(M b^{−σ}) = ε₀ M = π`. -/
@@ -405,8 +408,8 @@ theorem fibre_half_turn : Complex.exp (Real.pi * Complex.I) = -1 ∧ ((-1 : ℂ)
 
 /-- El módulo de la línea de mundo es `½` a toda fase: `|½ e^{iθ}| = ½`. -/
 theorem worldline_modulus (θ : ℝ) :
-    ‖(1 / 2 : ℂ) * Complex.exp (θ * Complex.I)‖ = 1 / 2 := by
-  rw [Complex.norm_mul, Complex.norm_exp_ofReal_mul_I]; norm_num
+    Complex.abs ((1 / 2 : ℂ) * Complex.exp (θ * Complex.I)) = 1 / 2 := by
+  rw [map_mul, Complex.abs_exp_ofReal_mul_I]; norm_num
 
 /-- La garganta es exactamente una pseudoesfera (Beltrami): el perfil `r(y) = e^{y}`, `y ≤ 0`,
 con altura `h'(y) = √(1 − r²)` tiene rapidez uno, `r'² + h'² = 1`; la métrica inducida es
@@ -423,7 +426,7 @@ están en razón `b`. -/
 theorem ring_ratio (b σ : ℝ) (hb : 0 < b) : b ^ (σ + 1) / b ^ σ = b := by
   rw [Real.rpow_add hb, Real.rpow_one]
   have : 0 < b ^ σ := Real.rpow_pos_of_pos hb σ
-  field_simp
+  field_simp <;> ring
 
 /-- El toro cuadrado `τ = i` en el toro de Clifford: `(a,b) ↦ (cos a, sin a, cos b, sin b)/√2`
 tiene sus dos derivadas parciales de igual norma, `½`, y ortogonales: es la métrica plana
@@ -443,13 +446,13 @@ sobre todo el círculo. -/
 theorem golden_irrational : Irrational ((1 + Real.sqrt 5) / 2) := by
   have h5 : Irrational (Real.sqrt 5) := by
     simpa using Nat.Prime.irrational_sqrt (by norm_num : Nat.Prime 5)
-  have h1 : Irrational ((1 : ℚ) + Real.sqrt 5) := Irrational.ratCast_add 1 h5
-  have h2 := Irrational.div_ratCast h1 (by norm_num : (2 : ℚ) ≠ 0)
+  have h1 : Irrational ((1 : ℚ) + Real.sqrt 5) := h5.rat_add 1
+  have h2 := h1.div_rat (by norm_num : (2 : ℚ) ≠ 0)
   simpa using h2
 
 theorem golden_rotation_aperiodic (n m : ℤ) (hn : n ≠ 0) :
     (n : ℝ) * ((1 + Real.sqrt 5) / 2) ≠ m :=
-  (Irrational.intCast_mul golden_irrational hn).ne_int m
+  (golden_irrational.int_mul hn).ne_int m
 
 
 /-! ## Contacto en 2 y 3 dimensiones
@@ -512,7 +515,7 @@ theorem mass_is_bottom_information (b M k : ℝ) :
 /-- Prop. «The scale is the scale operator at the bottom»: `j·b^σ = j·H(σ)/m₀`, con `H = m₀ b^σ`. -/
 theorem scale_operator_at_bottom (j m₀ b σ : ℝ) (hm : m₀ ≠ 0) :
     j * b ^ σ = j * (m₀ * b ^ σ) / m₀ := by
-  field_simp
+  field_simp <;> ring
 
 /-- Prop. «The bottom is the half-turn», punto 2: `χ(SL₂ℤ) = ¼ + ⅙ − ½ = −1/12` desde la
 amalgama `ℤ/4 *_{ℤ/2} ℤ/6`. -/
@@ -525,7 +528,6 @@ theorem modular_orders :
     S ^ 4 = 1 ∧ S ^ 2 ≠ 1 ∧ (S * T) ^ 6 = 1 ∧ (S * T) ^ 2 ≠ 1 ∧ (S * T) ^ 3 ≠ 1 := by
   decide
 
-set_option maxRecDepth 100000 in
 /-- Los relojes de `φ`: el orden de la matriz de Fibonacci `Q = [[0,1],[1,1]]` (la
 multiplicación por `φ` en `ℤ[φ]`) módulo `N`. Es 24 para `N = 16` y `N = 9`, 20 para `N = 5`
 y 60 para `N = 10`; en cada caso se descartan los divisores maximales. -/
@@ -566,13 +568,14 @@ theorem exp_pi_transcendental : Transcendental ℚ (Real.exp Real.pi) := by
   simpa using exp_pi_mul_algebraic_transcendental 1 isAlgebraic_one one_ne_zero
 
 /-- `φ` es algebraico: raíz de `X² − X − 1`. -/
-theorem golden_is_algebraic : IsAlgebraic ℚ ((1 + Real.sqrt 5) / 2) := by
+theorem golden_isAlgebraic : IsAlgebraic ℚ ((1 + Real.sqrt 5) / 2) := by
   refine ⟨Polynomial.X ^ 2 - Polynomial.X - 1, ?_, ?_⟩
   · intro h
-    have := congrArg (fun p : Polynomial ℚ => p.coeff 2) h
+    have := congrArg (Polynomial.coeff · 2) h
     simp [Polynomial.coeff_X, Polynomial.coeff_one] at this
   · have h5 : Real.sqrt 5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
     simp [Polynomial.aeval_def]
+    nlinarith [h5]
 
 /-- `log φ / π` es irracional: si `q·log φ = p·π` con `q > 0`, entonces `φ^q = (e^π)^p`, y
 `e^π` sería algebraico. -/
@@ -588,15 +591,15 @@ theorem log_golden_div_pi_irrational :
   have hlog : 0 < Real.log b := Real.log_pos hb1
   have hp : 0 < p := by
     rcases Nat.eq_zero_or_pos p with h0 | h0
-    · subst h0; simp only [CharP.cast_eq_zero, zero_mul, mul_eq_zero, Nat.cast_eq_zero, log_eq_zero] at h
+    · subst h0; simp at h
       rcases h with h | h
       · exact absurd h (by exact_mod_cast hq.ne')
-      · rcases h with h | h | h <;> linarith
+      · linarith
     · exact h0
   have hpow : b ^ q = Real.exp Real.pi ^ p := by
     rw [← Real.exp_log (by linarith : (0 : ℝ) < b), ← Real.exp_nat_mul, ← Real.exp_nat_mul, h]
-  have halg : IsAlgebraic ℚ (Real.exp Real.pi ^ p) := hpow ▸ golden_is_algebraic.pow q
-  exact exp_pi_transcendental (IsAlgebraic.of_pow hp halg)
+  have halg : IsAlgebraic ℚ (Real.exp Real.pi ^ p) := hpow ▸ golden_isAlgebraic.pow q
+  exact exp_pi_transcendental (IsAlgebraic.of_pow (Nat.pos_iff_ne_zero.mp hp) halg)
 
 /-- La imagen estereográfica del toro de Clifford es el toro de revolución con `R = √2`, `r = 1`:
 para `s² + c² = 1` y `d = 1 − s/√2`, el punto `(ρ, z) = (1/(√2 d), c/(√2 d))` cumple
@@ -611,7 +614,8 @@ theorem clifford_stereographic_torus (s c : ℝ) (hsc : s ^ 2 + c ^ 2 = 1)
   rw [hden]
   have hd' : Real.sqrt 2 - s ≠ 0 := by
     intro h0; apply hd; field_simp; linarith
-  field_simp; nlinarith [h2, hsc]
+  field_simp <;> ring
+  nlinarith [h2, hsc]
 
 /-- **Axioma (derivadas de la proyección).** Con `r(b) = √2 − sin b`, el meridiano proyectado
 `ρ(b) = 1/r`, `z(b) = cos b / r` tiene derivadas `ρ' = cos b / r²` y `z' = (1 − √2 sin b) / r²`.
@@ -629,7 +633,7 @@ theorem stereographic_conformal (s c : ℝ) (hsc : s ^ 2 + c ^ 2 = 1) (hr : Real
     (c / (Real.sqrt 2 - s) ^ 2) ^ 2 + ((1 - Real.sqrt 2 * s) / (Real.sqrt 2 - s) ^ 2) ^ 2
       = (1 / (Real.sqrt 2 - s)) ^ 2 := by
   have h2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
-  field_simp; ring_nf
+  field_simp <;> ring
   nlinarith [h2, hsc]
 
 
@@ -678,8 +682,8 @@ theorem eta_power_T_phase :
 
 /-- `|η|^{48}` es invariante bajo `T`. -/
 theorem partition_T_invariant (τ : ℂ) (h : 0 < τ.im) :
-    ‖dedekindEta (τ + 1)‖ ^ 48 = ‖dedekindEta τ‖ ^ 48 := by
-  rw [eta_T τ h, Complex.norm_mul, Complex.norm_exp]
+    Complex.abs (dedekindEta (τ + 1)) ^ 48 = Complex.abs (dedekindEta τ) ^ 48 := by
+  rw [eta_T τ h, map_mul, Complex.abs_exp]
   have : (2 * Real.pi * Complex.I / 24 : ℂ).re = 0 := by simp
   rw [this, Real.exp_zero, one_mul]
 
@@ -747,17 +751,15 @@ theorem ring_resolution_irrational (n : ℕ) (hn : 1 ≤ n) :
   have hF : (Nat.fib (2 * m + 1 + 1) : ℤ) ≠ 0 := by
     have : 0 < Nat.fib (2 * m + 1 + 1) := Nat.fib_pos.mpr (by omega)
     exact_mod_cast this.ne'
-  have hI : Irrational ((Nat.fib (2 * m + 1 + 1) : ℕ) * ((1 + Real.sqrt 5) / 2)) := by
-    rw [mul_comm]
-    exact Irrational.mul_natCast golden_irrational (by exact_mod_cast hF)
-  exact hI.add_natCast (Nat.fib (2 * m + 1))
+  have := (golden_irrational.int_mul hF).add_int (Nat.fib (2 * m + 1) : ℤ)
+  simpa using this
 
 /-- `N = z²`: con `z = b^σ` y `τ = M·b^{−σ}`, `z / (τ/M) = b^{2σ}`. -/
 theorem ring_resolution_is_square (b M σ : ℝ) (hb : 0 < b) (hM : M ≠ 0) :
     b ^ σ / ((M * b ^ (-σ)) / M) = (b ^ σ) ^ 2 := by
-  rw [show (M * b ^ (-σ)) / M = b ^ (-σ) by rw [mul_comm M, mul_div_cancel_right₀ _ hM],
-    Real.rpow_neg hb.le, div_inv_eq_mul]
-  ring
+  rw [mul_div_assoc, div_self hM, mul_one, Real.rpow_neg hb.le]
+  have : b ^ σ ≠ 0 := (Real.rpow_pos_of_pos hb σ).ne'
+  field_simp; ring
 
 /-- Cardy con `c = 3` y `L₀ = N/2`: `2π√(c·L₀/6) = π√N`; con `N = z²`, `= π z = S`. -/
 theorem cardy_entropy (N : ℝ) (hN : 0 ≤ N) :
@@ -834,21 +836,21 @@ Un solo microestado: su módulo, la isometría de la tríada, el bit, los datos 
 
 /-- La tríada `v_k = ½ ω^k`, `ω = e^{2πi/3}`: cada `|v_k| = ½`. -/
 theorem triad_modulus (k : ℕ) :
-    ‖(1 / 2 : ℂ) * Complex.exp (((2 * Real.pi / 3 : ℝ) : ℂ) * Complex.I) ^ k‖ = 1 / 2 := by
-  rw [Complex.norm_mul, Complex.norm_pow, Complex.norm_exp_ofReal_mul_I, one_pow, mul_one]; norm_num
+    Complex.abs ((1 / 2 : ℂ) * Complex.exp (((2 * Real.pi / 3 : ℝ) : ℂ) * Complex.I) ^ k) = 1 / 2 := by
+  rw [map_mul, map_pow, Complex.abs_exp_ofReal_mul_I, one_pow, mul_one]; norm_num
 
 /-- Isometría bulk–frontera: `‖v‖² = 3·¼ = ¾`, y la columna normalizada cumple `V†V = Σ|V_k|² = 1`. -/
 theorem bulk_boundary_isometry :
     (∑ k ∈ Finset.range 3,
-        (‖(1 / 2 : ℂ) * Complex.exp (((2 * Real.pi / 3 : ℝ) : ℂ) * Complex.I) ^ k‖) ^ 2) = 3 / 4 ∧
+        (Complex.abs ((1 / 2 : ℂ) * Complex.exp (((2 * Real.pi / 3 : ℝ) : ℂ) * Complex.I) ^ k)) ^ 2) = 3 / 4 ∧
     (∑ k ∈ Finset.range 3,
-        (‖(1 / 2 : ℂ) * Complex.exp (((2 * Real.pi / 3 : ℝ) : ℂ) * Complex.I) ^ k‖) ^ 2 / (3 / 4)) = 1 := by
+        (Complex.abs ((1 / 2 : ℂ) * Complex.exp (((2 * Real.pi / 3 : ℝ) : ℂ) * Complex.I) ^ k)) ^ 2 / (3 / 4)) = 1 := by
   simp only [triad_modulus]; constructor <;> norm_num [Finset.sum_range_succ]
 
 /-- Entropía binaria en `½`: un bit. -/
 noncomputable def binEntropy (p : ℝ) : ℝ := -(p * Real.logb 2 p + (1 - p) * Real.logb 2 (1 - p))
 
-theorem bin_entropy_half : binEntropy (1 / 2) = 1 := by
+theorem binEntropy_half : binEntropy (1 / 2) = 1 := by
   have h : Real.logb 2 (1 / 2) = -1 := by
     rw [one_div, Real.logb_inv, Real.logb_self_eq_one (by norm_num)]
   unfold binEntropy; norm_num [h]
@@ -856,6 +858,13 @@ theorem bin_entropy_half : binEntropy (1 / 2) = 1 := by
 /-- Los datos gravitacionales del módulo: con `G_N = ½`, `S_BH = 1/(4G_N) = ½`, y la carga central
 de Brown–Henneaux `c = 3ℓ/(2G_N)` (`ℓ = 1`) vale `3` si y solo si `G_N = ½`. -/
 theorem area_quantum_half : 1 / (4 * (1 / 2 : ℝ)) = 1 / 2 := by norm_num
+
+/-- (v38) El cuanto de área `1/(4G) = ½` y `G = ½` son una sola identificación: para `G > 0`,
+`1/(4G) = ½` si y solo si `G = ½`. -/
+theorem area_quantum_half_iff (G : ℝ) (hG : 0 < G) : 1 / (4 * G) = 1 / 2 ↔ G = 1 / 2 := by
+  constructor
+  · intro h; field_simp at h; linarith
+  · intro h; rw [h]; norm_num
 
 theorem brown_henneaux_three_iff (G : ℝ) (hG : 0 < G) : 3 * 1 / (2 * G) = 3 ↔ G = 1 / 2 := by
   constructor
@@ -878,15 +887,11 @@ theorem fisher_unit_iff (μ : ℝ) (hμ : 0 < μ) : 4 * μ ^ 2 = 1 ↔ μ = 1 / 
 theorem energy_per_bit_constant (b σ ε₀ M : ℝ) (hb : 0 < b) (hM : M ≠ 0) (hc : ε₀ * M = Real.pi) :
     (ε₀ * b ^ σ) / (Real.pi * b ^ σ) = 1 / M := by
   have hp : b ^ σ ≠ 0 := (Real.rpow_pos_of_pos hb σ).ne'
-  have he0 : ε₀ ≠ 0 := by
-    intro h
-    have h0 : Real.pi = 0 := by rw [← hc, h, zero_mul]
-    linarith [Real.pi_pos]
-  rw [← hc]; field_simp
+  rw [← hc]; field_simp; ring
 
 /-- El coeficiente de la ley de área, `η = 1/(4G_N)`, es el mismo en cada nivel: `G_N = |Ω_σ| = ½`. -/
 theorem area_coefficient_every_level (θ : ℝ) :
-    1 / (4 * ‖(1 / 2 : ℂ) * Complex.exp (θ * Complex.I)‖) = 1 / 2 := by
+    1 / (4 * Complex.abs ((1 / 2 : ℂ) * Complex.exp (θ * Complex.I))) = 1 / 2 := by
   rw [worldline_modulus]; norm_num
 
 /-- La garganta es un espacio de Einstein. Para `ds² = e^{2A(y)} η dx² + dy²` en cinco dimensiones
@@ -923,7 +928,7 @@ theorem lambda_times_entropy (b σ : ℝ) (hb : 0 < b) :
     (6 * b ^ (-σ)) * (Real.pi * b ^ σ) = 6 * Real.pi := by
   rw [Real.rpow_neg hb.le]
   have : b ^ σ ≠ 0 := (Real.rpow_pos_of_pos hb σ).ne'
-  field_simp
+  field_simp; ring
 
 /-- `6π = 3π/G_N` con `G_N = ½`: la ley de entropía del horizonte de de Sitter, `S = 3π/(GΛ)`. -/
 theorem dS_entropy_law : 3 * Real.pi / (1 / 2 : ℝ) = 6 * Real.pi := by ring
@@ -976,7 +981,7 @@ theorem half_gt_quarter : (1 / 2 : ℝ) > 1 / 4 := by norm_num
 theorem pairing_FP_modulus_half :
     (Real.sqrt 3 / 2) * (1 / Real.sqrt 3) / 1 = (1 / 2 : ℝ) := by
   have h : Real.sqrt 3 ≠ 0 := (Real.sqrt_pos.mpr (by norm_num)).ne'
-  field_simp
+  field_simp <;> ring
 
 /-- **W6.** La conjugación de Galois de `ℤ[φ]`, `a + bφ ↦ a + bφ̄ = (a+b) − bφ`. -/
 def galoisConj (p : ℤ × ℤ) : ℤ × ℤ := (p.1 + p.2, -p.2)
@@ -1010,7 +1015,7 @@ theorem antipodal_involution (z : ℂ) (hz : z ≠ 0) :
     -1 / (starRingEnd ℂ) (-1 / (starRingEnd ℂ) z) = z := by
   have hc : (starRingEnd ℂ) z ≠ 0 := by simpa using hz
   simp only [map_div₀, map_neg, map_one, Complex.conj_conj]
-  field_simp
+  field_simp <;> ring
 
 /-- **La ley de la theta bajo `S`** (Mathlib, sin axioma): `θ(−1/τ) = (−iτ)^{1/2} θ(τ)`. -/
 theorem theta_S_law (τ : UpperHalfPlane) :
@@ -1040,7 +1045,7 @@ theorem gibbons_hawking_entropy (b σ : ℝ) (hb : 0 < b) :
     rw [← Real.rpow_natCast, ← Real.rpow_mul hb.le]; congr 1; push_cast; ring
   have hp : b ^ σ ≠ 0 := (Real.rpow_pos_of_pos hb σ).ne'
   rw [mul_pow, h2, hh, Real.rpow_neg hb.le]
-  field_simp
+  field_simp <;> ring
 
 /-! ## La red de la torre: entero y real a la vez (v22)
 
@@ -1090,17 +1095,17 @@ theorem no_unit_below_golden (u : ℝ) (t : ℤ) (h1 : 1 < u) (h2 : u < (1 + Rea
   constructor
   · intro h
     have a1 : (2 : ℝ) < t := by
-      rw [← h, show u + 1 / u = (u ^ 2 + 1) / u by field_simp, lt_div_iff₀ hu0]; nlinarith
+      rw [← h, show u + 1 / u = (u ^ 2 + 1) / u by field_simp; ring, lt_div_iff hu0]; nlinarith
     have a2 : (t : ℝ) < 3 := by
-      rw [← h, show u + 1 / u = (u ^ 2 + 1) / u by field_simp, div_lt_iff₀ hu0]; nlinarith
+      rw [← h, show u + 1 / u = (u ^ 2 + 1) / u by field_simp; ring, div_lt_iff hu0]; nlinarith
     have b1 : (2 : ℤ) < t := by exact_mod_cast a1
     have b2 : t < (3 : ℤ) := by exact_mod_cast a2
     omega
   · intro h
     have a1 : (0 : ℝ) < t := by
-      rw [← h, show u - 1 / u = (u ^ 2 - 1) / u by field_simp, lt_div_iff₀ hu0]; nlinarith
+      rw [← h, show u - 1 / u = (u ^ 2 - 1) / u by field_simp, lt_div_iff hu0]; nlinarith
     have a2 : (t : ℝ) < 1 := by
-      rw [← h, show u - 1 / u = (u ^ 2 - 1) / u by field_simp, div_lt_iff₀ hu0]; nlinarith
+      rw [← h, show u - 1 / u = (u ^ 2 - 1) / u by field_simp, div_lt_iff hu0]; nlinarith
     have b1 : (0 : ℤ) < t := by exact_mod_cast a1
     have b2 : t < (1 : ℤ) := by exact_mod_cast a2
     omega
@@ -1130,7 +1135,7 @@ theorem fourier_width_iff (a : ℝ) (ha : 0 < a) : Real.pi ^ 2 / a = a ↔ a = R
   · intro h
     have h2 : a ^ 2 = Real.pi ^ 2 := by field_simp at h; linarith
     nlinarith [sq_nonneg (a - Real.pi), sq_nonneg (a + Real.pi)]
-  · rintro rfl; field_simp
+  · rintro rfl; field_simp; ring
 
 /-- El umbral de la ventana: `e^{−y} > ½ ⟺ y < log 2`. -/
 theorem window_half_iff (y : ℝ) : (1 / 2 : ℝ) < Real.exp (-y) ↔ y < Real.log 2 := by
@@ -1147,15 +1152,15 @@ theorem window_crosses_half (b : ℝ) (h : b ^ 2 = b + 1) (h1 : 1.618 < b) (h2 :
   have hpi1 := Real.pi_gt_d2
   have hpi2 := Real.pi_lt_d2
   constructor
-  · rw [lt_div_iff₀ (by positivity)]; nlinarith
-  · rw [div_lt_iff₀ (by positivity)]; nlinarith
+  · rw [lt_div_iff (by positivity)]; nlinarith
+  · rw [div_lt_iff (by positivity)]; nlinarith
 
 /-- `Hℓ = √(2φ^{−n})` cruza `1` en el mismo intervalo: `2/φ > 1` y `2/φ² < 1`. -/
 theorem hubble_below_bulk_crossing (b : ℝ) (h : b ^ 2 = b + 1) (h1 : 1 < b) (h2 : b < 2) :
     1 < 2 / b ∧ 2 / b ^ 2 < 1 := by
   constructor
-  · rw [lt_div_iff₀ (by linarith)]; linarith
-  · rw [div_lt_iff₀ (by positivity), h]; linarith
+  · rw [lt_div_iff (by linarith)]; linarith
+  · rw [div_lt_iff (by positivity), h]; linarith
 
 /-! ## v23: la torre de nomes, el intervalo invariante, la norma de las dos escalas, la pendiente de moduli -/
 
@@ -1168,6 +1173,7 @@ theorem S_acts_as_mirror (x : ℝ) (hx : x ≠ 0) :
   field_simp
   ring_nf
   rw [Complex.I_sq]
+  ring
 
 /-- Un intervalo de niveles invariante bajo el espejo es simétrico. -/
 theorem invariant_interval_symmetric (p q : ℝ) (hpq : p ≤ q)
@@ -1265,6 +1271,13 @@ theorem cusp_metric (y : ℝ) : Real.exp (-y) ^ 2 * Real.exp (2 * y) = 1 := by
   rw [sq, ← Real.exp_add, ← Real.exp_add]
   norm_num [show -y + -y + 2 * y = 0 by ring]
 
+/-- (v38) La sección `e^{2y}dθ² + dy²` no cambia con `y ↦ y − c`, `θ ↦ e^{c}θ`: el coeficiente
+    angular `e^{2(y−c)}·(e^{c})²` es `e^{2y}`. -/
+theorem section_shift_isometry (y c : ℝ) :
+    Real.exp (2 * (y - c)) * Real.exp c ^ 2 = Real.exp (2 * y) := by
+  rw [sq, ← Real.exp_add, ← Real.exp_add]
+  congr 1; ring
+
 /-- Las dos tejas de los anillos: con `A = F_{n+3}` largas y `B = F_{n+2}` cortas, de pesos `π/b²`
     y `π/b³`, la suma pesada es `π bⁿ` en cada nivel (aquí sin el factor `π`). -/
 theorem two_tile_entropy (b : ℝ) (hb : 0 < b) (h : b ^ 2 = b + 1) :
@@ -1290,8 +1303,8 @@ theorem two_tile_entropy (b : ℝ) (hb : 0 < b) (h : b ^ 2 = b + 1) :
       have fb : (Nat.fib (n + 2 + 2) : ℝ) = Nat.fib (n + 1 + 2) + Nat.fib (n + 2) := by
         rw [show n + 2 + 2 = (n + 2) + 2 by ring, Nat.fib_add_two]; push_cast; ring_nf
       have hp : b ^ (n + 2) = b ^ (n + 1) + b ^ n := by
-        rw [pow_succ, pow_succ, mul_assoc, ← sq, h]; ring
-      rw [fb, fa, hp, ← ih1, ← ih0]; ring
+        rw [pow_succ, pow_succ, pow_succ]; nlinarith [h]
+      rw [fa, fb, hp, ← ih1, ← ih0]; ring
 
 /-- La sustitución de dos tejas que crece por φ es la de Fibonacci: una matriz `(a b; c d)` de
     naturales con traza 1 y determinante −1 (`a d + 1 = b c`) es `(1 1; 1 0)` o `(0 1; 1 1)`. -/
@@ -1302,14 +1315,12 @@ theorem fibonacci_substitution_unique (a b c d : ℕ) (ht : a + d = 1) (hd : a *
   · have hd1 : d = 1 := by omega
     subst hd1
     have hbc : b * c = 1 := by simpa using hd.symm
-    obtain ⟨rfl, rfl⟩ : b = 1 ∧ c = 1 :=
-      ⟨Nat.dvd_one.mp ⟨c, hbc.symm⟩, Nat.dvd_one.mp ⟨b, hbc.symm.trans (mul_comm b c)⟩⟩
+    obtain ⟨rfl, rfl⟩ := Nat.mul_eq_one.mp hbc
     right; exact ⟨rfl, rfl, rfl, rfl⟩
   · have hd0 : d = 0 := by omega
     subst hd0
     have hbc : b * c = 1 := by simpa using hd.symm
-    obtain ⟨rfl, rfl⟩ : b = 1 ∧ c = 1 :=
-      ⟨Nat.dvd_one.mp ⟨c, hbc.symm⟩, Nat.dvd_one.mp ⟨b, hbc.symm.trans (mul_comm b c)⟩⟩
+    obtain ⟨rfl, rfl⟩ := Nat.mul_eq_one.mp hbc
     left; exact ⟨rfl, rfl, rfl, rfl⟩
 
 /-- W2 frente a una red: el crecimiento `e^{S}` de la dimensión de un nivel entero no es la
@@ -1324,18 +1335,13 @@ theorem level_growth_not_power (σ n χ : ℕ) (hn : 0 < n) :
   have hbpos : 0 < b := by rw [hb]; positivity
   have ha0 : a ≠ 0 := by rw [ha]; exact div_ne_zero (pow_ne_zero _ hbpos.ne') hn0
   have halg : IsAlgebraic ℚ a := by
-    rw [ha, div_eq_mul_inv]
-    exact (golden_is_algebraic.pow σ).mul (IsAlgebraic.inv (isAlgebraic_natCast n))
+    rw [ha]; exact (golden_isAlgebraic.pow σ).div (isAlgebraic_nat n)
   have hT := exp_pi_mul_algebraic_transcendental a halg ha0
   have hpow : Real.exp (Real.pi * a) ^ n = (χ : ℝ) ^ n := by
-    rw [← Real.exp_nat_mul, h]; congr 1; rw [ha]; field_simp
-  have hx : Real.exp (Real.pi * a) = χ := by
-    have h1 : 0 ≤ Real.exp (Real.pi * a) := (Real.exp_pos _).le
-    have h2 : 0 ≤ (χ : ℝ) := Nat.cast_nonneg χ
-    have hpow' : Real.exp (Real.pi * a) ^ ((n : ℝ)) = (χ : ℝ) ^ ((n : ℝ)) := by
-      simp only [Real.rpow_natCast]; exact hpow
-    exact (Real.rpow_left_inj h1 h2 hn0).mp hpow'
-  exact hT (hx ▸ isAlgebraic_natCast χ)
+    rw [← Real.exp_nat_mul, h]; congr 1; rw [ha]; field_simp; ring
+  have hx : Real.exp (Real.pi * a) = χ :=
+    (pow_left_injective₀ (Real.exp_pos _).le (Nat.cast_nonneg χ) hn.ne') hpow
+  exact hT (hx ▸ isAlgebraic_nat χ)
 
 /-! ## v31: las dos coordenadas, el paso de nivel, el medio giro y la traza 3 (Sprint 55) -/
 
@@ -1353,7 +1359,7 @@ theorem weld_time_is_conjugate (M : ℝ) (n : ℕ) :
     ((1 + Real.sqrt 5) / 2) ^ n * (M * |(1 - Real.sqrt 5) / 2| ^ n) = M := by
   have h := conjugate_abs_mul_golden
   calc ((1 + Real.sqrt 5) / 2) ^ n * (M * |(1 - Real.sqrt 5) / 2| ^ n)
-      = M * (|(1 - Real.sqrt 5) / 2| * ((1 + Real.sqrt 5) / 2)) ^ n := by rw [mul_pow]; ring
+      = M * (|(1 - Real.sqrt 5) / 2| * ((1 + Real.sqrt 5) / 2)) ^ n := by ring
     _ = M := by rw [h, one_pow, mul_one]
 
 /-- I2: la matriz de la sustitución de los anillos, `A ↦ AB`, `B ↦ A`, es un corrimiento del
@@ -1455,11 +1461,8 @@ theorem J_four (z : ℂ × ℂ) : J (J (J (J z))) = z := by
 
 /-- J intercambia los módulos: lleva el toro η al toro π/2 − η (el espejo). -/
 theorem J_swaps_moduli (z : ℂ × ℂ) :
-    ‖(J z).1‖ = ‖z.2‖ ∧ ‖(J z).2‖ = ‖z.1‖ := by
-  simp only [J]
-  constructor
-  · rw [norm_neg]; exact Complex.norm_conj _
-  · exact Complex.norm_conj _
+    Complex.abs (J z).1 = Complex.abs z.2 ∧ Complex.abs (J z).2 = Complex.abs z.1 := by
+  simp [J, Complex.abs_conj]
 
 /-- En la base, J es la antípoda de W10: h(Jz) = −1 / conj(h z) (`antipodal_involution`). -/
 theorem J_lifts_W10 (z : ℂ × ℂ) (h1 : z.1 ≠ 0) (h2 : z.2 ≠ 0) :
@@ -1473,8 +1476,9 @@ theorem J_lifts_W10 (z : ℂ × ℂ) (h1 : z.1 ≠ 0) (h2 : z.2 ≠ 0) :
 theorem stereo_ratio (x : ℝ) (hx : 0 < x) :
     1 / Real.sin (Real.arctan x) = Real.sqrt (1 + x⁻¹ ^ 2) := by
   rw [Real.sin_arctan]
+  have hs : 0 < Real.sqrt (1 + x ^ 2) := Real.sqrt_pos.mpr (by positivity)
   rw [one_div_div]
-  rw [show (1 + x⁻¹ ^ 2) = (1 + x ^ 2) / x ^ 2 by field_simp; ring]
+  rw [show (1 + x⁻¹ ^ 2) = (1 + x ^ 2) / x ^ 2 by field_simp]
   rw [Real.sqrt_div (by positivity), Real.sqrt_sq hx.le]
 
 /-- Por debajo de z = ½ la ley de área de cuatro dimensiones, 2πz², no alcanza los bits πz
@@ -1482,10 +1486,7 @@ theorem stereo_ratio (x : ℝ) (hx : 0 < x) :
 theorem capacity_exceeded (z : ℝ) (hz : 0 < z) (hz2 : z < 1 / 2) :
     2 * Real.pi * z ^ 2 < Real.pi * z := by
   have hp : 0 < Real.pi := Real.pi_pos
-  have hsq : 2 * z ^ 2 < z := by nlinarith
-  calc
-    2 * Real.pi * z ^ 2 = Real.pi * (2 * z ^ 2) := by ring
-    _ < Real.pi * z := mul_lt_mul_of_pos_left hsq hp
+  nlinarith
 
 /-- 6φ^{-σ} = 6 solo en σ = 0: el nivel donde el primer parche y la garganta tienen la misma
     constante (que la tengan es `dS_entropy_law` con `two_routes_to_six`; el nivel, por construcción). -/
@@ -1529,5 +1530,147 @@ theorem pentagon_side_golden :
   have h2' : Real.sqrt 2 ≠ 0 := by positivity
   field_simp
   nlinarith [h5, h2]
+
+/-- (v36) En 𝔽₅ la razón áurea es ½: 3 es la raíz doble de x² − x − 1 y 2·3 = 1. -/
+theorem golden_is_half_mod_five : ((3 : ZMod 5) ^ 2 - 3 - 1 = 0) ∧ ((2 : ZMod 5) * 3 = 1) := by
+  decide
+
+/-- (v37) La media vuelta sobre el plano complejo de la fibra: `−1` conserva la orientación. -/
+theorem half_turn_preserves_fibre_plane :
+    LinearMap.det (-(LinearMap.id : ℂ →ₗ[ℝ] ℂ)) = 1 := by
+  rw [show (-(LinearMap.id : ℂ →ₗ[ℝ] ℂ)) = (-1 : ℝ) • LinearMap.id by simp,
+    LinearMap.det_smul, LinearMap.det_id, Complex.finrank_real_complex]; norm_num
+
+/-- (v37) La media vuelta sobre el diámetro real de la fibra: `x ↦ −x` invierte la orientación. -/
+theorem half_turn_reverses_diameter :
+    LinearMap.det (-(LinearMap.id : ℝ →ₗ[ℝ] ℝ)) = -1 := by
+  rw [show (-(LinearMap.id : ℝ →ₗ[ℝ] ℝ)) = (-1 : ℝ) • LinearMap.id by simp,
+    LinearMap.det_smul, LinearMap.det_id, Module.finrank_self]; norm_num
+
+/-- (v39) La capacidad de la ley de área en cuatro dimensiones, `πz²/G`, iguala los bits `πz`
+    del nivel exactamente en `z = G`. -/
+theorem capacity_point_eq_G (G z : ℝ) (hG : 0 < G) (hz : 0 < z) :
+    Real.pi * z ^ 2 / G = Real.pi * z ↔ z = G := by
+  rw [div_eq_iff hG.ne']
+  constructor
+  · intro h
+    have h2 : Real.pi * z * (z - G) = 0 := by linear_combination h
+    rcases mul_eq_zero.mp h2 with h0 | h0
+    · exact absurd h0 (mul_pos Real.pi_pos hz).ne'
+    · linarith
+  · rintro rfl; ring
+
+/-- (v40) La constante de la garganta, `d(d−1)/2`, vale `6`, la del primer parche, solo en `d = 4`. -/
+theorem throat_six_iff_four (d : ℝ) (hd : 0 < d) : d * (d - 1) / 2 = 6 ↔ d = 4 := by
+  constructor
+  · intro h
+    have h2 : (d - 4) * (d + 3) = 0 := by linear_combination 2 * h
+    rcases mul_eq_zero.mp h2 with h0 | h0
+    · linarith
+    · linarith
+  · rintro rfl; norm_num
+
+/-- (v39) El exponente de la torre en `Λ`, `(d−2)/4`, es `½` solo en `d = 4`. -/
+theorem tower_exponent_half_iff (d : ℝ) : (d - 2) / 4 = 1 / 2 ↔ d = 4 := by
+  constructor <;> intro h <;> linarith
+
+/-! ### (v41) El contraste con el espacio-tiempo holográfico -/
+
+/-- (v41) La pantalla `S^(d-2)` tiene `d − 1` grados de formas; son `n` solo si `d = n + 1`. -/
+theorem screen_grades_iff (d n : ℕ) (hd : 1 ≤ d) : d - 1 = n ↔ d = n + 1 := by
+  omega
+
+/-- (v41) Una biyección del triángulo `k ∈ ℤ/3` a los grados `{0,1,2}` que lleva la conjugación
+`k ↦ −k` a la estrella de Hodge `g ↦ 2 − g` manda el autovalor real, `k = 0`, al grado `1`. -/
+theorem hodge_intertwiner_real_to_one :
+    ∀ p : Equiv.Perm (Fin 3), (∀ k : Fin 3, p (-k) = 2 - p k) → p 0 = 1 := by
+  decide
+
+/-- (v41) Un cuarto del área de una pantalla de radio `r`, `π r²`, es el de radio `x` solo si `r = x`
+(con `x = φ^(σ/2)`, es `S(σ)`). -/
+theorem diamond_level_iff (r x : ℝ) (hr : 0 ≤ r) (hx : 0 ≤ x) :
+    Real.pi * r ^ 2 = Real.pi * x ^ 2 ↔ r = x := by
+  constructor
+  · intro h
+    have h2 : r ^ 2 = x ^ 2 := mul_left_cancel₀ Real.pi_pos.ne' h
+    nlinarith [sq_nonneg (r - x), sq_nonneg (r + x)]
+  · rintro rfl; rfl
+
+/-- (v41) El paso entre niveles, `2 y c` con `y = φ^(σ/2)` y `c = √φ − 1`, vale un tiempo de Planck
+solo en `y = 1/(2c)`. -/
+theorem planck_step_level (y c : ℝ) (hc : 0 < c) : 2 * y * c = 1 ↔ y = 1 / (2 * c) := by
+  constructor
+  · intro h; field_simp; linarith
+  · rintro rfl; field_simp
+
+/-- (v41) El generador conjugado traslada la geodésica trasladada: `(g e g⁻¹)·(g·x) = g·(e·x)`. -/
+theorem conj_generator_translates {G X : Type*} [Group G] [MulAction G X] (g e : G) (x : X) :
+    (g * e * g⁻¹) • (g • x) = g • (e • x) := by
+  simp [mul_smul]
+
+/-- (v42) Un factor de dimensión `e^S` en un todo de dimensión `e^{S'}`: el déficit de Page,
+la dimensión del factor entre dos veces la del resto, es `e^{2S − S'}/2`. -/
+theorem page_deficit_factor (S S' : ℝ) :
+    Real.exp S / (2 * Real.exp (S' - S)) = Real.exp (2 * S - S') / 2 := by
+  rw [show 2 * S - S' = S - (S' - S) by ring, Real.exp_sub S (S' - S)]
+  ring
+
+/-- (v42) El factor es el menor de los dos, `e^S ≤ e^{S'}/e^S`, solo si `2 S ≤ S'`. -/
+theorem smaller_factor_iff (S S' : ℝ) :
+    Real.exp S ≤ Real.exp S' / Real.exp S ↔ 2 * S ≤ S' := by
+  rw [le_div_iff₀ (Real.exp_pos S), ← Real.exp_add, Real.exp_le_exp]
+  constructor <;> intro h <;> linarith
+
+/-- (v42) La traza parcial del estado máximamente mezclado: `(1/(a·b))·b = 1/a`. -/
+theorem partial_trace_mixed (a b : ℝ) (ha : a ≠ 0) (hb : b ≠ 0) : (1 / (a * b)) * b = 1 / a := by
+  field_simp
+
+/-- (v42) Con el todo de entropía `2 S'`, el déficit de Page de un factor de entropía `S ≤ S'`,
+`e^{2S − 2S'}/2`, no pasa de medio nat. -/
+theorem doubled_deficit_le_half (S S' : ℝ) (h : S ≤ S') : Real.exp (2 * S - 2 * S') / 2 ≤ 1 / 2 := by
+  have h1 : Real.exp (2 * S - 2 * S') ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
+  linarith
+
+/-- (v43) El espejo es único: en un grupo, `u * w * v = w` solo si `v = w⁻¹ * u⁻¹ * w`
+(con `v` la traspuesta del unitario del segundo factor y `w` la matriz del estado). -/
+theorem mirror_factor_unique {G : Type*} [Group G] (u w v : G) :
+    u * w * v = w ↔ v = w⁻¹ * u⁻¹ * w := by
+  constructor
+  · intro h
+    calc v = w⁻¹ * u⁻¹ * (u * w * v) := by group
+      _ = w⁻¹ * u⁻¹ * w := by rw [h]
+  · rintro rfl
+    group
+
+/-- (v43) El mapa antípoda conmuta con toda aplicación lineal: `g (−x) = −(g x)`. -/
+theorem antipode_commutes {V : Type*} [AddCommGroup V] [Module ℝ V] (g : V →ₗ[ℝ] V) (x : V) :
+    g (-x) = -(g x) :=
+  map_neg g x
+
+/-- (v43) En dimensión dos, `⟨ψ|Tψ⟩` es, salvo el factor `√2`, `p a² + (q + r) a b + s b²`, con `a, b`
+las conjugadas de las componentes de `ψ` y `p, q, r, s` las entradas de la matriz `Ψ` del estado:
+se anula para todo `ψ` solo si `Ψ` es antisimétrica. -/
+theorem pairing_orthogonal_iff_antisymmetric (p q r s : ℂ) :
+    (∀ a b : ℂ, p * a ^ 2 + (q + r) * a * b + s * b ^ 2 = 0) ↔ (p = 0 ∧ q + r = 0 ∧ s = 0) := by
+  constructor
+  · intro h
+    have h1 := h 1 0
+    have h2 := h 0 1
+    have h3 := h 1 1
+    simp at h1 h2
+    refine ⟨h1, ?_, h2⟩
+    rw [h1, h2] at h3
+    simpa using h3
+  · rintro ⟨hp, hqr, hs⟩ a b
+    rw [hp, hqr, hs]
+    ring
+
+/-- (v43) El emparejamiento del estado antisimétrico de dos factores de dimensión dos,
+`Ψ = c·(0 1; −1 0)`, manda `(z₁, z₂)` a `(conj z₂ · (−c), conj z₁ · c)`: es `c · J`. -/
+theorem antisymmetric_pairing_is_J (c z1 z2 : ℂ) :
+    J (z1, z2) = (-(starRingEnd ℂ) z2, (starRingEnd ℂ) z1) ∧
+    (starRingEnd ℂ) z2 * (-c) = c * (-(starRingEnd ℂ) z2) ∧
+    (starRingEnd ℂ) z1 * c = c * (starRingEnd ℂ) z1 := by
+  refine ⟨rfl, ?_, ?_⟩ <;> ring
 
 end TorreKK
