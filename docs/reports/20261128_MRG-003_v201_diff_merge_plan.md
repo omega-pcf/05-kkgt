@@ -665,3 +665,60 @@ semantics). Nothing in this campaign pushes or releases.
   `test_the_manuscript_cites_no_numbered_section`,
   `test_the_manuscript_does_not_name_the_old_entry_point`,
   `test_no_citation_key_sits_inside_a_tag`) — all W7's targets.
+
+# Wave W6 — applied
+
+| Field | Value |
+|---|---|
+| **wave** | W6 of §4 — *numerical port* |
+| **date** | 2026-11-28 |
+| **commits** | `6ff8876` — `test(sections): port the v201 script sections into the suite`; `cb80718` — `fix(tests): retire the rational-step test of the superseded normalisation` |
+| **outcome** | 84 new tests in two modules (`tests/test_v201_sections_a.py` 35, `tests/test_v201_sections_b.py` 49, 2815 lines); suite 573 passed, 4 declared red-window failures, 3 slow passed |
+
+- **Method:** every figure recomputed from first principles (Hurwitz ζ by
+  Euler–Maclaurin, Eisenstein q-series and lattice sums, exact two-brane
+  root conditions, golden-chain eigenproblems, partition recursion,
+  lattice counts, the pentagon code, the p-adic splitting law, the screen
+  bilinears); where the manuscript states the figure it is parsed out of
+  `main.tex` and both sides must agree; tolerances are the printed
+  precision (5e-4 / 5e-5) unless the claim fixes them (1e-12 identities,
+  3e-15 laws). Existing coverage is recorded per section, never
+  duplicated; sections whose script claims were already asserted keep
+  the older node ids.
+- **Section → test map** (for W7): the map is carried by the modules
+  themselves — `class TestSectionN…` in the two new files for the
+  sections that needed new coverage, and the pre-existing classes
+  (`test_sections_01_08.py`, `09_16`, `17_28`, `29_38`, `39_43`, `44`,
+  `45_46`, `47`) for the rest. Every section 1–52 resolves to at least
+  one running node id.
+- **Numeric triage, recorded (nothing silently changed):**
+  1. `§2 g2(i)`: the script prints `189.0725` (its N=300 lattice sum);
+     the invariant is Γ(1/4)⁸/(16π²) = `189.0727`, confirmed by the
+     q-series `(4π⁴/3)E4(i)`. The manuscript prints no value — a script
+     truncation artefact, not a tex defect; whoever quotes it must not
+     copy `189.0725`.
+  2. `§42`: the manuscript's comparison uses the measured normalisation
+     (11.953 ± 0.026 → 1.5σ at 21/13); the old parametrised test asserted
+     the superseded 11.97 ± 0.05 (0.8σ). The stale test retired in
+     `cb80718`; the claim now lives at the measured normalisation in
+     `TestSection42RationalStepAgainstTheMeasuredMode`.
+  3. `§3`: its shipped vector zeros are at the Planck depth, not at the
+     coupling top the manuscript quotes; the test does the two-brane
+     solve at the top and reproduces 2.4469/5.5637/8.6980/11.8362 and
+     the ratio 2.274 to 5e-5.
+  4. `§15`: the script's column labelled "cota πz" is a Cardy
+     comparison, not a bound (at σ=3, πz = 13.31 < S = 13.329); the test
+     asserts `N/(πz) = φ^s/π` under its true name.
+  5. Pre-existing, noted: the suite's mpmath Casimir sums give
+     A(K=20) = 0.22327442 and depth 1.0694864 where the shipped output
+     prints 0.22327434 and 1.0695741 (7th–5th digit). Both agree at the
+     manuscript's printed precision; left for a later look before any
+     witness pins either.
+- **Not ported, with reasons:** order-one orientation figures without a
+  manuscript value or stated tolerance (§1 LYR widths, gluon band); §4's
+  eigenvector edge weights (diagnostic); §8's written side file (tests
+  must not write); the figure drawing itself (owned by `scripts/figures`
+  and pinned by `TestFigureSections`); §50's absolute VBF cross sections
+  (the claim is the ratios, which are tested); §48's unramified-extension
+  statement (not computed anywhere verifiable); §50's residual-width
+  zero (scan-edge artefact).
