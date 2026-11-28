@@ -34,11 +34,11 @@
 % Every mark selects its own font with \normalfont..., so neither an enclosing
 % \itshape (amsthm's plain theorem style) nor an open \emph can leak into it.
 % ---------------------------------------------------------------------------
-\definecolor{tierP}{rgb}{0.15,0.35,0.65}   % blue   -- proved in Lean
+\definecolor{tierP}{rgb}{0.15,0.35,0.65}   % blue   -- P: a formal artefact of the module
 \definecolor{tierPs}{rgb}{0.70,0.45,0.05}  % ochre  -- written, not yet
 % verified against the corpus (docs/witness-contract.md §6.6): the star's
 % one denotation, intermediate layers only, zero stars at release
-\definecolor{tierN}{rgb}{0.05,0.40,0.20}   % green  -- verified numerically
+\definecolor{tierN}{rgb}{0.05,0.40,0.20}   % green  -- N: a test of the suite
 \definecolor{tierW}{rgb}{0.00,0.35,0.45}   % teal   -- witness item
 % Line breaking of an id list (contract §6.12 S8): comma-first, "_" only as
 % a fallback.  The break after ", " is the natural interword break (penalty
@@ -100,9 +100,9 @@
 % class-pure and prints [X], no id is invented for it (contract §6.1).
 %   the ids hold INTERNAL ids only -- a \testref, or the names of
 %   declarations of our own Lean file, which are written raw (no macro
-%   around them) and print in tt inside the tag's own brackets, several of
-%   them separated by ','.  An external source is never a key of the tag: it
-%   is a real \cite set next to the tag ([N]~\cite{key}, [P] in~\cite{key}),
+%   around them) and print in tt inside the mark's own brackets, several of
+%   them separated by ','.  An external source is never a key of the mark: it
+%   is a real \cite set next to the mark ([N]~\cite{key}, [P] in~\cite{key}),
 %   so a tag never prints a number in its bracket; a literal \cite token
 %   inside the optional argument raises \PackageError.
 %   the optional argument is read as an ARBITRARY STRING (contract §6.5):
@@ -135,7 +135,7 @@
     \else
       \in@{\cite}{#1}\ifin@%
         \PackageError{witness}{the optional argument of \string\witness\space holds internal ids only}%
-        {An external source is a \string\cite\space set next to the tag, never its key;}%
+        {An external source is a \string\cite\space set next to the mark, never its key;}%
       \else%
         \in@{\testref}{#1}\ifin@
           \witness@inside{#1}{#2}%

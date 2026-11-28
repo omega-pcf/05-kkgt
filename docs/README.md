@@ -8,7 +8,7 @@ This directory contains technical documentation for the shared build and release
 docs/
 ├── README.md          # This file
 ├── architecture.md    # Release system architecture
-├── citations.md       # CSL single-source citation pipeline + witness (tier) contract
+├── citations.md       # CSL single-source citation pipeline and witness contract
 ├── counts.md          # Generated counts ledger (pnpm run counts; never edited by hand)
 ├── figures.md         # Deterministic figure pipeline (the five PDFs)
 ├── installation.md    # Prerequisites and setup

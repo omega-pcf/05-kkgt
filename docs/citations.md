@@ -154,7 +154,7 @@ fails the build otherwise.
 - Reference ordering: **alphabetical** (`sorting=nyt`) per AMS convention;
   rendered author names: **initials** (`giveninits=true`) — the stored-data
   side (full given names in CSL) is §5.
-## 8. Witnesses (tiers)
+## 8. Witnesses
 
 This section is an **index**, not a rule: the witness standard lives in
 [`docs/witness-contract.md`](witness-contract.md) §6 — grammar and the
