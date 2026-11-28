@@ -17,7 +17,7 @@ report's own path is the reference.
 
 | front | state |
 |---|---|
-| release | **0.2.0** published at Zenodo: version `10.5281/zenodo.24635464`, **all versions `10.5281/zenodo.24635463`** — the latter is the working DOI *in the metadata chain*, as in the siblings (01 `…17619486`, 02 `…19492791`, 03 `…21343602`, 04 `…21681394`, each its concept DOI) |
+| release | **0.3.0** published at Zenodo (record `24638232`, description = the v201 abstract): version `10.5281/zenodo.24638232`, **all versions `10.5281/zenodo.24635463`** (0.2.0 was `…24635464`) — the latter is the working DOI *in the metadata chain*, as in the siblings (01 `…17619486`, 02 `…19492791`, 03 `…21343602`, 04 `…21681394`, each its concept DOI) |
 | gates | `pnpm run validate` exit 0 (selfcitations, parity, counts, pytest, lake, type-check); `manifest:check` green — the family-pinned generators are byte-identical to the four siblings |
 | manuscript | 84 pages, `^!` 0, undefined citations and references 0; marks 326 in the family grammar (220 `P` with declaration lists, 106 `N` with test references, 103 of them `\testref`); zero `\tier`, zero `\Lean{}`, zero script pointers, zero `P*` in the body |
 | suite | 582 collected (579 not-slow, 3 slow), 0 failures; census pin 108 distinct `\testref` ids |
@@ -54,7 +54,7 @@ report's own path is the reference.
 
 | # | item | owner | where |
 |---|---|---|---|
-| A | The published Zenodo record 0.2.0 carries the abstract of the previous round in its description; the repository now carries the v201 abstract and the DOIs. Zenodo lets the record's metadata be edited by its owner. | operator | Zenodo record |
+| A | **Closed** by the 0.3.0 deposit: the published record 24638232 carries the v201 abstract and resolves under the all-versions DOI `…24635463`. The 0.2.0 record keeps its own description as a historical version. | — | Zenodo record 24638232 |
 | B | **Closed** — the 232-record citation audit is done: 218 verified, 8 corrected (F1, CMS20ww, DD07, Mal24, Hur98, Ngu26, SGA4, Hal17), 2 unverifiable (the author's in-preparation manuscripts). | — | `20261128_CIT-003_232_record_audit.md` |
 | C | **Closed, with residue** — the manual coverage audit read 316 mark sites: 281 pass; 12 named a test of another quantity (7 re-pointed at the right test, 4 unmarked, 1 prose figure corrected); 14 are partial; 15 numbers are unmarked. The residue is rows C1–C3. | — | `20261128_AUD-002_v201_claim_coverage.md` |
 | C1 | Six claims still need a test before a mark returns: the 1.07-level Coleman–Weinberg reading (l. 1618), the rational-step comparison (l. 2274), the matter-history clause (l. 2393), the φ^5.40–5.62 band (l. 2551), the n=6 ratios 1.99…1.02 (l. 1020) and the imaginary parts up to 9.41 (l. 1087). Two of the original set are filled: the leading 397 GeV mode and the deep limit 2.295 now have tests and marks. | us | this row |
@@ -67,7 +67,7 @@ report's own path is the reference.
 | G | Two records carry their limits in their own notes: `AO15` has no DOI (the SSRN entry is a preprint of the chapter); `ATLAS21zz` and `CMS20ww` cannot carry superscript `⁺`/macron through the `.bib` generator, and note the published symbols. The generator's glyph truncation is a family-level item. | us/author | `citation.csl.json` notes; CIT-003 §Residue |
 | H | Pre-existing: the suite's mpmath Casimir sums differ from the author's shipped console output at the 7th–5th digit (`0.22327442` vs `0.22327434`; depth `1.0694864` vs `1.0695741`). Both agree at the manuscript's printed precision; look before any witness pins either. | us | this row |
 | I | `witness-decisions.md` WD-01 still quotes the retired `\tier[ids]{X}` form, and `docs/citations.md` no longer has the §8.3 that four reports cite for "why there is no R and no L" (the rule now lives in the contract's §5 and §6.9). Both are in SPEC-005's punch list; the reports are dated snapshots and are not edited. | author (on approval) | SPEC-005 §2–§3 |
-| J | Any further release (0.3.0) waits on A, C1–C2, D; nothing is pushed without the operator's word. | operator | — |
+| J | Release 0.3.0 is out (operator's commit `4b3fe40`); the next release waits on C1–C2 and D. Nothing is pushed without the operator's word. | operator | — |
 
 ## 4. What this document deliberately does not do
 
