@@ -4158,8 +4158,4 @@ references:
     end: "197"
     type: article
     volume: "57"
-doi: 10.5281/zenodo.24635464
-identifiers:
-  - type: doi
-    value: 10.5281/zenodo.24635463
-    description: All versions
+doi: 10.5281/zenodo.24635463
