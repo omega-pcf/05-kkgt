@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.3.0](https://github.com/omega-pcf/05-kkgt/compare/v0.2.0...v0.3.0) (2026-11-28)
+
+### Features
+
+* **paper:** name the last three P* sites and state the g2 invariant of the square torus ([db2ea6c](https://github.com/omega-pcf/05-kkgt/commit/db2ea6cc4937e36f6ab254e7745ca48c80161b34))
+
+### Bug Fixes
+
+* **citations:** the eight records the 232-record audit corrected ([d85992b](https://github.com/omega-pcf/05-kkgt/commit/d85992bca1b55ad54859520539a18239479ce3d0))
+* **paper:** bind the wrong witnesses of AUD-002 to the tests that assert their numbers ([eaa1aae](https://github.com/omega-pcf/05-kkgt/commit/eaa1aaeaf860f618a379b51b7cd4487a6f3a8af9))
+* **paper:** point the imported-statements sentence at the class the migration uses ([9e3f18d](https://github.com/omega-pcf/05-kkgt/commit/9e3f18df4cc83072c992b9b7c8e8724d757b75c9))
+* **repo:** keep the family DOI convention — the concept DOI in metadata.doi ([6412851](https://github.com/omega-pcf/05-kkgt/commit/64128511bd1ffadb8dec4f0a24980f024b86f666))
+
 ## 0.2.0 (2026-11-28)
 
 ### Features
