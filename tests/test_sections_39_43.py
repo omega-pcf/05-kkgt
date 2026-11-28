@@ -946,18 +946,9 @@ class TestSection42TwoCoordinatesAndTheStep:
         assert ov == pytest.approx(expected, abs=1e-12)
         assert (ov < 1e-12) == (p == 0.5)
 
-    @pytest.mark.parametrize(
-        "p,q,dev_bg,dev_obs",
-        [(21, 13, 0.8, 71.2), (34, 21, 0.3, 27.1), (55, 34, 0.1, 10.4),
-         (89, 55, 0.0, 4.0), (144, 89, 0.0, 1.5), (233, 144, 0.0, 0.6)],
-    )
-    def test_rational_step_versus_the_contrast(self, p, q, dev_bg, dev_obs):
-        """I5: a rational step p/q moves the background and the observer level."""
-        f = LN_PHI / math.log(p / q)
-        bg = abs(11.97 * f - 11.97) / 0.05
-        obs = abs(583.789 * f - 583.789) / 0.028
-        assert round(bg, 1) == dev_bg, (p, q, bg)
-        assert round(obs, 1) == dev_obs, (p, q, obs)
+    # The rational-step comparison moved to the measured normalisation
+    # (11.953 +- 0.026) of the v201 round: see
+    # tests/test_v201_sections_b.py::TestSection42RationalStepAgainstTheMeasuredMode.
 
     def test_three_sigma_criterion(self):
         """From 144/89 on the reading stays within 3 sigma of the golden one."""
