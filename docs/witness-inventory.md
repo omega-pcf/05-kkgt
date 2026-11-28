@@ -14,9 +14,9 @@ Measured over the tracked manuscript sources (`main.tex` and `src/**/*.tex`) —
 | own-line `\witness[ids]{N}` | 0 |
 | own-line `\witness{P}` (bare) | 0 |
 | own-line `\witness{N}` (bare) | 0 |
-| inline `\witness[ids]{P}` | 197 |
+| inline `\witness[ids]{P}` | 200 |
 | inline `\witness[ids]{N}` | 99 |
-| inline `\witness{P}` (bare) | 13 |
+| inline `\witness{P}` (bare) | 14 |
 | inline `\witness{N}` (bare) | 3 |
 | `\witness[\testref{…}]{N}` marks | 99 |
 
