@@ -128,7 +128,8 @@
     },
     "DOI": "10.1142/S0217751X2647010X",
     "URL": "https://doi.org/10.1142/S0217751X2647010X",
-    "note": "arXiv:2412.14014; 2024 preprint, key Mal24 keeps the preprint year (journal publication 2026)"
+    "note": "arXiv:2412.14014; 2024 preprint, key Mal24 keeps the preprint year (journal publication 2026)",
+    "article-number": "2647010"
   },
   {
     "id": "Sus21",
@@ -1315,7 +1316,11 @@
     "title": "Scientific representation",
     "author": [
       {
-        "given": "J.",
+        "given": "Roman",
+        "family": "Frigg"
+      },
+      {
+        "given": "James",
         "family": "Nguyen"
       }
     ],
@@ -1808,7 +1813,7 @@
   {
     "id": "F1",
     "type": "posted-content",
-    "title": "Odd Zeta Values from the PCF Torus: φ and π as Arithmetic-Geometric Sources",
+    "title": "Odd Zeta Values from Pentagonal 𝔽₁-Descent: a Λ-structure on ℤ[φ], the character χ₅, and the zeta function",
     "author": [
       {
         "given": "Jorge Armando",
@@ -3740,10 +3745,6 @@
     "title": "Théorie des topos et cohomologie étale des schémas (SGA 4)",
     "author": [
       {
-        "given": "Michael",
-        "family": "Artin"
-      },
-      {
         "given": "Alexander",
         "family": "Grothendieck"
       },
@@ -4230,7 +4231,92 @@
     "title": "A formal proof of the Kepler conjecture",
     "author": [
       {
-        "literal": "T. Hales et al."
+        "given": "Thomas",
+        "family": "Hales"
+      },
+      {
+        "given": "Mark",
+        "family": "Adams"
+      },
+      {
+        "given": "Gertrud",
+        "family": "Bauer"
+      },
+      {
+        "given": "Tat Dat",
+        "family": "Dang"
+      },
+      {
+        "given": "John",
+        "family": "Harrison"
+      },
+      {
+        "given": "Le Truong",
+        "family": "Hoang"
+      },
+      {
+        "given": "Cezary",
+        "family": "Kaliszyk"
+      },
+      {
+        "given": "Victor",
+        "family": "Magron"
+      },
+      {
+        "given": "Sean",
+        "family": "McLaughlin"
+      },
+      {
+        "given": "Tat Thang",
+        "family": "Nguyen"
+      },
+      {
+        "given": "Quang Truong",
+        "family": "Nguyen"
+      },
+      {
+        "given": "Tobias",
+        "family": "Nipkow"
+      },
+      {
+        "given": "Steven",
+        "family": "Obua"
+      },
+      {
+        "given": "Joseph",
+        "family": "Pleso"
+      },
+      {
+        "given": "Jason",
+        "family": "Rute"
+      },
+      {
+        "given": "Alexey",
+        "family": "Solovyev"
+      },
+      {
+        "given": "Thi Hoai An",
+        "family": "Ta"
+      },
+      {
+        "given": "Nam Trung",
+        "family": "Tran"
+      },
+      {
+        "given": "Thi Diep",
+        "family": "Trieu"
+      },
+      {
+        "given": "Josef",
+        "family": "Urban"
+      },
+      {
+        "given": "Ky",
+        "family": "Vu"
+      },
+      {
+        "given": "Roland",
+        "family": "Zumkeller"
       }
     ],
     "issued": {
@@ -4720,7 +4806,7 @@
   {
     "id": "Hur98",
     "type": "article-journal",
-    "title": "Über die Composition der quadratischen Formen von beliebig vielen Variablen",
+    "title": "Über die Composition der quadratischen Formen von beliebig vielen Variabeln",
     "author": [
       {
         "given": "Adolf",
@@ -5106,7 +5192,7 @@
   {
     "id": "DD07",
     "type": "article-journal",
-    "title": "Computational complexity of the landscape I",
+    "title": "Computational complexity of the landscape: Part I",
     "author": [
       {
         "given": "Frederik",
@@ -5526,7 +5612,7 @@
     "issued": {
       "date-parts": [
         [
-          2020
+          2022
         ]
       ]
     },

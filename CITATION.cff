@@ -993,8 +993,10 @@ references:
     notes: arXiv:2504.04226
     type: historical-work
   - authors:
+      - family-names: Frigg
+        given-names: Roman
       - family-names: Nguyen
-        given-names: J.
+        given-names: James
     identifiers:
       - type: url
         value: https://plato.stanford.edu/entries/scientific-representation/
@@ -1334,8 +1336,8 @@ references:
     identifiers:
       - type: doi
         value: 10.5281/zenodo.19492791
-    title: "Odd Zeta Values from the PCF Torus: φ and π as Arithmetic-Geometric
-      Sources"
+    title: "Odd Zeta Values from Pentagonal 𝔽₁-Descent: a Λ-structure on ℤ[φ], the
+      character χ₅, and the zeta function"
     date-published: 2026-01-01
     year: 2026
     publisher:
@@ -2575,8 +2577,6 @@ references:
     end: "687"
     type: generic
   - authors:
-      - family-names: Artin
-        given-names: Michael
       - family-names: Grothendieck
         given-names: Alexander
       - family-names: Verdier
@@ -2886,7 +2886,50 @@ references:
     type: article
     volume: "1"
   - authors:
-      - name: T. Hales et al.
+      - family-names: Hales
+        given-names: Thomas
+      - family-names: Adams
+        given-names: Mark
+      - family-names: Bauer
+        given-names: Gertrud
+      - family-names: Dang
+        given-names: Tat Dat
+      - family-names: Harrison
+        given-names: John
+      - family-names: Hoang
+        given-names: Le Truong
+      - family-names: Kaliszyk
+        given-names: Cezary
+      - family-names: Magron
+        given-names: Victor
+      - family-names: McLaughlin
+        given-names: Sean
+      - family-names: Nguyen
+        given-names: Tat Thang
+      - family-names: Nguyen
+        given-names: Quang Truong
+      - family-names: Nipkow
+        given-names: Tobias
+      - family-names: Obua
+        given-names: Steven
+      - family-names: Pleso
+        given-names: Joseph
+      - family-names: Rute
+        given-names: Jason
+      - family-names: Solovyev
+        given-names: Alexey
+      - family-names: Ta
+        given-names: Thi Hoai An
+      - family-names: Tran
+        given-names: Nam Trung
+      - family-names: Trieu
+        given-names: Thi Diep
+      - family-names: Urban
+        given-names: Josef
+      - family-names: Vu
+        given-names: Ky
+      - family-names: Zumkeller
+        given-names: Roland
     doi: 10.1017/fmp.2017.1
     identifiers:
       - type: doi
@@ -3212,7 +3255,7 @@ references:
   - authors:
       - family-names: Hurwitz
         given-names: Adolf
-    title: Über die Composition der quadratischen Formen von beliebig vielen Variablen
+    title: Über die Composition der quadratischen Formen von beliebig vielen Variabeln
     date-published: 1898-01-01
     year: 1898
     journal: Nachrichten von der Gesellschaft der Wissenschaften zu Göttingen,
@@ -3473,7 +3516,7 @@ references:
     identifiers:
       - type: doi
         value: 10.1016/j.aop.2006.07.013
-    title: Computational complexity of the landscape I
+    title: "Computational complexity of the landscape: Part I"
     date-published: 2007-01-01
     year: 2007
     issue: "5"
@@ -3758,8 +3801,8 @@ references:
       final state with 138 fb⁻<sup>1</sup> of proton–proton collisions at √s =
       13 TeV
     url: https://cms-results.web.cern.ch/cms-results/public-results/preliminary-results/HIG-20-016/index.html
-    date-published: 2020-01-01
-    year: 2020
+    date-published: 2022-01-01
+    year: 2022
     journal: CMS Physics Analysis Summary
     notes: CMS-PAS-HIG-20-016; as quoted in KLMR22
     type: report

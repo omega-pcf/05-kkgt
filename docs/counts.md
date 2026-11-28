@@ -10,8 +10,8 @@
 | `pytest.collected` | 580 | `uv run pytest tests/ -q --collect-only` | `README.md` (`suite`), `tests/README.md` (`commands`), `tests/README.md` (`suite-total`), `main.tex` (`macros`), `main.tex` (`suite-total`) |
 | `pytest.not_slow` | 577 | `uv run pytest tests/ -q -m 'not slow' --collect-only` | `README.md` (`suite`), `tests/README.md` (`commands`), `main.tex` (`macros`), `main.tex` (`suite-not-slow`) |
 | `pytest.census` | 13 | `uv run pytest tests/test_section_census.py -q --collect-only` | — |
-| `testref.occurrences` | 121 | occurrences of `\testref{` in `main.tex` | — |
-| `testref.distinct` | 107 | distinct ids inside `\testref{…}` in `main.tex` | — |
+| `testref.occurrences` | 117 | occurrences of `\testref{` in `main.tex` | — |
+| `testref.distinct` | 102 | distinct ids inside `\testref{…}` in `main.tex` | — |
 | `lean.theorems` | 185 | declarations in `lean/TorreKK_LYR_v43.lean` (comments stripped) | `README.md` (`lean`), `main.tex` (`macros`), `main.tex` (`lean`) |
 | `lean.axioms` | 6 | axioms in `lean/TorreKK_LYR_v43.lean` (comments stripped) | `README.md` (`lean`), `main.tex` (`macros`), `main.tex` (`lean`), `main.tex` (`axioms`) |
 | `lean.sorry` | 0 | `sorry` in `lean/TorreKK_LYR_v43.lean` (comments stripped) | `README.md` (`lean`), `main.tex` (`macros`), `main.tex` (`lean`), `main.tex` (`sorry-claim`) |
