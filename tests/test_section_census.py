@@ -175,8 +175,9 @@ class TestTexTestRefs:
         """
         assert set(CITED_IN_TEX) == {
             # W7 (WIT-004) set, rebound by AUD-002 and extended with the
-            # G1/G9 fills: a testref enters only after the test that asserts
-            # the sentence's own number has been read.
+            # AUD-002 fills (G1, G9, C3 and the four claims whose test the
+            # audit could not see from the cited bracket); a testref enters
+            # only after the test that asserts the sentence's number is read.
             "test_alternatives_for_the_bottom_level",
             "test_black_hole_threshold",
             "test_bottom_of_the_throat",
@@ -205,6 +206,7 @@ class TestTexTestRefs:
             "test_lattice_points_follow_the_area_on_average",
             "test_layer_growth",
             "test_m_phi_11_is_62_5_gev",
+            "test_mass_ratios_of_imp_a1",
             "test_neither_reading_fixes_the_other",
             "test_no_other_diagonal_measure_is_reflection_positive",
             "test_offset_of_j1_zeros_tends_to_one_quarter",
@@ -230,6 +232,7 @@ class TestTexTestRefs:
             "test_the_antipodal_map_and_j",
             "test_the_antipodal_map_is_unique",
             "test_the_arity_reads_the_sum_and_gets_b_to_the_m_plus_its_inverse_plus_one",
+            "test_the_background_deviation_against_the_measured_mode",
             "test_the_bound_at_the_bottom_and_the_bridges",
             "test_the_closed_ring_has_a_complex_spectrum_and_the_open_one_does_not",
             "test_the_curvature_term_on_the_infrared_brane",
@@ -263,6 +266,7 @@ class TestTexTestRefs:
             "test_the_reflection_carries_one_operator_to_the_other",
             "test_the_residual_table_of_the_dimensions",
             "test_the_scale_in_powers_of_two_is_the_printed_8_30",
+            "test_the_sector_scales_read_off_the_second_graviton_mode",
             "test_the_square_torus_has_g3_zero_and_g2_the_gamma_value",
             "test_the_static_patch_is_a_quarter",
             "test_the_ten_moduli_of_clock_24_are_the_divisors_of_144",
