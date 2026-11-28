@@ -516,3 +516,66 @@ semantics). Nothing in this campaign pushes or releases.
 - `docs/citations.md` §8.3 — why there is no `R` and no `L`.
 - `docs/usage.md` §Commits and §Versioning — the type table and the semver chain D2 rules under.
 - `docs/reports/20261120_PEND-001_status_and_pending.md` — updated at W8 (the v165 wait is superseded by this round's arrival).
+---
+
+# Wave W1 — applied
+
+| Field | Value |
+|---|---|
+| **wave** | W1 of §4 — *the upsert, as received* |
+| **date** | 2026-11-28 |
+| **commit** | `6684f0e` — `feat: add the author round v201 sources as received` |
+| **outcome** | every file byte-exact against the zip; the tree is declared red until W7/W8 |
+
+- **Landed:** `main.tex` ← `kk_golden_throat_v201.tex` (`bae96d2d`);
+  `lean/TorreKK_LYR_v35.lean` deleted, `TorreKK_LYR_v43.lean` added
+  (`5b55413d`); five `images/fig_*.pdf` replaced; `reproduce_v201.py`,
+  `figuras_v201.py`, `pdfdata/NNPDF23_lo_as_0130_qed_0000.dat` at their
+  zip paths. Git reported the Lean swap as a rename (85%).
+- **Gate:** md5 of the 10 committed files == the zip member, 10/10 OK;
+  tree clean after. No build gate by design (red window declared).
+- **Not landed (by decision, §5):** the eight `NNN.py` build/edit scripts
+  of the v197 zip (absent this round), `run_v201_all.txt`, the author's
+  PDF.
+
+# Wave W2 — applied
+
+| Field | Value |
+|---|---|
+| **wave** | W2 of §4 — *the structural conversion* |
+| **date** | 2026-11-28 |
+| **commit** | `9509264` — `refactor(paper): re-apply the amsart conversion and the shell apparatus to the v201 manuscript` |
+| **outcome** | build green (exit 0, `grep -c '^!' build/main.log` = 0); undefined citations declared until W3 |
+
+- **Splice:** our preamble (witness system, colours, `\code`/`\testref`/
+  `\witness`/`\wtag`, `\Count` macros, hyperref/graphicspath) + our
+  frontmatter blocks (`\title[short]`, per-author address/email, family
+  date line with selfcite markers, `\keywords`) + **his abstract text** in
+  our wrapper + his `Tiers:` legend (temporary, W7 rewrites it) + our
+  `\tableofcontents` + **his body entire**, including his
+  `\begin{thebibliography}` (W3's source).
+- **Compat shims:** `\tier` (one-arg), `\Lean`, `\LeanCW` and
+  `\usepackage{longtable}` (his body uses three longtables) in a marked
+  block inside `\makeatletter…\makeatother` (first attempt defined outside
+  the @-scope and the build failed on `\brk@us`; corrected). The block and
+  its callers leave together in W7.
+- **Counts regions:** the seven prose regions (`sections`, `suite-total`,
+  `suite-not-slow`, `sections-map`, `lean`, `axioms`, `sorry-claim`)
+  restored around the claims they measure — his Code-and-data keeps its
+  content facts (the (1)–(52) list, `pdfdata/`, the environment versions),
+  our package/test-suite frame returns, and the Lean sentence keeps his
+  "not yet compiled" until W4. Two obstacles surfaced and were closed
+  in-wave: `scripts/tasks/counts.ts` pointed at the deleted
+  `TorreKK_LYR_v35.lean`, and the seven regions had no anchors in his
+  body.
+- **Referent sweep (planned for W4, forced here by the build):**
+  `scripts/tasks/counts.ts`, `package.json` (`verify:lean`),
+  `lean/lakefile.toml` (target + lib name), `README.md` (pin and command)
+  moved to v43. Dated reports untouched.
+- **Generated and committed with the wave:** `src/bibliography.bib`
+  (regenerated from the 204-record CSL), `docs/counts.md`,
+  `checksums.txt`, `build/document-v0.1.0.pdf`, `.zenodo.json`,
+  `CITATION.cff`.
+- **Declared red:** 28 undefined citations (W3), parity (no `\testref`
+  surviving), census, inventory (his figures), 216 `\tier` + 195 `\Lean`
+  + 9 `\LeanCW` sites (W7).
