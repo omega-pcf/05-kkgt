@@ -5300,5 +5300,784 @@
     "publisher": "John Wiley & Sons",
     "edition": "2",
     "note": "Theorem 4.1 (§4.5), p. 164: the quotient rule; no DOI in Crossref; pages from the Wiley issue, ISBN 0-471-00005-1; zbMATH Zbl 0148.28201 credits Blaisdell for the same edition"
+  },
+  {
+    "id": "ABL17",
+    "type": "article-journal",
+    "title": "Positive geometries and canonical forms",
+    "author": [
+      {
+        "family": "Arkani-Hamed",
+        "given": "N."
+      },
+      {
+        "family": "Bai",
+        "given": "Y."
+      },
+      {
+        "family": "Lam",
+        "given": "T."
+      }
+    ],
+    "container-title": "Journal of High Energy Physics",
+    "volume": "2017",
+    "issue": "11",
+    "page": "39",
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "DOI": "10.1007/JHEP11(2017)039",
+    "URL": "https://doi.org/10.1007/JHEP11(2017)039"
+  },
+  {
+    "id": "AHT14",
+    "type": "article-journal",
+    "title": "The amplituhedron",
+    "author": [
+      {
+        "family": "Arkani-Hamed",
+        "given": "N."
+      },
+      {
+        "family": "Trnka",
+        "given": "J."
+      }
+    ],
+    "container-title": "Journal of High Energy Physics",
+    "volume": "2014",
+    "issue": "10",
+    "page": "30",
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "DOI": "10.1007/JHEP10(2014)030",
+    "URL": "https://doi.org/10.1007/JHEP10(2014)030"
+  },
+  {
+    "id": "AO15",
+    "type": "chapter",
+    "title": "Ontology: philosophical discussions and implications for organization studies",
+    "author": [
+      {
+        "family": "Al-Amoudi",
+        "given": "I."
+      },
+      {
+        "family": "O'Mahoney",
+        "given": "J."
+      }
+    ],
+    "editor": [
+      {
+        "family": "Greenwood",
+        "given": "M."
+      },
+      {
+        "family": "Mir",
+        "given": "R."
+      },
+      {
+        "family": "Willmott",
+        "given": "H."
+      }
+    ],
+    "container-title": "Routledge Companion to Philosophy in Organization Studies",
+    "publisher": "Routledge",
+    "page": "15-32",
+    "issued": {
+      "date-parts": [
+        [
+          2015
+        ]
+      ]
+    },
+    "note": "Routledge Companions in Business, Management and Accounting; no DOI in Crossref for the chapter itself"
+  },
+  {
+    "id": "ATLAS21zz",
+    "type": "article-journal",
+    "title": "Search for heavy resonances decaying into a pair of Z bosons in the four-lepton and the two-lepton-two-neutrino final states using 139 fb⁻¹ of proton–proton collisions at √s = 13 TeV with the ATLAS detector",
+    "author": [
+      {
+        "literal": "ATLAS Collaboration"
+      }
+    ],
+    "container-title": "The European Physical Journal C",
+    "volume": "81",
+    "issue": "4",
+    "page": "332",
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "DOI": "10.1140/epjc/s10052-021-09013-y",
+    "URL": "https://doi.org/10.1140/epjc/s10052-021-09013-y",
+    "note": "published title gives the two final states in symbols (four charged leptons, and two charged leptons plus a neutrino--antineutrino pair); the superscript and combining marks are not carried by the BibLaTeX pipeline, so they are spelled out here"
+  },
+  {
+    "id": "BGS84",
+    "type": "article-journal",
+    "title": "Characterization of chaotic quantum spectra and universality of level fluctuation laws",
+    "author": [
+      {
+        "family": "Bohigas",
+        "given": "O."
+      },
+      {
+        "family": "Giannoni",
+        "given": "M.-J."
+      },
+      {
+        "family": "Schmit",
+        "given": "C."
+      }
+    ],
+    "container-title": "Physical Review Letters",
+    "volume": "52",
+    "issue": "1",
+    "page": "1-4",
+    "issued": {
+      "date-parts": [
+        [
+          1984
+        ]
+      ]
+    },
+    "DOI": "10.1103/PhysRevLett.52.1",
+    "URL": "https://doi.org/10.1103/PhysRevLett.52.1"
+  },
+  {
+    "id": "Ban20",
+    "type": "article-journal",
+    "title": "Holographic space-time and quantum information",
+    "author": [
+      {
+        "family": "Banks",
+        "given": "T."
+      }
+    ],
+    "container-title": "Frontiers in Physics",
+    "volume": "8",
+    "page": "111",
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "DOI": "10.3389/fphy.2020.00111",
+    "URL": "https://doi.org/10.3389/fphy.2020.00111",
+    "note": "arXiv:2001.08205"
+  },
+  {
+    "id": "CCFR25",
+    "type": "posted-content",
+    "title": "Additional evidence of a new 690 GeV scalar resonance",
+    "author": [
+      {
+        "family": "Consoli",
+        "given": "M."
+      },
+      {
+        "family": "Cosmai",
+        "given": "L."
+      },
+      {
+        "family": "Fabbri",
+        "given": "F."
+      },
+      {
+        "family": "Rupp",
+        "given": "G."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "DOI": "10.48550/arXiv.2501.03708",
+    "URL": "https://arxiv.org/abs/2501.03708",
+    "note": "arXiv:2501.03708"
+  },
+  {
+    "id": "CMS20ww",
+    "type": "report",
+    "title": "Search for high mass resonances decaying into W+W− in the dileptonic final state with 138 fb⁻¹ of proton–proton collisions at √s = 13 TeV",
+    "author": [
+      {
+        "literal": "CMS Collaboration"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "container-title": "CMS Physics Analysis Summary",
+    "URL": "https://cms-results.web.cern.ch/cms-results/public-results/preliminary-results/HIG-20-016/index.html",
+    "note": "CMS-PAS-HIG-20-016; as quoted in KLMR22"
+  },
+  {
+    "id": "CMS26zz",
+    "type": "posted-content",
+    "title": "Search for a new heavy scalar resonance decaying to a pair of Z bosons in the four-lepton final state in proton-proton collisions at √s = 13 TeV",
+    "author": [
+      {
+        "literal": "CMS Collaboration"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.48550/arXiv.2605.26462",
+    "URL": "https://arxiv.org/abs/2605.26462",
+    "note": "arXiv:2605.26462"
+  },
+  {
+    "id": "CSTY26",
+    "type": "article-journal",
+    "title": "On the phase of the de Sitter density of states",
+    "author": [
+      {
+        "family": "Chen",
+        "given": "Y."
+      },
+      {
+        "family": "Stanford",
+        "given": "D."
+      },
+      {
+        "family": "Tang",
+        "given": "H."
+      },
+      {
+        "family": "Yang",
+        "given": "Z."
+      }
+    ],
+    "container-title": "Journal of High Energy Physics",
+    "volume": "2026",
+    "issue": "5",
+    "page": "68",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.1007/JHEP05(2026)068",
+    "URL": "https://doi.org/10.1007/JHEP05(2026)068",
+    "note": "arXiv:2511.01400"
+  },
+  {
+    "id": "DHR03b",
+    "type": "article-journal",
+    "title": "Brane localized curvature for warped gravitons",
+    "author": [
+      {
+        "family": "Davoudiasl",
+        "given": "H."
+      },
+      {
+        "family": "Hewett",
+        "given": "J. L."
+      },
+      {
+        "family": "Rizzo",
+        "given": "T. G."
+      }
+    ],
+    "container-title": "Journal of High Energy Physics",
+    "volume": "2003",
+    "issue": "8",
+    "page": "034",
+    "issued": {
+      "date-parts": [
+        [
+          2003
+        ]
+      ]
+    },
+    "DOI": "10.1088/1126-6708/2003/08/034",
+    "URL": "https://doi.org/10.1088/1126-6708/2003/08/034"
+  },
+  {
+    "id": "DTW23",
+    "type": "article-journal",
+    "title": "Algebraic tunings",
+    "author": [
+      {
+        "family": "Dettmann",
+        "given": "C. P."
+      },
+      {
+        "family": "Taylor-West",
+        "given": "L."
+      }
+    ],
+    "container-title": "Journal of Mathematics and Music",
+    "volume": "18",
+    "issue": "2",
+    "page": "203-216",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "DOI": "10.1080/17459737.2023.2234126",
+    "URL": "https://doi.org/10.1080/17459737.2023.2234126",
+    "note": "published online 2023; issue year 2024"
+  },
+  {
+    "id": "Daw85",
+    "type": "article-journal",
+    "title": "The effective W approximation",
+    "author": [
+      {
+        "family": "Dawson",
+        "given": "S."
+      }
+    ],
+    "container-title": "Nuclear Physics B",
+    "volume": "249",
+    "issue": "1",
+    "page": "42-60",
+    "issued": {
+      "date-parts": [
+        [
+          1985
+        ]
+      ]
+    },
+    "DOI": "10.1016/0550-3213(85)90038-0",
+    "URL": "https://doi.org/10.1016/0550-3213(85)90038-0"
+  },
+  {
+    "id": "Des37",
+    "type": "book",
+    "title": "Discours de la méthode pour bien conduire sa raison, et chercher la vérité dans les sciences",
+    "author": [
+      {
+        "family": "Descartes",
+        "given": "R."
+      }
+    ],
+    "publisher": "Ian Maire",
+    "publisher-place": "Leyde",
+    "issued": {
+      "date-parts": [
+        [
+          1637
+        ]
+      ]
+    },
+    "note": "first edition; no DOI"
+  },
+  {
+    "id": "Dys62",
+    "type": "article-journal",
+    "title": "The threefold way. Algebraic structure of symmetry groups and ensembles in quantum mechanics",
+    "author": [
+      {
+        "family": "Dyson",
+        "given": "F. J."
+      }
+    ],
+    "container-title": "Journal of Mathematical Physics",
+    "volume": "3",
+    "issue": "6",
+    "page": "1199-1215",
+    "issued": {
+      "date-parts": [
+        [
+          1962
+        ]
+      ]
+    },
+    "DOI": "10.1063/1.1703863",
+    "URL": "https://doi.org/10.1063/1.1703863"
+  },
+  {
+    "id": "FW87",
+    "type": "article-journal",
+    "title": "Adelic string amplitudes",
+    "author": [
+      {
+        "family": "Freund",
+        "given": "P. G. O."
+      },
+      {
+        "family": "Witten",
+        "given": "E."
+      }
+    ],
+    "container-title": "Physics Letters B",
+    "volume": "199",
+    "issue": "2",
+    "page": "191-194",
+    "issued": {
+      "date-parts": [
+        [
+          1987
+        ]
+      ]
+    },
+    "DOI": "10.1016/0370-2693(87)91357-8",
+    "URL": "https://doi.org/10.1016/0370-2693(87)91357-8"
+  },
+  {
+    "id": "HLM19",
+    "type": "article-journal",
+    "title": "p-adic CFT is a holographic tensor network",
+    "author": [
+      {
+        "family": "Hung",
+        "given": "L.-Y."
+      },
+      {
+        "family": "Li",
+        "given": "W."
+      },
+      {
+        "family": "Melby-Thompson",
+        "given": "C. M."
+      }
+    ],
+    "container-title": "Journal of High Energy Physics",
+    "volume": "2019",
+    "issue": "4",
+    "page": "170",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "DOI": "10.1007/JHEP04(2019)170",
+    "URL": "https://doi.org/10.1007/JHEP04(2019)170"
+  },
+  {
+    "id": "HSSS12",
+    "type": "article-journal",
+    "title": "Tree-like structure of eternal inflation: a solvable model",
+    "author": [
+      {
+        "family": "Harlow",
+        "given": "D."
+      },
+      {
+        "family": "Shenker",
+        "given": "S. H."
+      },
+      {
+        "family": "Stanford",
+        "given": "D."
+      },
+      {
+        "family": "Susskind",
+        "given": "L."
+      }
+    ],
+    "container-title": "Physical Review D",
+    "volume": "85",
+    "issue": "6",
+    "page": "063516",
+    "issued": {
+      "date-parts": [
+        [
+          2012
+        ]
+      ]
+    },
+    "DOI": "10.1103/PhysRevD.85.063516",
+    "URL": "https://doi.org/10.1103/PhysRevD.85.063516"
+  },
+  {
+    "id": "KLMR22",
+    "type": "posted-content",
+    "title": "Searches for scalars at LHC and interpretation of the findings",
+    "author": [
+      {
+        "family": "Kundu",
+        "given": "A."
+      },
+      {
+        "family": "Le Yaouanc",
+        "given": "A."
+      },
+      {
+        "family": "Mondal",
+        "given": "P."
+      },
+      {
+        "family": "Richard",
+        "given": "F."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "DOI": "10.48550/arXiv.2211.11723",
+    "URL": "https://arxiv.org/abs/2211.11723",
+    "note": "arXiv:2211.11723"
+  },
+  {
+    "id": "KW14",
+    "type": "article-journal",
+    "title": "KP solitons and total positivity for the Grassmannian",
+    "author": [
+      {
+        "family": "Kodama",
+        "given": "Y."
+      },
+      {
+        "family": "Williams",
+        "given": "L."
+      }
+    ],
+    "container-title": "Inventiones mathematicae",
+    "volume": "198",
+    "issue": "3",
+    "page": "637-699",
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "DOI": "10.1007/s00222-014-0506-3",
+    "URL": "https://doi.org/10.1007/s00222-014-0506-3"
+  },
+  {
+    "id": "Len51",
+    "type": "article-journal",
+    "title": "The ratio of proton and electron masses",
+    "author": [
+      {
+        "family": "Lenz",
+        "given": "F."
+      }
+    ],
+    "container-title": "Physical Review",
+    "volume": "82",
+    "issue": "4",
+    "page": "554",
+    "issued": {
+      "date-parts": [
+        [
+          1951
+        ]
+      ]
+    },
+    "DOI": "10.1103/PhysRev.82.554.2",
+    "URL": "https://doi.org/10.1103/PhysRev.82.554.2"
+  },
+  {
+    "id": "Lin69",
+    "type": "article-journal",
+    "title": "On extensions of elementary logic",
+    "author": [
+      {
+        "family": "Lindström",
+        "given": "P."
+      }
+    ],
+    "container-title": "Theoria",
+    "volume": "35",
+    "issue": "1",
+    "page": "1-11",
+    "issued": {
+      "date-parts": [
+        [
+          1969
+        ]
+      ]
+    },
+    "DOI": "10.1111/j.1755-2567.1969.tb00356.x",
+    "URL": "https://doi.org/10.1111/j.1755-2567.1969.tb00356.x"
+  },
+  {
+    "id": "MNR22",
+    "type": "article-journal",
+    "title": "The line of fifths and the co-evolution of tonal pitch-classes",
+    "author": [
+      {
+        "family": "Moss",
+        "given": "F. C."
+      },
+      {
+        "family": "Neuwirth",
+        "given": "M."
+      },
+      {
+        "family": "Rohrmeier",
+        "given": "M."
+      }
+    ],
+    "container-title": "Journal of Mathematics and Music",
+    "volume": "17",
+    "issue": "2",
+    "page": "173-197",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "DOI": "10.1080/17459737.2022.2044927",
+    "URL": "https://doi.org/10.1080/17459737.2022.2044927",
+    "note": "published online 2022; issue year 2023"
+  },
+  {
+    "id": "NNPDF13",
+    "type": "article-journal",
+    "title": "Parton distributions with QED corrections",
+    "author": [
+      {
+        "literal": "R. D. Ball et al."
+      }
+    ],
+    "container-title": "Nuclear Physics B",
+    "volume": "877",
+    "issue": "2",
+    "page": "290-320",
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.nuclphysb.2013.10.010",
+    "URL": "https://doi.org/10.1016/j.nuclphysb.2013.10.010",
+    "note": "NNPDF Collaboration; the set NNPDF23_lo_as_0130_qed"
+  },
+  {
+    "id": "Pag93",
+    "type": "article-journal",
+    "title": "Average entropy of a subsystem",
+    "author": [
+      {
+        "family": "Page",
+        "given": "D. N."
+      }
+    ],
+    "container-title": "Physical Review Letters",
+    "volume": "71",
+    "issue": "9",
+    "page": "1291-1294",
+    "issued": {
+      "date-parts": [
+        [
+          1993
+        ]
+      ]
+    },
+    "DOI": "10.1103/PhysRevLett.71.1291",
+    "URL": "https://doi.org/10.1103/PhysRevLett.71.1291"
+  },
+  {
+    "id": "Pos06",
+    "type": "posted-content",
+    "title": "Total positivity, Grassmannians, and networks",
+    "author": [
+      {
+        "family": "Postnikov",
+        "given": "A."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2006
+        ]
+      ]
+    },
+    "DOI": "10.48550/arXiv.math/0609764",
+    "URL": "https://arxiv.org/abs/math/0609764",
+    "note": "arXiv:math/0609764"
+  },
+  {
+    "id": "SSV01",
+    "type": "posted-content",
+    "title": "Les Houches lectures on de Sitter space",
+    "author": [
+      {
+        "family": "Spradlin",
+        "given": "M."
+      },
+      {
+        "family": "Strominger",
+        "given": "A."
+      },
+      {
+        "family": "Volovich",
+        "given": "A."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2001
+        ]
+      ]
+    },
+    "DOI": "10.48550/arXiv.hep-th/0110007",
+    "URL": "https://arxiv.org/abs/hep-th/0110007",
+    "note": "arXiv:hep-th/0110007"
+  },
+  {
+    "id": "Ven68",
+    "type": "article-journal",
+    "title": "Construction of a crossing-symmetric, Regge-behaved amplitude for linearly rising trajectories",
+    "author": [
+      {
+        "family": "Veneziano",
+        "given": "G."
+      }
+    ],
+    "container-title": "Il Nuovo Cimento A",
+    "volume": "57",
+    "page": "190-197",
+    "issued": {
+      "date-parts": [
+        [
+          1968
+        ]
+      ]
+    },
+    "DOI": "10.1007/BF02824451",
+    "URL": "https://doi.org/10.1007/BF02824451"
   }
 ]
