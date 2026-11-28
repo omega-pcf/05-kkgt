@@ -157,7 +157,7 @@ const PYTEST = 'uv run pytest tests/ -q';
 const CENSUS = 'tests/test_section_census.py';
 
 /** Lean sources whose statistics the docs state (comments stripped). */
-const LEAN_FILES = ['lean/TorreKK_LYR_v35.lean'];
+const LEAN_FILES = ['lean/TorreKK_LYR_v43.lean'];
 
 /** The manuscript whose `\testref{...}` anchors the docs state. */
 const TEX = 'main.tex';

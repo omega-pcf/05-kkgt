@@ -1,31 +1,159 @@
-\documentclass[11pt]{article}
+\pdfoutput=1
+\documentclass[11pt,reqno]{amsart}
+
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,amsthm}
+% U+2212 (minus sign) reaches the bibliography through biber when a title
+% carries a Unicode superscript minus; pdflatex has no default mapping for it.
+\DeclareUnicodeCharacter{2212}{-}
 \usepackage[margin=1in]{geometry}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage{array}
-\usepackage{longtable}
 \usepackage{graphicx}
+\graphicspath{{images/}}
 \usepackage{float}
-\usepackage{xcolor}
+\usepackage{xcolor}\definecolor{linkred}{rgb}{0.78,0.08,0.12}
+\usepackage[backend=biber,style=numeric,sorting=nyt,giveninits=true,doi=true,url=true,isbn=false]{biblatex}
+\addbibresource{src/bibliography.bib}
+\AtEveryBibitem{\iffieldundef{doi}{}{\clearfield{url}}}
 \usepackage{hyperref}
-\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=linkred,citecolor=blue}
 
 \newcommand{\golden}{\varphi}
-\newcommand{\pending}[1]{{\color{red}[#1]}}
-\providecommand{\tier}[1]{{\footnotesize\textbf{[#1]}}}
-% allow line breaks after underscores, commas and dots inside code names
+% ---------------------------------------------------------------------------
+% Witness system.  Colour by class; a mark with ids stays inline \witness[ids]{X}
+% and moves to a line of its own in list form, P[name1, name2], when the gates
+% of docs/citations.md section 8.5 hold: two ids or more at 35 characters or
+% more, the mark closing its sentence (r = 0), not closing a list item (i = 0),
+% and standing 75 words or more from the nearest witness block of its
+% blank-line paragraph (d >= 75).  Two heuristics sit between those gates in
+% the decision order - u, the shape of the run of marks a list already has, and
+% p, a mark at the close of its paragraph - both labelled in section 8.5.
+% Every mark selects its own font with \normalfont..., so neither an enclosing
+% \itshape (amsthm's plain theorem style) nor an open \emph can leak into it.
+% ---------------------------------------------------------------------------
+\definecolor{tierP}{rgb}{0.15,0.35,0.65}   % blue   -- proved in Lean
+\definecolor{tierPs}{rgb}{0.70,0.45,0.05}  % ochre  -- written, not yet
+% verified against the corpus (docs/witness-contract.md §6.6): the star's
+% one denotation, intermediate layers only, zero stars at release
+\definecolor{tierN}{rgb}{0.05,0.40,0.20}   % green  -- verified numerically
+\definecolor{tierW}{rgb}{0.00,0.35,0.45}   % teal   -- witness item
+% Line breaking of an id list (contract §6.12 S8): comma-first, "_" only as
+% a fallback.  The break after ", " is the natural interword break (penalty
+% 0) and the break inside an identifier is DISCOURAGED (penalty 500), so a
+% list splits at its commas and only an identifier longer than the remaining
+% measure is split at all -- never \allowbreak (= penalty 0), which made the
+% mid-identifier break equally attractive and produced twenty_divisor_ /
+% lattice_splits in the PDF.  The trailing \relax is load-bearing: after a
+% <dimen> TeX scans the keywords `plus' and `minus' of \hskip, and an
+% identifier that begins -- right after the underscore -- with the letters
+% `minus' or `plus' would be eaten as that keyword ("Missing number ...
+% Illegal unit of measure").  \relax is not a letter, so both keyword scans
+% push it back and the id prints whole.
 \makeatletter
-\DeclareRobustCommand{\brk@us}{\textunderscore\allowbreak}
-\newcommand{\Lean}[1]{{\small\ttfamily\let\_\brk@us[#1]}}
-\newcommand{\LeanCW}[1]{{\small\ttfamily\let\_\brk@us[CW6:~#1]}}
-\newcommand{\code}[1]{{\ttfamily\let\_\brk@us #1}}
+\DeclareRobustCommand{\brk@us}{\textunderscore\penalty500\hskip0pt\relax}
+\ExplSyntaxOn
+\tl_new:N \l__tier_src_tl
+\tl_new:N \l__tier_us_tl   \tl_set:Nx \l__tier_us_tl  { \char_generate:nn { 95 } { 8  } }
+\tl_new:N \l__tier_usx_tl  \tl_set:Nx \l__tier_usx_tl { \char_generate:nn { 95 } { 11 } }
+\tl_new:N \l__tier_uso_tl  \tl_set:Nx \l__tier_uso_tl { \char_generate:nn { 95 } { 12 } }
+% \tierids{<arbitrary string>}: \_ and a raw _ (any category code) both
+% become the family's breakable typewriter underscore; every other token of
+% the argument passes through unchanged.  \tl_replace_all does not descend
+% into brace groups, so every wrapper applies the normalisation to its own
+% argument (docs/witness-contract.md §6.5).
+\cs_new_protected:Npn \tierids #1
+  {
+    \tl_set:Nn \l__tier_src_tl {#1}
+    \tl_replace_all:Nnn \l__tier_src_tl { \_ } { \brk@us }
+    \exp_args:NNV \tl_replace_all:Nnn \l__tier_src_tl \l__tier_us_tl  { \brk@us }
+    \exp_args:NNV \tl_replace_all:Nnn \l__tier_src_tl \l__tier_usx_tl { \brk@us }
+    \exp_args:NNV \tl_replace_all:Nnn \l__tier_src_tl \l__tier_uso_tl { \brk@us }
+    \tl_use:N \l__tier_src_tl
+  }
+\ExplSyntaxOff
+\newcommand{\code}[1]{{\upshape\ttfamily\tierids{#1}}}
+% the test that checks a number, cited by its pytest name; the argument is
+% written with \_ so a long name can break across lines, and
+% tests/test_section_census.py requires every one of them to exist
+\newcommand{\testref}[1]{{\upshape\small\ttfamily\tierids{#1}}}
+\@namedef{markcol@P}{\color{tierP}}
+% internal/protected: draft-stage marker between builds; functional and rendering, but not used in the final/release text
+\@namedef{markcol@P*}{\color{tierPs}}
+\@namedef{markcol@N}{\color{tierN}}
+\@namedef{markcol@W}{\color{tierW}}
+\newcommand{\markcol}[1]{\expandafter\ifx\csname markcol@#1\endcsname\relax\else\csname markcol@#1\endcsname\fi}
+% THE MARK -- ONE name, placement-driven (contract §6.12 S7): the shape
+% follows the position of the call in the source, never the class.
+%   own paragraph (\ifvmode)  -> the block, flush right, \medskip above and
+%                               below, indent 0, no terminal punctuation
+%                               (S2-S5);
+%   mid-line in the source
+%   (\ifhmode)               -> the mark inside the sentence: no \par, no
+%                               indent, no space is eaten, the paragraph
+%                               does not break; a mark that closes a list
+%                               item stays there (gate i = 0, S3).
+% ONE argument order for both branches: \witness[ids]{X} — the ids first,
+% in the optional argument, the class second; a site with no ids stays
+% class-pure and prints [X], no id is invented for it (contract §6.1).
+%   the ids hold INTERNAL ids only -- a \testref, or the names of
+%   declarations of our own Lean file, which are written raw (no macro
+%   around them) and print in tt inside the tag's own brackets, several of
+%   them separated by ','.  An external source is never a key of the tag: it
+%   is a real \cite set next to the tag ([N]~\cite{key}, [P] in~\cite{key}),
+%   so a tag never prints a number in its bracket; a literal \cite token
+%   inside the optional argument raises \PackageError.
+%   the optional argument is read as an ARBITRARY STRING (contract §6.5):
+%   \_ and a raw _ both print as the breakable typewriter underscore and
+%   every other token passes through -- the macro does not judge the SHAPE
+%   of what it holds, because a character test rejects a valid internal id
+%   such as F1PaperTorus.chi5WeilOrbit and cannot recognise a citation key,
+%   whose characters are the characters of an identifier.  Whether the
+%   bracket holds a citation key is measured where the key set exists, by
+%   the suite against citation.csl.json.
+% Colour is ONE branch for the whole mark (S6), the letter and the ids in
+% the class colour; the sizes are the family rule 13/15 (CVR-001 TYP-4):
+% the letter in \footnotesize, the ids in \small tt, upright.
+\def\witness@inside#1#2{{\normalfont\footnotesize\bfseries\markcol{#2}#2[\tierids{#1}]}}
+% raw internal names: the bracket is set in tt, with breakable underscores
+\def\witness@names#1#2{{\normalfont\footnotesize\bfseries\markcol{#2}#2[{\upshape\small\ttfamily\tierids{#1}}]}}
+\newcommand{\witness}[2][]{%
+  \ifvmode
+    \par\medskip\noindent\hfill
+    \parbox{\dimexpr\linewidth-1em\relax}{\raggedleft
+      \ifx\relax#1\relax
+        {\normalfont\footnotesize\bfseries\markcol{#2}[#2]}%
+      \else
+        {\normalfont\footnotesize\bfseries\markcol{#2}#2{\mdseries\upshape\small\ttfamily[\tierids{#1}]}}%
+      \fi}%
+    \par\medskip
+  \else
+    \ifx\relax#1\relax
+      {\normalfont\footnotesize\bfseries\markcol{#2}[#2]}%
+    \else
+      \in@{\cite}{#1}\ifin@%
+        \PackageError{witness}{the optional argument of \string\witness\space holds internal ids only}%
+        {An external source is a \string\cite\space set next to the tag, never its key;}%
+      \else%
+        \in@{\testref}{#1}\ifin@
+          \witness@inside{#1}{#2}%
+        \else%
+          \witness@names{#1}{#2}%
+        \fi%
+      \fi
+    \fi
+  \fi}
+% witness label of the W list: W1[CLPW]
+\newcommand{\wtag}[2]{{\normalfont\footnotesize\bfseries\markcol{W}#1\mdseries{\small\ttfamily[#2]}}}
 \makeatother
 \setlength{\emergencystretch}{2em}
 
 
-\newtheorem{theorem}{Theorem}
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{definition}[theorem]{Definition}
@@ -34,16 +162,72 @@
 \newtheorem{imported}{Imported statement}
 \renewcommand{\theimported}{I\arabic{imported}}
 
-\title{\textbf{One object instead of a choice of vacuum to put the observer in de~Sitter space}\\[2pt]
-\large From wormholes, black holes and baby universes to the criteria for an observer in de~Sitter,
-contrasted with the Kaluza--Klein graviton candidates and with the cosmological constant}
-\author{J.~A.~Gonz\'alez Garc\'ia \and V.~M.~Gonz\'alez Garc\'ia \and I.~M.~Dressler P\'erez
-\and L.~M.~Garc\'ia Ord\'o\~nez\\[2pt]
-\small TTAMAYO PUNTO COM, S.A.P.I.\ de C.V.}
-\date{November 23, 2026}
+\title[One object instead of a choice of vacuum]{\textbf{One object instead of a choice of vacuum\\to put the observer in de~Sitter space}\\[2pt]
+From wormholes, black holes and baby universes\\to the criteria for an observer in de~Sitter,\\contrasted with the Kaluza--Klein graviton candidates\\and with the cosmological constant}
+% amsart prints the \address/\email blocks from \enddoc@text, i.e. at the end
+% of the document (amsart.cls: \AtEndDocument{\enddoc@text}); that is the
+% placement the author chose, kept as the class default.  The byline follows
+% the manuscript (Gonzalez, Gonzalez, Dressler, Garcia), so the institutional
+% address is declared twice -- once for each group that carries it -- and the
+% three institutional e-mail addresses are listed together with the first
+% group; the independent author keeps her own address and e-mail.
+\author[J. A. González García et al.]{J.~A.~Gonz\'alez Garc\'ia}
+\author[]{V.~M.~Gonz\'alez Garc\'ia}
+\address{TTAMAYO PUNTO COM, S.A.P.I.\ de C.V.; Research \& Development Division;
+  Naucalpan de Juárez, State of Mexico, Mexico}
+\email{jorge@ttamayo.com, victor@ttamayo.com, luz@ttamayo.com}
+\author[]{I.~M.~Dressler P\'erez}
+\address{Independent Researcher}
+\email{itzel@omega-pcf.com}
+\author[]{L.~M.~Garc\'ia Ord\'o\~nez}
+\address{TTAMAYO PUNTO COM, S.A.P.I.\ de C.V.; Research \& Development Division;
+  Naucalpan de Juárez, State of Mexico, Mexico}
+\renewcommand{\datename}{\textbf{Received:}}
+% Received date, last-modified date and version, with the labels in bold.
+% amsart prints \date as the footnote at the foot of page 1 (\@adminfootnotes
+% -> \@setdate, which prefixes \datename), so the first label lives in
+% \datename and the line carries the other two: without this the class would
+% prefix its own "Date:" and the footnote would read "Date: Received: ...".
+% \today is reproducible:
+% scripts/tasks/compile.ts compiles with SOURCE_DATE_EPOCH set to the HEAD
+% commit's timestamp, so it prints the date of the last commit, never the
+% clock's.  The version token is owned by package.json: the "version"
+% markers below are checked by `pnpm run selfcitations:check` (in
+% `pnpm run validate`), which fails when this line and package.json differ,
+% and rewritten by `pnpm run selfcitations` / `pnpm run build`.
+% selfcite:begin id="version"
+\date{November 16, 2026; \textbf{Last modified:} \today; \textbf{Version:} \texttt{v0.1.0}}
+% selfcite:end id="version"
+
+% The counts this note asserts are MEASURED, never typed: `pnpm run counts`
+% (scripts/tasks/counts.ts) rewrites the block below and the prose regions
+% marked `counts:begin` — they quote its macros — `pnpm run counts:check`
+% fails with a diff on any drift, and `pnpm run build` re-syncs both before
+% the render, so the PDF prints the measured value.
+% counts:begin id="macros"
+\newcommand{\CountSections}{47}
+\newcommand{\CountTests}{500}
+\newcommand{\CountNotSlow}{497}
+\newcommand{\CountTheorems}{185}
+\newcommand{\CountAxioms}{6}
+\newcommand{\CountSorry}{0}
+% counts:end id="macros"
+
+
+% ---------------------------------------------------------------------------
+% Compatibility block for the incoming round (MRG-003 W2).
+% The v201 body still calls \tier, \Lean and \LeanCW, and carries longtables;
+% this block reproduces the author's rendering and package until W7 migrates
+% every call site.  The block and its callers leave together.
+% ---------------------------------------------------------------------------
+\usepackage{longtable}
+\makeatletter
+\providecommand{\tier}[1]{{\footnotesize\textbf{[#1]}}}
+\newcommand{\Lean}[1]{{\small\ttfamily\let\_\brk@us[#1]}}
+\newcommand{\LeanCW}[1]{{\small\ttfamily\let\_\brk@us[CW6:~#1]}}
+\makeatother
 
 \begin{document}
-\maketitle
 
 \begin{abstract}
 We propose one mathematical object that represents empty space with its observer inside, as
@@ -72,8 +256,10 @@ excluded within $\Lambda$CDM at $7.6$ standard deviations with DESI and the CMB.
 is one number, the ratio of the lepton scale to the Planck scale.
 \end{abstract}
 
-\noindent\emph{Keywords:} de~Sitter space; observer; cosmological constant; Kaluza--Klein spectrum;
-warped throat; golden ratio; reflection positivity; holography; critical realism.
+\keywords{de Sitter space, wormholes, Kaluza--Klein gravitons, golden ratio,
+Randall--Sundrum model, cosmological constant, formal verification, Lean 4}
+
+\maketitle
 
 \noindent\emph{Tiers:} \tier{P} proved in Lean; \tier{P*} written in Lean, not yet compiled;
 \tier{N} verified numerically; \tier{L} cited; \tier{R} a reading: a comparison of form, not an
@@ -2531,8 +2717,12 @@ Cardy count of states at $c=3$; $N$ as bits excluded by the holographic bound & 
 
 \section{Code and data}\label{sec:code}
 
-Python $3.13$, NumPy $2.5.3$, SciPy $1.18.1$, Matplotlib $3.11.2$. Every number and every figure of this note is reproduced by one script,
-\code{reproduce\_v201.py}, in fifty-two sections that can be run together or one at a time; section~50 reads the parton densities of~\cite{NNPDF13} from the file \code{pdfdata/NNPDF23\_lo\_as\_0130\_qed\_0000.dat}, distributed with it: (1) all
+Python $3.13$, NumPy $2.5.3$, SciPy $1.18.1$, Matplotlib $3.11.2$, and mpmath for (2) below. Every number and every figure of this note is computed, in order of appearance, by one package,
+\code{kkgt}, which the note's own test suite carries in \code{tests/src/kkgt}, in
+% counts:begin id="sections"
+\CountSections{} numbered sections
+% counts:end id="sections"
+that can be run together or one at a time; section~50 reads the parton densities of~\cite{NNPDF13} from the file \code{pdfdata/NNPDF23\_lo\_as\_0130\_qed\_0000.dat}, distributed with it: (1) all
 numbers of \S\S\ref{sec:intro}--\ref{sec:prediction} that the text does not assign to another section, with the transformation laws of $\lambda(\tau)$ and the spacings of the zeros of $J_1$, the ten moduli on which the clock of $\golden$ is $24$, and the alternatives for $m_0$ of \S\ref{sec:bottom}; (2) the vacuum energy,
 \S\ref{sec:bottom}, and the invariants $g_2$, $g_3$ of the square and the hexagonal torus of \S\ref{sec:background}; (3) the two-brane spectra, Proposition~\ref{prop:rs};
 (4) Proposition~\ref{prop:metric} and reflection positivity, in $\langle\cdot,\cdot\rangle_\eta$ and in the other diagonal measures, with the modes against each other in both; (5) Corollary~\ref{cor:phase} and the two readings of the hoppings;
@@ -2542,7 +2732,25 @@ three gaps and the discrepancy of $\{n\alpha\}$ for $\golden$, $\sqrt2$, $\pi$, 
 contact configurations; (12) the lattice counts of \S\ref{ssec:math} and the vector ratio against the depth, checking numerically each
 statement stated; (13) Figure~\ref{fig:mobius}, checking that $z\tau$ is constant; (14) the three
 gaps of the marks on the ring; (15) the exact count of states at level $N/2$ against $S$; (16) the reconstruction of the lepton masses from $M$; (17) the observed $\Lambda$ read in the unit $u$ of (F1); (18) the observer's level and the unit of curvature; (19) the phase of the tower against its asymptotic form, and the form of~\cite{MQ18}; (20) the contrast with the two reported candidates, its scaling with the assumed errors and the same level in powers of $2$; (21) the two-brane model fitted to the same candidates; (22) the unit of curvature and the value of~\cite{CW6}; (23) the lattice, the bottom and the observer's lattice point with the $H_0$ it requires; (24) the two dimensionful data and the top; (25) the self-dual Gaussian as a window on the index and as a weight on the scale; (26) the edge of the window and $\sigma_G$; (27) the window as a nome, the tower of tori, $S$ as the mirror and the crossing of $\tfrac12$ against $\pi/2$; (28) Poisson summation and $\vartheta_3(e^{-\pi})$; (29) the density of dark energy at the lattice point; (30) the mirror-invariant throat; (31) the metric of the modulus of the ring and the conjectures; (32) the level of the observer read from each determination against the lattice; (33) the welded tension, the Higuchi ratio, the Regge scale in the two units and the count of graviton modes below $1000$~TeV; (34) the exponential quintessence of slope $1/\sqrt2$ and the fit of~\cite{AAN25}; (35) the threshold $\tfrac12$: the Fisher time, the binary entropy and one bit per eigenvalue, and the entropy times the Fisher time against the entropy times the inverse Gibbons--Hawking temperature; (36) the orbit of the phase of the tower, the horizon of $S(12)$ and the black-hole threshold of the two-brane throat; (37) the entropy, the modes and the bits, the vector ratio as a function of the depth alone, the gluons in the graviton throat, the placement face of $M$ and the relation $6\pi^5$, and the ratio $700/380$; (38) the area quantum of (B1) against a Shannon bit; (39) Figure~\ref{fig:throattiling}, checking that the boundaries of the tiles continue from ring to ring and that the weighted count is $S$; (40) the dictionary on a regular tiling against the cusp: the open legs of $\{7,3\}$ and the constant of Crofton, the pairs of a tiling and a bond dimension, with the search extended to $p,q\le200$ and $\chi\le64$, the metric of the cusp, the two tiles and their substitution, the weighted count to $60$ digits, and the lattice count of \S\ref{ssec:math}; (41) Figure~\ref{fig:tilingstrip}, the tiles inside each disk of five regular tilings, the tangencies of the levels with their edges, and the approach of the Fibonacci ratios to $\golden$; (42) the weld time as the Galois coordinate, the step of level as an exchange and a shift, the ring labelled by a unit, the orthogonalisation at the half-turn, the rational step against the contrast, the trace $3$, and the ratios of the operator of Imported statement~\ref{imp:A1}; (43) the substitutions on two letters and the four conditions, the diagonal of the cube, Binet's bound on the tile count, the kernel of a rational step and the Bragg peaks of the Fibonacci chain; (44) Figure~\ref{fig:background}, checking numerically each statement drawn; (45) the level of the observer along $\Lambda$CDM, the asymptotic level and the $N$-bound, the limit of compression at $z=\tfrac12$ and the first expansion, the constant of the first patch against that of the throat in every dimension, the observed constant as the constant of the throat divided by the cells, and the halves of de~Sitter space that the observer reaches and receives; (46) the Hopf foliation by the tori of the window, the mirror, the map $J$, the homogeneity of the fibration and the axis of its tori; (47) the triad as an encoding with a code subspace of dimension one and as a column of the Fourier transform of $\mathbb Z/3$, the closed string as the cut, and the pentagon code: its perfect tensor of six legs, the side of its pentagon, its counts by Fibonacci and Lucas numbers, its rate and its cut; (48) the golden ratio in each $p$-adic completion: split, inert or, at $p=5$ only, a double root equal to $\tfrac12$; (49) the conditions on each stage of the history of (F10) in $d$ dimensions and with $G_N$ free, the law after the burst, and the back-reaction of~\cite{CW6}; (50) the top from the couplings: the rates by fusion of vector bosons in the effective-boson approximation, the fit of the curvature and of the width to five measurements, the positions of the top against it; the first mode against the measured excess, the variants of the spectrum and the curvature term on the brane; (51) the screen of the diamond: the spinor bilinears as forms on $S^2$, $S^4$ and $S^6$, the three grades only at $d=4$ and the conjugation as the Hodge star; (52) the contrast with holographic space-time: the area law in Planck units, the nested diamonds and their proper time, the step between levels in Planck times, the bound $S^{3/4}$ at the bottom, the bridges, the state of an empty diamond, the whole of which the patch is a factor, the map that pairs the states of its two factors and its case of dimension two, the map $J$, the antipodal map of de~Sitter space and its uniqueness, the observers in relative motion and the level of the horizon along the history against that of the diamonds.
-Lean~4: \code{TorreKK\_LYR\_v43.lean}, one hundred and eighty-five theorems and six axioms, no \code{sorry}, not yet compiled;
+The package is exercised by the test suite of the note: \code{uv run pytest tests/ -q} runs all
+% counts:begin id="suite-total"
+$\CountTests{}$
+% counts:end id="suite-total"
+tests in about a minute, \code{uv run pytest tests/ -q -m 'not slow'} the
+% counts:begin id="suite-not-slow"
+$\CountNotSlow{}$
+% counts:end id="suite-not-slow"
+that each take under ten seconds, and \code{pnpm run test} the same suite. The figures are drawn by \code{pnpm run figures}. A test recomputes a number from its closed form and asserts it against that value, always with an explicit tolerance: a rounding tolerance is the width of the printed precision, $5\times10^{-5}$ for a value printed to four decimals, and no tolerance is widened to make a test pass. Every number of this note therefore names the test that checks it, as \testref{test\_bottom\_of\_the\_throat} names the counts at the bottom of the throat; the map of the
+% counts:begin id="sections-map"
+\CountSections{} sections
+% counts:end id="sections-map"
+to the tests is in \code{tests/README.md}.
+
+Lean~4: \code{TorreKK\_LYR\_v43.lean},
+% counts:begin id="lean"
+\CountTheorems{} theorems and \CountAxioms{} axioms, no \code{sorry},
+% counts:end id="lean"
+not yet compiled;
 the Mathlib names at risk are listed below.
 \begin{center}\small\ttfamily
 \begin{tabular}{@{}ll@{}}
@@ -2564,7 +2772,14 @@ Complex.abs\_conj & map\_ne\_zero\\
 Real.sin\_pi\_div\_four & le\_div\_iff\textsubscript{0}
 \end{tabular}
 \end{center} Every \code{[name]} cited in the text is a theorem of this file or one of its six axioms listed
-next; names marked \code{[CW6:~name]} are theorems of~\cite{CW6}. Five classical results enter as six axioms, each with its source and each used only where the text says: the zeros of $J_1$ with McMahon's phase \Lean{bessel\_J1\_zeros}~\cite{RS99,DHR00,Wat44}; the transcendence of $e^{\pi a}$ for real algebraic $a\neq0$ \Lean{exp\_pi\_mul\_algebraic\_transcendental}~\cite{Sch35}, from which the transcendence of $e^{\pi}$, the irrationality of $\log\golden/\pi$ and the growth $e^{S}$ of W2, not a power of an integer, are proved; the two derivatives of the stereographic meridian \Lean{stereographic\_meridian\_deriv}, from which the conformality is proved; the function $\eta$ and its law under $T$ \Lean{dedekindEta, eta\_T}~\cite{Apo90}; and Weyl's equidistribution \Lean{weyl\_equidistribution}~\cite{Wey16}, from which the average along one orbit and its connected part are proved. There is no \code{sorry}.
+next; names marked \code{[CW6:~name]} are theorems of~\cite{CW6}. Five classical results enter as
+% counts:begin id="axioms"
+\CountAxioms{} axioms,
+% counts:end id="axioms"
+each with its source and each used only where the text says: the zeros of $J_1$ with McMahon's phase \Lean{bessel\_J1\_zeros}~\cite{RS99,DHR00,Wat44}; the transcendence of $e^{\pi a}$ for real algebraic $a\neq0$ \Lean{exp\_pi\_mul\_algebraic\_transcendental}~\cite{Sch35}, from which the transcendence of $e^{\pi}$, the irrationality of $\log\golden/\pi$ and the growth $e^{S}$ of W2, not a power of an integer, are proved; the two derivatives of the stereographic meridian \Lean{stereographic\_meridian\_deriv}, from which the conformality is proved; the function $\eta$ and its law under $T$ \Lean{dedekindEta, eta\_T}~\cite{Apo90}; and Weyl's equidistribution \Lean{weyl\_equidistribution}~\cite{Wey16}, from which the average along one orbit and its connected part are proved. 
+% counts:begin id="sorry-claim"
+There is no \code{sorry}.
+% counts:end id="sorry-claim"
 
 \appendix
 \section{Notation}\label{app:notation}
