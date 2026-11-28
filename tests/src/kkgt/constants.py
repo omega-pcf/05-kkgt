@@ -61,7 +61,7 @@ FIGURES = {
 # pipeline changed: regenerate, review the diff of images/, and move the pin
 # in the same commit.  Generation never happens inside a test.
 FIGURE_MD5 = {
-    "fig_background.pdf": "fb1c7f8f2872f6ee1293b951ac6f0bc3",
+    "fig_background.pdf": "d1e51a619baa8461af29668037acef94",
     "fig_granularity.pdf": "ab37500a351a265611d672769673b3b5",
     "fig_mobius_throat.pdf": "d63b8545ace9b1cf39d8ff4c3305b7e5",
     "fig_throat_tiling.pdf": "7acf424e21cf86ae2307fa00c07cb52d",
