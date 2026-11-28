@@ -174,9 +174,10 @@ class TestTexTestRefs:
         test really verifies the number next to it before editing this set.
         """
         assert set(CITED_IN_TEX) == {
-            # W7 (WIT-004): the set the v201 mark migration leaves in main.tex.
-            # One entry per test the manuscript names; a new \testref needs
-            "test_a_converges_with_the_number_of_exact_zeros",
+            # W7 (WIT-004) set, rebound by AUD-002: the 12 marks that named a
+            # test of another quantity were re-pointed at the test that asserts
+            # the sentence's own number (seven) or unmarked where no test does
+            # (four), and the four testrefs of the retired marks are gone.
             "test_alternatives_for_the_bottom_level",
             "test_black_hole_threshold",
             "test_bottom_of_the_throat",
@@ -184,7 +185,6 @@ class TestTexTestRefs:
             "test_bragg_random_level",
             "test_canonical_distance_along_the_tower",
             "test_canonical_slope",
-            "test_cardy_slope_of_the_count",
             "test_count_against_the_entropy",
             "test_cpl_projection",
             "test_cube_diagonal_projection",
@@ -198,16 +198,12 @@ class TestTexTestRefs:
             "test_error_on_the_ratios",
             "test_first_active_level_is_two",
             "test_first_gluon_at_the_background",
-            "test_first_mode",
             "test_gap_structure_at_n1000",
             "test_gluon_background_level",
-            "test_gluon_scale_needs_three_levels",
             "test_graviton_modes_below_1000_tev",
-            "test_higuchi_threshold_q",
-            "test_lambda_times_s_is_six_pi",
+            "test_higuchi_bound",
             "test_lattice_points_follow_the_area_on_average",
             "test_layer_growth",
-            "test_lyr_gluon_over_graviton",
             "test_m_phi_11_is_62_5_gev",
             "test_neither_reading_fixes_the_other",
             "test_no_other_diagonal_measure_is_reflection_positive",
@@ -218,11 +214,13 @@ class TestTexTestRefs:
             "test_only_four_dimensions_share_the_two_constants",
             "test_pairs_that_give_s_on_average",
             "test_phi_to_the_s_is_a_unit",
+            "test_planck_central_value",
             "test_powers_of_phi_are_fibonacci_units",
             "test_probability_of_a_phi_coincidence",
             "test_ratio_at_sigma_22_is_unity_to_four_decimals",
             "test_rational_step_has_a_kernel",
             "test_reconstruction_is_below_one_part_in_ten_thousand",
+            "test_regge_masses_in_both_units",
             "test_residual_of_the_j1_fit_is_half_a_percent",
             "test_scales",
             "test_second_order_convergence_on_the_golden_grid",
@@ -267,8 +265,6 @@ class TestTexTestRefs:
             "test_the_three_columns_of_irrational_unimodular_pisot",
             "test_the_three_spacings_have_the_variance_of_the_ensemble",
             "test_the_two_tops_the_couplings_exclude",
-            "test_the_variants_of_the_spectrum",
-            "test_the_whole_of_which_the_patch_is_a_factor",
             "test_the_widths_predicted_at_the_coupling_of_the_fit",
             "test_the_worst_case_is_deci",
             "test_theta3_at_tau_i",
@@ -276,10 +272,11 @@ class TestTexTestRefs:
             "test_three_grades_only_at_four_dimensions",
             "test_trace_three_and_the_shortest_geodesic",
             "test_two_prototiles_keep_their_areas",
-            "test_unit_of_f1",
             "test_unweighted_count_tends_to_a_fixed_fraction",
             "test_vector_ratio_depends_only_on_the_depth",
+            "test_vector_ratio_range",
             "test_vector_zeros_against_the_lyr_table",
+            "test_w2_integer_dimension",
             "test_weight_crossing_is_a_quarter_turn",
             "test_weld_time_at_the_bottom",
             "test_worst_gap_ratio_over_the_first_5000_levels",
