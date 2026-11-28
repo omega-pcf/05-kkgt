@@ -7,40 +7,40 @@
 
 | counter | value | measured from | quoted in |
 |---|---:|---|---|
-| `pytest.collected` | 500 | `uv run pytest tests/ -q --collect-only` | `README.md` (`suite`), `tests/README.md` (`commands`), `tests/README.md` (`suite-total`), `main.tex` (`macros`), `main.tex` (`suite-total`) |
-| `pytest.not_slow` | 497 | `uv run pytest tests/ -q -m 'not slow' --collect-only` | `README.md` (`suite`), `tests/README.md` (`commands`), `main.tex` (`macros`), `main.tex` (`suite-not-slow`) |
+| `pytest.collected` | 580 | `uv run pytest tests/ -q --collect-only` | `README.md` (`suite`), `tests/README.md` (`commands`), `tests/README.md` (`suite-total`), `main.tex` (`macros`), `main.tex` (`suite-total`) |
+| `pytest.not_slow` | 577 | `uv run pytest tests/ -q -m 'not slow' --collect-only` | `README.md` (`suite`), `tests/README.md` (`commands`), `main.tex` (`macros`), `main.tex` (`suite-not-slow`) |
 | `pytest.census` | 13 | `uv run pytest tests/test_section_census.py -q --collect-only` | — |
-| `testref.occurrences` | 1 | occurrences of `\testref{` in `main.tex` | — |
-| `testref.distinct` | 1 | distinct ids inside `\testref{…}` in `main.tex` | — |
+| `testref.occurrences` | 121 | occurrences of `\testref{` in `main.tex` | — |
+| `testref.distinct` | 107 | distinct ids inside `\testref{…}` in `main.tex` | — |
 | `lean.theorems` | 185 | declarations in `lean/TorreKK_LYR_v43.lean` (comments stripped) | `README.md` (`lean`), `main.tex` (`macros`), `main.tex` (`lean`) |
 | `lean.axioms` | 6 | axioms in `lean/TorreKK_LYR_v43.lean` (comments stripped) | `README.md` (`lean`), `main.tex` (`macros`), `main.tex` (`lean`), `main.tex` (`axioms`) |
 | `lean.sorry` | 0 | `sorry` in `lean/TorreKK_LYR_v43.lean` (comments stripped) | `README.md` (`lean`), `main.tex` (`macros`), `main.tex` (`lean`), `main.tex` (`sorry-claim`) |
 | `kkgt.sections` | 47 | distinct `TestSection<N>` classes in `tests/test_sections_*.py` | `main.tex` (`macros`), `main.tex` (`sections`), `main.tex` (`sections-map`) |
-| `pytest.section.1` | 41 | collected items of the `TestSection1…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-1`) |
-| `pytest.section.2` | 3 | collected items of the `TestSection2…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-2`) |
-| `pytest.section.3` | 7 | collected items of the `TestSection3…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-3`) |
-| `pytest.section.4` | 5 | collected items of the `TestSection4…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-4`) |
-| `pytest.section.5` | 2 | collected items of the `TestSection5…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-5`) |
-| `pytest.section.6` | 5 | collected items of the `TestSection6…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-6`) |
-| `pytest.section.7` | 4 | collected items of the `TestSection7…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-7`) |
-| `pytest.section.8` | 12 | collected items of the `TestSection8…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-8`) |
+| `pytest.section.1` | 46 | collected items of the `TestSection1…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-1`) |
+| `pytest.section.2` | 6 | collected items of the `TestSection2…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-2`) |
+| `pytest.section.3` | 10 | collected items of the `TestSection3…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-3`) |
+| `pytest.section.4` | 9 | collected items of the `TestSection4…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-4`) |
+| `pytest.section.5` | 7 | collected items of the `TestSection5…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-5`) |
+| `pytest.section.6` | 6 | collected items of the `TestSection6…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-6`) |
+| `pytest.section.7` | 7 | collected items of the `TestSection7…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-7`) |
+| `pytest.section.8` | 14 | collected items of the `TestSection8…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-8`) |
 | `pytest.section.9` | 7 | collected items of the `TestSection9…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-9`) |
-| `pytest.section.10` | 12 | collected items of the `TestSection10…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-10`) |
-| `pytest.section.11` | 5 | collected items of the `TestSection11…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-11`) |
-| `pytest.section.12` | 21 | collected items of the `TestSection12…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-12`) |
-| `pytest.section.13` | 11 | collected items of the `TestSection13…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-13`) |
+| `pytest.section.10` | 13 | collected items of the `TestSection10…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-10`) |
+| `pytest.section.11` | 6 | collected items of the `TestSection11…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-11`) |
+| `pytest.section.12` | 22 | collected items of the `TestSection12…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-12`) |
+| `pytest.section.13` | 12 | collected items of the `TestSection13…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-13`) |
 | `pytest.section.14` | 12 | collected items of the `TestSection14…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-14`) |
-| `pytest.section.15` | 6 | collected items of the `TestSection15…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-15`) |
+| `pytest.section.15` | 7 | collected items of the `TestSection15…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-15`) |
 | `pytest.section.16` | 4 | collected items of the `TestSection16…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-16`) |
 | `pytest.section.17` | 3 | collected items of the `TestSection17…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-17`) |
 | `pytest.section.18` | 3 | collected items of the `TestSection18…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-18`) |
 | `pytest.section.19` | 9 | collected items of the `TestSection19…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-19`) |
-| `pytest.section.20` | 6 | collected items of the `TestSection20…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-20`) |
+| `pytest.section.20` | 8 | collected items of the `TestSection20…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-20`) |
 | `pytest.section.21` | 2 | collected items of the `TestSection21…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-21`) |
 | `pytest.section.22` | 6 | collected items of the `TestSection22…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-22`) |
 | `pytest.section.23` | 10 | collected items of the `TestSection23…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-23`) |
-| `pytest.section.24` | 4 | collected items of the `TestSection24…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-24`) |
-| `pytest.section.25` | 11 | collected items of the `TestSection25…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-25`) |
+| `pytest.section.24` | 5 | collected items of the `TestSection24…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-24`) |
+| `pytest.section.25` | 12 | collected items of the `TestSection25…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-25`) |
 | `pytest.section.26` | 6 | collected items of the `TestSection26…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-26`) |
 | `pytest.section.27` | 6 | collected items of the `TestSection27…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-27`) |
 | `pytest.section.28` | 4 | collected items of the `TestSection28…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-28`) |
@@ -50,14 +50,14 @@
 | `pytest.section.32` | 7 | collected items of the `TestSection32…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-32`) |
 | `pytest.section.33` | 8 | collected items of the `TestSection33…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-33`) |
 | `pytest.section.34` | 4 | collected items of the `TestSection34…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-34`) |
-| `pytest.section.35` | 8 | collected items of the `TestSection35…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-35`) |
-| `pytest.section.36` | 7 | collected items of the `TestSection36…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-36`) |
-| `pytest.section.37` | 13 | collected items of the `TestSection37…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-37`) |
+| `pytest.section.35` | 10 | collected items of the `TestSection35…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-35`) |
+| `pytest.section.36` | 10 | collected items of the `TestSection36…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-36`) |
+| `pytest.section.37` | 14 | collected items of the `TestSection37…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-37`) |
 | `pytest.section.38` | 4 | collected items of the `TestSection38…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-38`) |
 | `pytest.section.39` | 28 | collected items of the `TestSection39…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-39`) |
-| `pytest.section.40` | 27 | collected items of the `TestSection40…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-40`) |
+| `pytest.section.40` | 29 | collected items of the `TestSection40…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-40`) |
 | `pytest.section.41` | 18 | collected items of the `TestSection41…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-41`) |
-| `pytest.section.42` | 33 | collected items of the `TestSection42…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-42`) |
+| `pytest.section.42` | 30 | collected items of the `TestSection42…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-42`) |
 | `pytest.section.43` | 12 | collected items of the `TestSection43…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-43`) |
 | `pytest.section.44` | 31 | collected items of the `TestSection44…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-44`) |
 | `pytest.section.45` | 15 | collected items of the `TestSection45…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-45`) |
