@@ -174,10 +174,9 @@ class TestTexTestRefs:
         test really verifies the number next to it before editing this set.
         """
         assert set(CITED_IN_TEX) == {
-            # W7 (WIT-004) set, rebound by AUD-002: the 12 marks that named a
-            # test of another quantity were re-pointed at the test that asserts
-            # the sentence's own number (seven) or unmarked where no test does
-            # (four), and the four testrefs of the retired marks are gone.
+            # W7 (WIT-004) set, rebound by AUD-002 and extended with the
+            # G1/G9 fills: a testref enters only after the test that asserts
+            # the sentence's own number has been read.
             "test_alternatives_for_the_bottom_level",
             "test_black_hole_threshold",
             "test_bottom_of_the_throat",
@@ -188,6 +187,7 @@ class TestTexTestRefs:
             "test_count_against_the_entropy",
             "test_cpl_projection",
             "test_cube_diagonal_projection",
+            "test_deep_chain_yields_the_j1_zeros",
             "test_desi_against_planck",
             "test_dirichlet_lowest_eigenvalue_is_positive",
             "test_discrepancy_stays_below_half_a_percent",
@@ -233,6 +233,7 @@ class TestTexTestRefs:
             "test_the_bound_at_the_bottom_and_the_bridges",
             "test_the_closed_ring_has_a_complex_spectrum_and_the_open_one_does_not",
             "test_the_curvature_term_on_the_infrared_brane",
+            "test_the_deep_limit_is_the_ratio_of_two_zeros",
             "test_the_diameter_returns_reflected_and_the_band_has_one_face",
             "test_the_diamond_screen_is_r_tanh_tau_over_r",
             "test_the_double_root_at_five_is_the_inverse_of_two",
@@ -240,6 +241,7 @@ class TestTexTestRefs:
             "test_the_extended_search_does_not_improve_on_20_3_3",
             "test_the_four_graviton_zeros_are_the_printed_four",
             "test_the_free_scale_of_the_two_brane_model",
+            "test_the_gap_is_a_unit_conversion",
             "test_the_hurwitz_ratio_at_f_29_exactly",
             "test_the_icosahedron_has_three_distances_thirty_edges_and_five_neighbours",
             "test_the_integer_12_kills_the_cut",
@@ -247,6 +249,7 @@ class TestTexTestRefs:
             "test_the_lambda_transformation_laws_hold_to_1e_16",
             "test_the_layer_counts_are_five_f_odd_minus_four_and_five_l_odd",
             "test_the_layer_six_rate_tends_to_one_over_root_five",
+            "test_the_leading_first_mode_is_397_gev",
             "test_the_level_along_lcdm_rises_to_the_asymptote",
             "test_the_measure_that_gives_the_spectrum",
             "test_the_measured_second_mode_fixes_the_bottom",
@@ -258,6 +261,7 @@ class TestTexTestRefs:
             "test_the_planck_step_between_levels",
             "test_the_radius_ratio_is_sqrt_one_plus_phi_four_n",
             "test_the_reflection_carries_one_operator_to_the_other",
+            "test_the_residual_table_of_the_dimensions",
             "test_the_scale_in_powers_of_two_is_the_printed_8_30",
             "test_the_square_torus_has_g3_zero_and_g2_the_gamma_value",
             "test_the_static_patch_is_a_quarter",
@@ -272,6 +276,7 @@ class TestTexTestRefs:
             "test_three_grades_only_at_four_dimensions",
             "test_trace_three_and_the_shortest_geodesic",
             "test_two_prototiles_keep_their_areas",
+            "test_unit_of_f1",
             "test_unweighted_count_tends_to_a_fixed_fraction",
             "test_vector_ratio_depends_only_on_the_depth",
             "test_vector_ratio_range",

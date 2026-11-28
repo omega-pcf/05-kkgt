@@ -175,6 +175,24 @@ attributes such marks in prose (`in this note's Lean module or, where their
 source is cited, in that of~\cite{CW6}`) — and the attribution is part of the
 id's resolution: a bare name does not identify its repository.
 
+### 1.7 The reading in the working practice
+
+A statement of the manuscript is first written in prose, as the hypothesis the
+argument is to test. Its formal statement is a second encoding of the same
+sentence, and writing it — then running the derivation — tests hypotheses the
+prose made without stating them: an obligation the elaboration cannot close
+names an assumption the prose left implicit. The two encodings are revised
+together until they agree clause by clause. The correspondence between them is
+then a reading of both, as §1.2 says, not a machine-checked fact; and for a
+statement whose content is finite the reading is short enough to be checked by
+hand against the sentence printed beside the artefact, which is why the
+fidelity of the encoding is highest there. Neither encoding is authoritative by
+default: the object of the paper is the mathematical statement, the artefact is
+evidence about it, and a disagreement between them may be a defect of either.
+This is the diagnostic value of keeping both — a derivation that fails can be
+localised to an ambiguous prose clause, to a wrong formalisation, to a wrong
+correspondence, or to the derivation itself.
+
 ---
 
 ## 2. Punch list for `docs/witness-contract.md`
@@ -370,6 +388,30 @@ labels in ledger tables.**`
 naming choice, and the whole of §6.13 is a decision about what ledgers carry.
 The audit in §3.4 gives the drafted replacement; whether to take it is §4,
 item 2.
+
+### 2.15 §6.2 — a new paragraph after the definition of the pair
+
+**Add**, after the paragraph §2.7 inserts:
+
+> **How the pair comes to be.** A statement of the manuscript is first written
+> in prose, as the hypothesis the argument is to test; its formal statement is
+> a second encoding of the same sentence. Writing it and running the derivation
+> tests the hypotheses the prose made without stating them: an obligation the
+> elaboration cannot close names an assumption the prose left implicit, and the
+> two encodings are revised together until they agree clause by clause. The
+> correspondence between them is then a reading of both — not a machine-checked
+> fact — and for a statement whose content is finite the reading is short
+> enough to be checked by hand against the sentence printed beside the
+> artefact, which is why the fidelity of the encoding is highest there.
+> Neither encoding is authoritative by default: the object of the paper is the
+> mathematical statement, the artefact is evidence about it, and a
+> disagreement between them may be a defect of either. The diagnostic value of
+> keeping both is that a derivation that fails can be localised — to an
+> ambiguous prose clause, to a wrong formalisation, to a wrong correspondence,
+> or to the derivation itself.
+
+This paragraph states a practice, not a rule; it changes no gate, no threshold
+and no element of the alphabet. It is the prose counterpart of §1.7 above.
 
 ---
 
