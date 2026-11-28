@@ -4,7 +4,7 @@
 |---|---|
 | **id** | `PEND-001` |
 | **title** | Status by front and the operator's pending items, triaged after the notice that the principal author is preparing **v165** for this note |
-| **status** | active — live list; **situation updated 2026-11-28: the v201 round is integrated (see §0); the v165 wait is closed** |
+| **status** | superseded by `PEND-002` (2026-11-28, after the v201 round); kept as the dated snapshot of 2026-11-20 |
 | **date** | 2026-11-20 |
 | **repository** | `05-kk-golden-throat` (public as `omega-pcf/05-kkgt`) |
 | **sources** | `DEC-002` (36 rows), the operator's instruction of 2026-11-20, `git log`/`grep` re-verification at HEAD |
