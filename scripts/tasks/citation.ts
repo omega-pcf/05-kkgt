@@ -186,6 +186,16 @@ export class MetadataPipeline {
     cff.abstract = pkg.metadata?.abstract || cff.abstract;
     cff.keywords = pkg.keywords || cff.keywords;
     if (pkg.metadata?.doi) cff.doi = pkg.metadata.doi;
+    if (pkg.metadata?.conceptDoi) {
+      // The all-versions (concept) DOI is metadata of the software, not of a
+      // release: it rides in the CFF as an identifier so the chain keeps one
+      // source (package.json) for both DOIs (SPEC-004).
+      const ids = ((cff as any).identifiers as any[] | undefined) || [];
+      if (!ids.some((i) => i && i.value === pkg.metadata.conceptDoi)) {
+        ids.push({ type: 'doi', value: pkg.metadata.conceptDoi, description: 'All versions' });
+      }
+      (cff as any).identifiers = ids;
+    }
     
     // Map CSL items to CFF references using citation-js
     const data = new Cite(items);
@@ -366,6 +376,12 @@ export class MetadataPipeline {
         }
       ];
     }
+
+    // The all-versions DOI rides in the CFF as an identifier and in the README
+    // citation region; it is not pushed into related_identifiers because the
+    // family-pinned Zenodo schema (scripts/schemas/zenodo-schema.json) has no
+    // isVersionOf relation in its enum, and Zenodo links the version to its
+    // concept record on deposit anyway.
 
     // Add references with DOIs as related identifiers
     (cff.references || []).forEach((ref: any) => {

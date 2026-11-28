@@ -1,6 +1,7 @@
 # One object instead of a choice of vacuum to put the observer in de Sitter space: From wormholes, black holes and baby universes to the criteria for an observer in de Sitter, contrasted with the Kaluza–Klein graviton candidates and with the cosmological constant
 
 <!-- selfcite:begin id="badge" -->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24635464.svg)](https://doi.org/10.5281/zenodo.24635464)
 <!-- selfcite:end id="badge" -->
 
 [![Project Page](https://img.shields.io/badge/Project%20Page-omega--pcf.com-blue)](https://omega-pcf.com/kkgt)
@@ -23,7 +24,7 @@ In de Sitter space an observer must be inside the universe it observes, and in s
 <!-- selfcite:begin id="citation" -->
 ## Citation
 
-González García, J. A., González García, V. M., Dressler Pérez, I. M., & García Ordóñez, L. M. (2026). *One object instead of a choice of vacuum to put the observer in de Sitter space: From wormholes, black holes and baby universes to the criteria for an observer in de Sitter, contrasted with the Kaluza–Klein graviton candidates and with the cosmological constant*. Preprint. Repository: [omega-pcf/05-kkgt](https://github.com/omega-pcf/05-kkgt).
+González García, J. A., González García, V. M., Dressler Pérez, I. M., & García Ordóñez, L. M. (2026). *One object instead of a choice of vacuum to put the observer in de Sitter space: From wormholes, black holes and baby universes to the criteria for an observer in de Sitter, contrasted with the Kaluza–Klein graviton candidates and with the cosmological constant*. Preprint. DOI: [10.5281/zenodo.24635464](https://doi.org/10.5281/zenodo.24635464). All versions: DOI: [10.5281/zenodo.24635463](https://doi.org/10.5281/zenodo.24635463).
 
 ```bibtex
 @article{Gonzalez2026KKGoldenThroat,
@@ -31,7 +32,8 @@ González García, J. A., González García, V. M., Dressler Pérez, I. M., & Ga
   title   = {One object instead of a choice of vacuum to put the observer in de Sitter space: From wormholes, black holes and baby universes to the criteria for an observer in de Sitter, contrasted with the Kaluza–Klein graviton candidates and with the cosmological constant},
   journal = {Preprint},
   year    = {2026},
-  url     = {https://github.com/omega-pcf/05-kkgt}
+  doi     = {10.5281/zenodo.24635464},
+  url     = {https://doi.org/10.5281/zenodo.24635464}
 }
 ```
 <!-- selfcite:end id="citation" -->

@@ -98,6 +98,7 @@ interface SelfCitationData {
   authors: { family: string; given: string }[];
   year: string;
   doi?: string;
+  conceptDoi?: string;
   repositoryCode: string;
   repositorySlug: string; // owner/name, derived from repository-code
   citationKey: string;
@@ -155,6 +156,9 @@ function loadData(): SelfCitationData {
     }),
     year: yearMatch[1],
     doi: typeof cff.doi === 'string' && cff.doi.trim() ? cff.doi.trim() : undefined,
+    conceptDoi: ((cff as any).identifiers as any[] | undefined)
+      ?.find((i) => i && i.type === 'doi' && i.description === 'All versions')
+      ?.value,
     repositoryCode,
     repositorySlug: repositorySlug(repositoryCode),
     citationKey,
@@ -200,7 +204,10 @@ function bibtexAuthors(data: SelfCitationData): string {
 }
 
 function identifierClause(data: SelfCitationData): string {
-  if (data.doi) return `DOI: [${data.doi}](https://doi.org/${data.doi}).`;
+  const versions = data.conceptDoi
+    ? ` All versions: DOI: [${data.conceptDoi}](https://doi.org/${data.conceptDoi}).`
+    : '';
+  if (data.doi) return `DOI: [${data.doi}](https://doi.org/${data.doi}).${versions}`;
   return `Repository: [${data.repositorySlug}](${data.repositoryCode}).`;
 }
 
