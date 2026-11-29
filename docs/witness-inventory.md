@@ -31,7 +31,7 @@ Ids carried by `N` marks: **108 ids over 94 distinct**.
 | `\LeanTally` | 0 |
 | `\LeanCW` | 0 |
 | `\leanline` | 0 |
-| `\code` | 35 |
+| `\code` | 36 |
 | `\testref` | 131 |
 | `\witness` | 331 |
 
