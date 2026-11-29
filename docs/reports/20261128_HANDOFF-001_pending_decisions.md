@@ -68,12 +68,13 @@ set, agreed in outline by the operator:
 
 > `Primary 81T30, 83E15, 83F05; Secondary 11A55, 68V20`
 
-The five codes are being checked against the AMS MSC2020 list and zbMATH Open
-(official titles, appropriateness), and the verdict table is appended below
-when the check returns. **Nothing is written into `main.tex` until the codes are
-confirmed and the principal author approves them.**
+The five codes were checked against the AMS MSC2020 list (official titles
+quoted verbatim, verdict per code): four hold, the fifth (`11A55`) is the open
+point, and the check moves `83E15` to the front of the primaries. The table and
+the three ways to settle the secondary are in §7. **Nothing is written into
+`main.tex` until the principal author rules.**
 
-**Status of the check.** in flight at the time of writing; see §7.
+**Status of the check.** done — §7.
 
 ---
 
@@ -194,8 +195,29 @@ v0.4.0 released and pushed (`9a6a75a`), the two follow-up commits pushed
 (`2fb9012`, `ffb7fed`); `validate` exit 0 (584 tests, 0 slow-only excluded),
 build 0 errors; the marks 326 with 111 testrefs, the suite's census pinned.
 
-## 7. Verification of the proposed MSC codes (§2)
+## 7. Verification of the proposed MSC codes (§2) — done
 
-In flight at the time of writing: a pass against the AMS MSC2020 list and
-zbMATH Open, one row per code with its official title, source URL and verdict.
-Its table is appended here when it returns, before the author is asked.
+Checked against the AMS MSC2020 list (and zbMATH Open where noted), one row per
+code, official title quoted verbatim with its source:
+
+| code | official MSC2020 title | verdict |
+|---|---|---|
+| `81T30` | *String and superstring theories; other extended objects (e.g., branes) in quantum field theory [See also 83E30]* | appropriate, but better as the second primary: the paper never derives anything from string theory; the code is the family's umbrella and the landscape/vacuum-selection framing it argues against |
+| `83E15` | *Kaluza-Klein and other higher-dimensional theories* | **the best fit and the natural first primary** — the tower read as a warped throat with the Randall–Sundrum equations and the KK spectrum is textbook 83E15 |
+| `83F05` | *Relativistic cosmology {For astrophysical cosmology, see 85A40}* | appropriate in kind: de Sitter with an observer inside and the observed `Λ` read as a level is this code, not 85A40; the weakest of the three primaries and replaceable by 83D05 or 81V17 if the de Sitter material ever shrinks to a section |
+| `11A55` | *Continued fractions {For approximation results, see 11J70}* | **questionable**: the golden ratio enters as the fixed base of the tower and as the spacing constant, and the code classifies the constant rather than a technique. The manuscript does use the continued-fraction characterisation once — "for no number outside the class of `φ`, those whose continued fraction ends in ones" (the Hurwitz passage) — so the code is defensible; `11B39` (*Fibonacci and Lucas numbers and polynomials and generalizations*) is the closer home for the arithmetic that is used throughout |
+| `68V20` | *Formalization of mathematics in connection with theorem provers [See also 03B35, 68V15]* | exact and uncontroversial; already the family's secondary in 01, 02 and 03 |
+
+**The checker's recommendation**: `Primary 83E15, 81T30, 83F05; Secondary
+68V20` — with `11A55` kept only if the paper is taken to exploit the
+continued-fraction structure of `φ` (it does so once, as quoted above).
+
+**For the author, three ways to settle the secondary**: (a) `Secondary 68V20`
+alone — the Lean formalisation is the defensible second secondary and the
+paper's arithmetic is then covered by the primaries; (b) `Secondary 11B39,
+68V20` — the Fibonacci/Lucas arithmetic that the text actually uses; (c)
+`Secondary 11A55, 68V20` — the proposed set, on the strength of the one
+continued-fraction sentence. The operator agreed with the set as first
+proposed; the check moved the open point to the secondary only, and the order
+of the primaries (`83E15` first) to the centre of gravity the paper has.
+Nothing is written into `main.tex` until the author rules.
