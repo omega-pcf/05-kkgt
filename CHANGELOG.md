@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/omega-pcf/05-kkgt/compare/v0.3.0...v0.4.0) (2026-11-29)
+
+### Features
+
+* **witness:** fill the AUD-002 gaps whose number is closed-form, and draft the working-practice note ([b57d45b](https://github.com/omega-pcf/05-kkgt/commit/b57d45bc33c4e99b411dab28d2183668963c21da))
+* **witness:** mark the four claims whose tests the audit could not see ([56bb88d](https://github.com/omega-pcf/05-kkgt/commit/56bb88dbfc4a6be3052992e6e7441929bc198779))
+
 ## [0.3.0](https://github.com/omega-pcf/05-kkgt/compare/v0.2.0...v0.3.0) (2026-11-28)
 
 ### Features
