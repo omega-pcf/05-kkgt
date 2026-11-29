@@ -718,9 +718,22 @@ class TestSection40DictionaryAgainstTheCusp:
 
     @pytest.mark.parametrize("power,printed", [(2, 3.32), (3, 2.099)])
     def test_equivalent_bond_dimensions(self, power, printed):
-        """e^(pi/phi^2) = 3.32 and e^(pi/phi^3) = 2.099 are not integers."""
+        """e^(pi/phi^2) = 3.32 and e^(pi/phi^3) = 2.099 are not integers.
+
+        AUD-003, the two figures the sentences beside this mark state with
+        it.  "115 in all" distinct arc weights of {7,3} over sigma = 0..9
+        (asserted on the first parametrisation only -- the census is one
+        computation, not one per weight), so that no fixed set of weights
+        turns the count of the arcs into pi phi^sigma; and the 2.41 arcs per
+        unit of S, the constant the edges give only on average.
+        """
         got = math.exp(math.pi / PHI**power)
         assert round(got, 3) == printed, (power, got)
+        assert round(crofton_constant(), 2) == 2.41, crofton_constant()
+        if power == 2:
+            per_level, total = arc_weights_of_seven_three()
+            assert per_level == (1, 2, 3, 3, 5, 7, 10, 16, 27, 41), per_level
+            assert total == 115, total
 
     @pytest.mark.parametrize("s,area", [(1.483259, 2 * math.pi / PHI**3)])
     def test_two_prototiles_keep_their_areas(self, s, area):

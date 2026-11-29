@@ -485,6 +485,10 @@ class TestSection28PoissonTheta:
         1e-16 -- the precision main.tex used to state (DEC-001 section 5.6,
         dropped concurrently); at float64 the residual is one ulp
         (1.1e-16), hence mpmath at 50 digits.
+
+        AUD-003: the four points and the 3e-15 the sentence prints are
+        checked at the end -- t = 4 is the fourth, and the bound is the
+        printed one, not the 1e-16 the first three keep.
         """
         import mpmath as mp
 
@@ -501,3 +505,11 @@ class TestSection28PoissonTheta:
             for t in (mp.mpf(2), mp.mpf(3)):
                 # -1/(i t) = i / t, so the law reads lambda(i/t) = 1 - lambda(i t)
                 assert abs(lam(1 / t) - (1 - lam(t))) < mp.mpf(10) ** -16, t
+            # AUD-003: main.tex states the laws checked "to 3e-15 at four
+            # points", one more point than the three above and at the wider
+            # of the two widths it prints; the three keep their 1e-16.
+            residuals = [abs(lam(mp.mpf(1)) - mp.mpf(1) / 2)]
+            residuals += [abs(lam(1 / t) - (1 - lam(t)))
+                          for t in (mp.mpf(2), mp.mpf(3), mp.mpf(4))]
+            assert len(residuals) == 4, residuals
+            assert max(residuals) < mp.mpf(10) ** -15 * 3, residuals

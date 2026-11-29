@@ -472,12 +472,20 @@ class TestSection15StateCount:
             (1, 1, 1.099, 4.443, 0.2473),
             (3, 9, 7.299, 13.329, 0.5476),
             (5, 61, 25.987, 34.700, 0.7489),
+            (6, 161, 46.251, 56.374, 0.8204),
             (7, 421, 79.624, 91.160, 0.8735),
             (9, 2889, 224.406, 238.802, 0.9397),
         ],
     )
     def test_count_against_the_entropy(self, s, l0, lnw, s_entropy, ratio):
-        """L0 = round(N/2), ln W from the c=3 partition function, S = pi sqrt(N)."""
+        """L0 = round(N/2), ln W from the c=3 partition function, S = pi sqrt(N).
+
+        AUD-003: the sentence also prints the constant S - log W - (3/2) log
+        L0 at sigma = 3, 6 and 9, as 2.73, 2.50 and 2.44; the three are
+        asserted here, in the parametrisations that fall on those levels, at
+        the two decimals main.tex prints.  test_cardy_correction_settles
+        carries the same constant at all seven levels to five decimals.
+        """
         p = self._partition()
         n = PHI ** (2 * s)
         assert round(n / 2) == l0, s
@@ -486,6 +494,10 @@ class TestSection15StateCount:
         assert ln_w == pytest.approx(lnw, abs=5e-4), s
         assert s_ent == pytest.approx(s_entropy, abs=5e-4), s
         assert round(ln_w / s_ent, 4) == ratio, s
+        if s in (3, 6, 9):
+            printed = {3: 2.73, 6: 2.50, 9: 2.44}[s]
+            constant = s_ent - ln_w - 1.5 * math.log(l0)
+            assert round(constant, 2) == printed, (s, constant)
 
     def test_cardy_correction_settles(self):
         """S - ln W - (3/2) ln L0 tends to a constant of order 2.44."""

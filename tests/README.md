@@ -16,15 +16,15 @@ function, so the artifact cannot return (SPEC-002 §3).
 
 ```bash
 # counts:begin id="commands"
-uv run pytest tests/ -q                 # whole suite   (582 tests)
-uv run pytest tests/ -q -m 'not slow'   # without >10 s (579 tests)
+uv run pytest tests/ -q                 # whole suite   (583 tests)
+uv run pytest tests/ -q -m 'not slow'   # without >10 s (580 tests)
 # counts:end id="commands"
 pnpm run test                           # same, through package.json
 ```
 
 The pytest configuration lives in `pyproject.toml` under `[tool.pytest.ini_options]`
 (`testpaths`, `pythonpath`, `markers`, `addopts`), so a bare `uv run pytest` collects
-the same <!-- counts:begin id="suite-total" -->582<!-- counts:end id="suite-total" --> tests as `uv run pytest tests/ -q`.
+the same <!-- counts:begin id="suite-total" -->583<!-- counts:end id="suite-total" --> tests as `uv run pytest tests/ -q`.
 
 ## Layout (mirrors `03-crystalline-worldsheet/tests/`)
 
@@ -70,7 +70,7 @@ as it was written.
 | 12 | `TestSection12FigureOneStatements` (<!-- counts:begin id="section-12" -->22<!-- counts:end id="section-12" -->) -- checks only: figure 1 moved to section 44 |
 | 13 | `TestSection13FigureTwoReciprocity` (<!-- counts:begin id="section-13" -->12<!-- counts:end id="section-13" -->) |
 | 14 | `TestSection14RingGaps` (<!-- counts:begin id="section-14" -->12<!-- counts:end id="section-14" -->) |
-| 15 | `TestSection15StateCount` (<!-- counts:begin id="section-15" -->7<!-- counts:end id="section-15" -->) |
+| 15 | `TestSection15StateCount` (<!-- counts:begin id="section-15" -->8<!-- counts:end id="section-15" -->) |
 | 16 | `TestSection16KoideFromM` (<!-- counts:begin id="section-16" -->4<!-- counts:end id="section-16" -->) |
 | 17 | `TestSection17ObserverLevelFromLambda` (<!-- counts:begin id="section-17" -->3<!-- counts:end id="section-17" -->) |
 | 18 | `TestSection18TwoReadingsOfTheSameCurvature` (<!-- counts:begin id="section-18" -->3<!-- counts:end id="section-18" -->) |

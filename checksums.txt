@@ -1,1 +1,1 @@
-a6ef4ee78c485b90a95f313d5a6850444d645d091bddd1b6992bd15e5901c2b3  build/document-v0.3.0.pdf
+b13daaee302d71c3e2b00fba4ef6043b7f1423a902dec752f5186fb2ccae0fe9  build/document-v0.3.0.pdf

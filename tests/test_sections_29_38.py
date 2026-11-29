@@ -587,11 +587,17 @@ class TestSection34Quintessence:
     LAM = 1 / math.sqrt(2)
 
     def test_distance_to_the_measured_lambda(self):
-        """DESI DR2 + CMB + DESY5: lambda = 0.698 +0.173/-0.202 (AAN 2024)."""
-        c, up = 0.698, 0.173
+        """DESI DR2 + CMB + DESY5: lambda = 0.698 +0.173/-0.202 (AAN 2024).
+
+        AUD-003: the sentence also excludes lambda = 0 at "about 3.5", the
+        central value read in units of the lower error, which the docstring
+        above quotes and the three distances below did not use.
+        """
+        c, up, down = 0.698, 0.173, 0.202
         assert round((self.LAM - c) / up, 2) == 0.05
         assert round((math.sqrt(2 / 3) - c) / up, 2) == 0.68
         assert round((math.sqrt(2) - c) / up, 2) == 4.14
+        assert round(c / down, 1) == 3.5
 
     @pytest.mark.parametrize("omega_m,w_at_0,w0,wa",
                              [(0.3, -0.923, -0.922, -0.114),
@@ -814,10 +820,18 @@ class TestSection38AreaLawHalf:
         assert self.A / 2 == 0.25
 
     def test_shannon_bit_against_the_area_law(self):
+        """ln2 = 0.6931 per area against the 0.5 of the area law.
+
+        AUD-003: the sentence is a contrast -- a Shannon bit would be log2
+        per area, "not 1/2" -- so the difference the mark sits on is
+        asserted too: 0.1931 per unit area, 2.773 times the quantum.
+        """
         ln2 = math.log(2)
         assert round(ln2, 4) == 0.6931
         assert round(ln2 / (self.A / 2), 3) == 2.773      # per Planck area
         assert round(ln2 / self.A, 3) == 1.386            # per ell^2
+        assert ln2 > self.A
+        assert round(ln2 - self.A, 4) == 0.1931
 
     def test_area_per_unit_of_s(self):
         """One mode (one unit of S) is 2 ell^2 = 4 ell_P^2."""

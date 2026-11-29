@@ -959,6 +959,10 @@ class TestSection50TopFromTheCouplings:
 
         Gamma(VV + hh) = 4 j_n^2 m_n c^2 / (960 pi) at c = 0.76; main.tex
         quotes "about 4", "at least 80" and "at least 180" GeV.
+
+        AUD-003: the same sentence prints the depth and the scale the widths
+        are computed at -- k pi r = 37.45 and k = 1.85e18 GeV -- and the
+        coupling is the one that gives them.
         """
         coupling = 0.76
         widths = [
@@ -966,6 +970,8 @@ class TestSection50TopFromTheCouplings:
             for n in (0, 2, 3)
         ]
         assert widths == [4.4, 81.5, 183.1]
+        assert round(math.log(coupling * M_REDUCED / M_IR), 2) == 37.45
+        assert round(coupling * M_REDUCED / 1e18, 2) == 1.85
 
     def test_the_vector_zeros_at_the_depth_of_the_top(self):
         """2.4469, 5.5637, 8.6980, 11.8362; m2/m1 = 2.274.

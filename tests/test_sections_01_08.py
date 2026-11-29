@@ -416,7 +416,15 @@ class TestSection1Numbers:
         assert rms == pytest.approx(0.54, abs=5e-3), rms
 
     def test_offset_of_j1_zeros_tends_to_one_quarter(self):
-        """j_{1,k}/pi - k -> 1/4 (the printed column of section 1)."""
+        """j_{1,k}/pi - k -> 1/4 (the printed column of section 1).
+
+        AUD-003: main.tex counts "the 2000 spacings checked", not the eight
+        the printed column shows.  The 2000 spacings between the first 2001
+        zeros are checked here with the same two properties -- the offset
+        increases at every one of them and reaches 1/4 -- the limit taken at
+        the last spacing to 1e-4 (it is 1.9e-5 there), half a unit wider than
+        the four decimals of the printed column.
+        """
         j = jn_zeros(1, 8)
         off = j / math.pi - np.arange(1, 9)
         assert off == pytest.approx(
@@ -425,6 +433,11 @@ class TestSection1Numbers:
         )
         assert np.all(np.diff(off) > 0), "the offset must increase to 1/4"
         assert 0 < 0.25 - off[-1] < 5e-3
+        # the count the sentence states: 2000 spacings, i.e. 2001 offsets
+        deep = jn_zeros(1, 2001) / math.pi - np.arange(1, 2002)
+        assert len(deep) - 1 == 2000
+        assert np.all(np.diff(deep) > 0), "the offset must increase at every spacing"
+        assert 0 < 0.25 - deep[-1] < 1e-4, deep[-1]
 
     def test_ring_constant_mode_equals_the_bf_bound_scale(self):
         """m^2 = -1/(log phi)^2 = -4.3184 for the constant mode of the ring.
@@ -726,6 +739,13 @@ class TestSection1Numbers:
 
         AUD-001, class b, cited to test_vector_ratio_range; section 1
         prints them with ``np.round(g_, 4)`` at both Planck masses.
+
+        AUD-003: the sentence beside this mark states six masses,
+        j_{1,k} M phi^12 = 387 ... 1982 GeV for k = 1..6, not the four zeros
+        alone.  The two zeros past 13.32 lie outside the 0.5-15 scan
+        ``graviton_two_brane_roots`` brackets over, so the six masses are
+        read off the Bessel zeros the same four are asserted against, at the
+        integer GeV the sentence prints.
         """
         scale = koide_scale_mev() * PHI**12 / 1000
         epsilon = math.exp(-kpi_r_from_scale(M_PLANCK_GEV, scale))
@@ -733,6 +753,8 @@ class TestSection1Numbers:
         assert got == pytest.approx(
             [3.8317, 7.0156, 10.1735, 13.3237], abs=5e-5
         ), got
+        masses = [round(x * scale) for x in jn_zeros(1, 6)]
+        assert masses == [387, 709, 1028, 1346, 1664, 1982], masses
 
     def test_the_lyr_vector_table_is_the_printed_four(self):
         """main.tex L1617 and L1618: the LYR vector zeros 2.45, 5.57, 8.7, 11.84.
@@ -873,10 +895,19 @@ class TestSection4MetricPositivity:
         The three minima used to be read from the section's stdout at its
         ``.3e`` print; ``sym_t_min_eigenvalues`` produces them here
         (SPEC-002 1).
+
+        AUD-003: the sentence states the three values, not only their signs
+        -- +0.35 at a=0.05, -0.06 at a=0.2 and -2.8 at a=1.  They are
+        asserted at the precision main.tex prints the last of them (one
+        decimal, 5e-2); test_sym_t_eigenvalues_are_the_printed_three holds
+        the same three to the section's finer print.
         """
         vals = sym_t_min_eigenvalues(weighted=False)
         assert len(vals) == 3, vals
         assert vals[0] > 0 and vals[1] < 0 and vals[2] < 0, vals
+        assert round(vals[0], 2) == 0.35, vals
+        assert round(vals[1], 2) == -0.06, vals
+        assert round(vals[2], 1) == -2.8, vals
 
     def test_sym_t_eigenvalues_are_the_printed_three(self):
         """The three magnitudes: +0.35 at a=0.05, -0.06 at a=0.2, -2.83 at a=1."""
