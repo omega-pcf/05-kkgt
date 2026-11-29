@@ -52,6 +52,9 @@ report's own path is the reference.
 
 ## 3. Open items, each where it lives
 
+The rows that wait on the principal author are collected, each with the text it would change and the
+options, in `20261128_HANDOFF-001_pending_decisions.md`; this table is the trail, that page is the decision list.
+
 | # | item | owner | where |
 |---|---|---|---|
 | A | **Closed** by the 0.3.0 deposit: the published record 24638232 carries the v201 abstract and resolves under the all-versions DOI `…24635463`. The 0.2.0 record keeps its own description as a historical version. | — | Zenodo record 24638232 |
