@@ -75,6 +75,7 @@ references:
       - family-names: Richard
         given-names: F.
     year: 2026
+    journal: arXiv
     doi: 10.48550/arXiv.2610.31458
     url: https://arxiv.org/abs/2610.31458
   - authors:
@@ -90,8 +91,9 @@ references:
     url: https://arxiv.org/abs/hep-th/0106109
     date-published: 2001-01-01
     year: 2001
+    journal: arXiv
     notes: arXiv:hep-th/0106109
-    type: historical-work
+    type: article
   - authors:
       - family-names: Banks
         given-names: T.
@@ -107,8 +109,9 @@ references:
     url: https://arxiv.org/abs/hep-th/0102077
     date-published: 2001-01-01
     year: 2001
+    journal: arXiv
     notes: arXiv:hep-th/0102077
-    type: historical-work
+    type: article
   - authors:
       - family-names: Chandrasekaran
         given-names: V.
@@ -205,8 +208,9 @@ references:
     url: https://arxiv.org/abs/1804.00491
     date-published: 2018-01-01
     year: 2018
+    journal: arXiv
     notes: arXiv:1804.00491
-    type: historical-work
+    type: article
   - authors:
       - family-names: Schlenker
         given-names: J.-M.
@@ -288,8 +292,9 @@ references:
     url: https://arxiv.org/abs/2607.12012
     date-published: 2026-01-01
     year: 2026
+    journal: arXiv
     notes: arXiv:2607.12012
-    type: historical-work
+    type: article
   - authors:
       - family-names: Le Yaouanc
         given-names: A.
@@ -306,8 +311,9 @@ references:
     url: https://arxiv.org/abs/2606.29922
     date-published: 2026-01-01
     year: 2026
+    journal: arXiv
     notes: arXiv:2606.29922
-    type: historical-work
+    type: article
   - authors:
       - family-names: Koide
         given-names: Y.
@@ -361,8 +367,9 @@ references:
     url: https://arxiv.org/abs/hep-ph/0505220
     date-published: 2005-01-01
     year: 2005
+    journal: arXiv
     notes: arXiv:hep-ph/0505220
-    type: historical-work
+    type: article
   - authors:
       - family-names: Hawking
         given-names: S. W.
@@ -549,8 +556,9 @@ references:
     url: https://arxiv.org/abs/2004.06738
     date-published: 2020-01-01
     year: 2020
+    journal: arXiv
     notes: arXiv:2004.06738
-    type: historical-work
+    type: article
   - authors:
       - family-names: Zurek
         given-names: W. H.
@@ -950,7 +958,7 @@ references:
     year: 2018
     journal: arXiv
     notes: arXiv:1806.08362
-    type: historical-work
+    type: article
   - authors:
       - family-names: Ooguri
         given-names: Hirosi
@@ -991,7 +999,7 @@ references:
     year: 2025
     journal: arXiv
     notes: arXiv:2504.04226
-    type: historical-work
+    type: article
   - authors:
       - family-names: Frigg
         given-names: Roman
@@ -1302,7 +1310,7 @@ references:
     year: 2025
     journal: arXiv
     notes: arXiv:2506.09490 (v7, 2026)
-    type: historical-work
+    type: article
   - authors:
       - family-names: González García
         given-names: Jorge Armando
@@ -1320,9 +1328,10 @@ references:
       for the de Sitter observer problem"
     date-published: 2026-01-01
     year: 2026
+    journal: Zenodo
     publisher:
       name: Zenodo
-    type: historical-work
+    type: article
   - authors:
       - family-names: González García
         given-names: Jorge Armando
@@ -1340,9 +1349,10 @@ references:
       character χ₅, and the zeta function"
     date-published: 2026-01-01
     year: 2026
+    journal: Zenodo
     publisher:
       name: Zenodo
-    type: historical-work
+    type: article
   - authors:
       - family-names: Saad
         given-names: Phil
@@ -1362,7 +1372,7 @@ references:
     year: 2019
     journal: arXiv
     notes: arXiv:1903.11115
-    type: historical-work
+    type: article
   - authors:
       - family-names: Bousso
         given-names: Raphael
@@ -1390,7 +1400,7 @@ references:
     date-published: 2026-01-01
     year: 2026
     notes: in preparation
-    type: generic
+    type: historical-work
   - authors:
       - family-names: González
         given-names: J.
@@ -1398,7 +1408,7 @@ references:
     date-published: 2026-01-01
     year: 2026
     notes: in preparation
-    type: generic
+    type: historical-work
   - authors:
       - family-names: Randall
         given-names: Lisa
@@ -1532,8 +1542,9 @@ references:
     url: https://arxiv.org/abs/2402.16703
     date-published: 2024-01-01
     year: 2024
+    journal: arXiv
     notes: arXiv:2402.16703
-    type: historical-work
+    type: article
   - authors:
       - family-names: Wall
         given-names: D. D.
@@ -1719,8 +1730,9 @@ references:
     url: https://arxiv.org/abs/hep-th/9805114
     date-published: 1998-01-01
     year: 1998
+    journal: arXiv
     notes: arXiv:hep-th/9805114
-    type: historical-work
+    type: article
   - authors:
       - family-names: Hurwitz
         given-names: A.
@@ -2130,10 +2142,11 @@ references:
       Plane: Between 𝔽₁, String Theory, and Ancient Geometry"
     date-published: 2026-01-01
     year: 2026
+    journal: Zenodo
     notes: Preprint, version 2.5.4
     publisher:
       name: Zenodo
-    type: historical-work
+    type: article
   - authors:
       - family-names: Mandelstam
         given-names: L.
@@ -2312,7 +2325,7 @@ references:
     journal: arXiv
     notes: "arXiv:1801.09623; published version: Pure and Applied Mathematics
       Quarterly 16 (2020) no. 1, 1--33, doi:10.4310/PAMQ.2020.v16.n1.a1"
-    type: historical-work
+    type: article
   - authors:
       - family-names: Jahn
         given-names: Alexander
@@ -2768,7 +2781,7 @@ references:
     year: 2009
     journal: arXiv
     notes: arXiv:0906.3146
-    type: historical-work
+    type: article
   - authors:
       - family-names: Manin
         given-names: Yu. I.
@@ -2958,7 +2971,7 @@ references:
     notes: arXiv:hep-th/0302219; also in B. Carr (ed.), Universe or Multiverse?,
       Cambridge University Press (2007) 247-266, chapter DOI
       10.1017/cbo9781107050990.018
-    type: historical-work
+    type: article
   - authors:
       - family-names: Virasoro
         given-names: Miguel A.
@@ -3030,7 +3043,7 @@ references:
       designcouncil.org.uk page no longer resolves)
     publisher:
       name: Design Council
-    type: generic
+    type: report
   - authors:
       - family-names: Connes
         given-names: Alain
@@ -3220,7 +3233,7 @@ references:
     year: 2013
     journal: arXiv
     notes: arXiv:1310.7930 (v2, 2017)
-    type: historical-work
+    type: article
   - authors:
       - family-names: Hopf
         given-names: Heinz
@@ -3790,8 +3803,9 @@ references:
     url: https://arxiv.org/abs/2501.03708
     date-published: 2025-01-01
     year: 2025
+    journal: arXiv
     notes: arXiv:2501.03708
-    type: historical-work
+    type: article
   - authors:
       - name: CMS Collaboration
     identifiers:
@@ -3819,8 +3833,9 @@ references:
     url: https://arxiv.org/abs/2605.26462
     date-published: 2026-01-01
     year: 2026
+    journal: arXiv
     notes: arXiv:2605.26462
-    type: historical-work
+    type: article
   - authors:
       - family-names: Chen
         given-names: Y.
@@ -4026,8 +4041,9 @@ references:
     url: https://arxiv.org/abs/2211.11723
     date-published: 2022-01-01
     year: 2022
+    journal: arXiv
     notes: arXiv:2211.11723
-    type: historical-work
+    type: article
   - authors:
       - family-names: Kodama
         given-names: Y.
@@ -4161,8 +4177,9 @@ references:
     url: https://arxiv.org/abs/math/0609764
     date-published: 2006-01-01
     year: 2006
+    journal: arXiv
     notes: arXiv:math/0609764
-    type: historical-work
+    type: article
   - authors:
       - family-names: Spradlin
         given-names: M.
@@ -4180,8 +4197,9 @@ references:
     url: https://arxiv.org/abs/hep-th/0110007
     date-published: 2001-01-01
     year: 2001
+    journal: arXiv
     notes: arXiv:hep-th/0110007
-    type: historical-work
+    type: article
   - authors:
       - family-names: Veneziano
         given-names: G.

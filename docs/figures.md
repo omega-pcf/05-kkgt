@@ -10,9 +10,9 @@
 
 `pnpm run figures` (alias of `pnpm run generate:figures`) runs
 `scripts/figures/main.py`, which registers the
-author's five generators (`scripts/figures/figuras_v201.py`, shipped with the
-v201 round and taking the place of the v134/v138 line; registered as the
-`generate_fig_*` entry points by `scripts/figures/generators/v201.py`) and
+author's six generators (`scripts/figures/figuras_v202.py`, shipped with the
+v202 round and taking the place of the v134/v138/v201 line; registered as the
+`generate_fig_*` entry points by `scripts/figures/generators/v202.py`) and
 redirects their
 `savefig` into `images/`. The author's drawing code is
 left alone except for `seccion_44` (figure 1), which was re-adapted in place
@@ -51,7 +51,7 @@ setting below lives in our layer (`scripts/figures/generators/rc.py`).
 ## Where the figures come from
 
 Only this pipeline writes `images/` (SPEC-002 §1.1): no test and no section
-generates a figure, and `tests/src/kkgt/constants.py` pins the md5 of the five
+generates a figure, and `tests/src/kkgt/constants.py` pins the md5 of the six
 PDFs so `pnpm run figures` must reproduce them byte for byte. The chain table
 (this pipeline → `images/` → the pin → the tests) is
 [`architecture.md` §Sources of truth](architecture.md#sources-of-truth).

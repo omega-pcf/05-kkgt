@@ -1,18 +1,20 @@
-"""figuras_v201.py: el código de generación de las cinco figuras de
-«One object instead of a choice of vacuum to put the observer in de Sitter space» (kk_golden_throat_v201.tex),
-extraído de reproduce_v201.py; lo dibujado y lo comprobado no cambia.
+"""figuras_v202.py: el código de generación de las seis figuras de
+«One object instead of a choice of vacuum to put the observer in de Sitter space» (kk_golden_throat_v202.tex),
+extraído de reproduce_v202.py; lo dibujado y lo comprobado no cambia.
 
   Figura 1  fig_background.pdf       sección 44  (§2, Background)
-  Figura 2  fig_mobius_throat.pdf    sección 13  (§11.1, las dos familias recíprocas)
-  Figura 3  fig_granularity.pdf      sección 10  (§11.1, granularidad)
-  Figura 4  fig_throat_tiling.pdf    sección 39  (el throat con el teselado de Fibonacci)
-  Figura 5  fig_tilings_strip.pdf    sección 41  (cinco teselados regulares frente a los niveles)
+  Figura 2  fig_lattices.pdf         sección 53  (§11, la tercera dirección y las redes)
+  Figura 3  fig_mobius_throat.pdf    sección 13  (§11.1, las dos familias recíprocas)
+  Figura 4  fig_granularity.pdf      sección 10  (§11.1, granularidad)
+  Figura 5  fig_throat_hexagons.pdf  sección 39  (el throat con un hexágono por nivel y el teselado de sus anillos)
+  Figura 6  fig_tilings_strip.pdf    sección 41  (cinco teselados regulares frente a los niveles)
 
-Uso:  python3 figuras_v201.py          las cinco
-      python3 figuras_v201.py 1 4      solo esas figuras (numeración del artículo)
+Uso:  python3 figuras_v202.py          las seis
+      python3 figuras_v202.py 1 4      solo esas figuras (numeración del artículo)
 Cada sección comprueba numéricamente lo que dibuja (assert) antes de guardar el PDF.
 Python 3.13, NumPy, SciPy, Matplotlib.
 """
+
 import sys
 
 
@@ -138,17 +140,32 @@ def seccion_39():
         A=words[s].count("A"); B=words[s].count("B"); S=math.pi*phi**s
         Sw=math.pi*(A/phi**2+B/phi**3); assert abs(Sw-S)<1e-9*S
         rows.append(dict(s=s,S=S,modes=int(S),N=phi**(2*s),A=A,B=B,w=words[s]))
+    # ---- el hexagono de area S, relleno con las celdas de Z[omega] (covolumen 1)
+    s_=math.sqrt(2/math.sqrt(3)); a_=np.array([s_,0.]); b_=np.array([s_/2,s_*math.sqrt(3)/2])
+    assert abs(a_[0]*b_[1]-a_[1]*b_[0]-1)<1e-12
+    I_,J_=np.meshgrid(np.arange(-30,31),np.arange(-30,31)); PL=I_.ravel()[:,None]*a_+J_.ravel()[:,None]*b_
+    ROT=math.pi/6
+    def inside(p,Rh):
+        ang=np.arctan2(p[:,1],p[:,0])-ROT; rr=np.hypot(p[:,0],p[:,1]); kk=np.mod(ang,math.pi/3)-math.pi/6
+        return rr*np.cos(kk)<=Rh*math.cos(math.pi/6)+1e-9
+    cR=s_/math.sqrt(3); CV=np.array([[cR*math.cos(math.pi/6+j*math.pi/3),cR*math.sin(math.pi/6+j*math.pi/3)] for j in range(6)])
+    assert abs(3*math.sqrt(3)/2*cR**2-1)<1e-12
+    for row in rows:
+        Rh=math.sqrt(2*row['S']/(3*math.sqrt(3))); assert abs(3*math.sqrt(3)/2*Rh**2-row['S'])<1e-9
+        pts=PL[inside(PL,Rh)]; full=np.array([inside(c+CV,Rh).all() for c in pts])
+        row.update(Rh=Rh,pts=pts,full=full,cells=len(pts),inner=int(full.sum()))
+    assert [r['cells'] for r in rows]==[1,7,7,13,19,31,55]
     print("anillos:",[(r['A'],r['B']) for r in rows],"; S = pi(A/phi^2+B/phi^3) exacto; fronteras anidadas")
     # ---- throat (pseudoesfera), igual que la Figura 4
     ys=np.linspace((LEV[0]-6.6)*L,0,2000); r=np.exp(ys)
     h=np.concatenate([[0],np.cumsum(np.sqrt(np.clip(1-r[1:]**2,0,None))*np.diff(ys))]); h=h-h[-1]
     H=lambda y: np.interp(y,ys,h); k=0.16
     def P3(rad,hh,th): return rad*np.cos(th), hh+k*rad*np.sin(th)
-    fig=plt.figure(figsize=(11.0,11.69)); ax=fig.add_axes([0.02,0.02,0.96,0.96]); ax.set_aspect('equal'); ax.axis('off')
+    fig=plt.figure(figsize=(12.6,11.69)); ax=fig.add_axes([0.02,0.02,0.96,0.96]); ax.set_aspect('equal'); ax.axis('off')
     ax.plot(np.exp(ys),h,'k',lw=1.2); ax.plot(-np.exp(ys),h,'k',lw=1.2)
     hb=H((LEV[0]-6)*L); ht=H(0.0); dl=(ht-hb)/6
     LAB={s:hb+(ht-hb)*s/6 for s in LEV}
-    XL=1.33; XD=2.05; WD=0.95; HD=0.42*dl
+    XL=1.33; XH=1.98; XD=2.52; WD=0.95; HD=0.42*dl
     for row in rows:
         s=row['s']; y=(s-6)*L; rad=math.exp(y); hh=H(y)
         th=np.linspace(0,2*math.pi,400); x,yy=P3(rad,hh,th)
@@ -162,8 +179,16 @@ def seccion_39():
                 a=2*math.pi*bnd-math.pi/2; xs,hs=np.exp(yseg)*np.cos(a),H(yseg)+k*np.exp(yseg)*np.sin(a)
                 ax.plot(xs,hs,'k',lw=0.45 if math.sin(a)<0 else 0.3,ls='-' if math.sin(a)<0 else ':')
         ly=LAB[s]
-        ax.text(-2.05,ly,f"σ = {s}\nS = {row['S']:.2f},  ⌊S⌋ = {row['modes']}\nN = {row['N']:.1f}\ntiles = {row['A']+row['B']} ({row['A']} long, {row['B']} short)",fontsize=6.2,va='center',family='serif')
+        ax.text(-2.05,ly,f"σ = {s}\nS = {row['S']:.2f},  ⌊S⌋ = {row['modes']}\nN = {row['N']:.1f}\ntiles = {row['A']+row['B']} ({row['A']} long, {row['B']} short)\ncells = {row['cells']} ({row['inner']} inside, {row['cells']-row['inner']} on the edge)",fontsize=6.2,va='center',family='serif')
         ax.plot([-1.32,-rad*1.08],[ly,hh],'k:',lw=0.4)
+        # el hexagono de area S al mismo tamano: celdas completas en blanco, las del borde sombreadas
+        Rd=0.40*dl; fh=Rd/row['Rh']
+        Hx=np.array([[row['Rh']*math.cos(ROT+j*math.pi/3),row['Rh']*math.sin(ROT+j*math.pi/3)] for j in range(7)])
+        hp=plt.Polygon(np.c_[XH+fh*Hx[:,0],ly+fh*Hx[:,1]],closed=True,fill=False,ec='k',lw=0.8,zorder=3); ax.add_patch(hp)
+        for c,full in zip(row['pts'],row['full']):
+            Vc=c+CV; q=plt.Polygon(np.c_[XH+fh*Vc[:,0],ly+fh*Vc[:,1]],closed=True,fc='white' if full else '0.75',ec='k',lw=0.3); ax.add_patch(q); q.set_clip_path(hp)
+            ax.plot(XH+fh*c[0],ly+fh*c[1],'ko',ms=0.7)
+        ax.plot([XH+Rd*1.05,XD-0.03],[ly,ly],'k:',lw=0.3)
         # el anillo desenrollado al mismo ancho: tejas largas sombreadas, cortas en blanco
         b=bounds(row['w'])
         for i,c in enumerate(row['w']):
@@ -176,18 +201,19 @@ def seccion_39():
     for row in rows:
         s=row['s']; y=(s-6)*L; t=-math.pi/2+s*L; px=math.exp(y)*math.cos(t); py=H(y)+k*math.exp(y)*math.sin(t)
         rho=0.40*dl*phi**(-s); ly=LAB[s]; a=np.linspace(0,2*math.pi,100)
-        ax.plot(XL+rho*np.cos(a),ly+rho*np.sin(a),'k',lw=0.6); ax.plot([px,XL-rho],[py,ly],'k:',lw=0.4); ax.plot([XL+rho,XD-0.03],[ly,ly],'k:',lw=0.3)
+        ax.plot(XL+rho*np.cos(a),ly+rho*np.sin(a),'k',lw=0.6); ax.plot([px,XL-rho],[py,ly],'k:',lw=0.4); ax.plot([XL+rho,XH-0.40*dl*1.05],[ly,ly],'k:',lw=0.3)
     xc=(-2.05+XD+WD)/2
-    ax.text(xc,H(0)+0.38,"The throat with the tiling of its rings",ha='center',fontsize=11,family='serif')
+    ax.text(xc,H(0)+0.38,"The throat with a hexagon at each level and the tiling of its rings",ha='center',fontsize=11,family='serif')
     ax.text(XL,ht+0.62*dl,"half-turn loop",ha='center',fontsize=6.3,family='serif',style='italic')
+    ax.text(XH,ht+0.62*dl,"the hexagon of area $S$, at equal size",ha='center',fontsize=6.3,family='serif',style='italic')
     ax.text(XD+WD/2,ht+0.62*dl,"the ring, unrolled at equal width",ha='center',fontsize=6.3,family='serif',style='italic')
     ax.set_xlim(-2.1,XD+WD+0.05); ax.set_ylim(H((LEV[0]-6.6)*L)-0.05,H(0)+0.5)
-    fig.savefig("fig_throat_tiling.pdf",bbox_inches="tight",pad_inches=0.05)
+    fig.savefig("fig_throat_hexagons.pdf",bbox_inches="tight",pad_inches=0.05)
 
 
-# ======================================================================
-# Figura 5 (sección 41): cinco teselados regulares frente a los niveles
-# ======================================================================
+if __name__ == "__main__":
+    seccion_39()
+
 def seccion_41():
     """Cinco teselados {p,q} de discos de radio arcsinh phi^sigma, centros exactos (reflejados con los
     vertices): teselas dentro de cada disco, tangencias del borde de un nivel con aristas, y por que una
@@ -536,11 +562,180 @@ def seccion_44():
 
 
 # número de figura del artículo -> (sección de reproduce_v134.py, función, nombre)
+def seccion_53():
+    """La tercera direccion y las redes, en cuatro paneles: (a) la triada v_k = w^k/2 levantada por z = phi y
+    sobre el plano E^3 (marcado por la red (1/8)Z[w] levantada) y sobre el cilindro |z| = 1/2; (b) la red cuadrada
+    M Z[i] vista a lo largo de (1,1,1), donde 1, i, 1+i tienen |.|^2 = 2/3 y forman el hexagono de Z[w], con la celda
+    de lado M phi^sigma de cada nivel; (c) Z^3 a lo largo de su diagonal, sombra hexagonal y nucleo Z(1,1,1);
+    (d) el icosaedro (0, +-1, +-phi): doce esferas unidad tocan la central. Cada enunciado se comprueba antes de dibujarse;
+    los colores, la vista y el tamano de los puntos son convenciones del dibujo."""
+    import numpy as np, math, itertools
+    import matplotlib; matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from mpl_toolkits.mplot3d.art3d import Poly3DCollection
+    plt.rcParams.update({"font.family": "serif", "mathtext.fontset": "cm", "font.size": 10})
+    INK = "#333333"; RED = "#c0392b"; BLU = "#2f6db3"; GOLD = "#c99a2e"; GRN = "#2e8b57"; TEAL = "#5aa6a6"; VIO = "#7b4fa0"
+    TRI = [("P", RED), ("C", GRN), ("F", BLU)]
+    phi = (1 + 5 ** .5) / 2; w3 = np.exp(2j * np.pi / 3)
+
+    def clean(ax, el, az):
+        ax.view_init(elev=el, azim=az); ax.set_axis_off()
+        ax.set_proj_type("ortho")
+
+    fig = plt.figure(figsize=(17, 16))
+    def head(x, y, txt, sub):
+        fig.text(x, y, txt, ha="center", va="top", fontsize=13, color=INK)
+        fig.text(x, y - 0.016, sub, ha="center", va="top", fontsize=10, color="0.4")
+    HEADS = []
+    fig.suptitle("The third direction and the lattices", fontsize=16, y=0.995, color=INK)
+    from matplotlib.lines import Line2D
+    fig.add_artist(Line2D([0.04, 0.96], [0.50, 0.50], color="0.85", lw=.8))
+
+    # ---------------- (a) el plano z = phi y y el cilindro en una sola vista: la triada levantada ----------------
+    v = [0.5 * w3 ** k for k in range(3)]
+    assert all(abs(abs(x) - .5) < 1e-12 for x in v)
+    ax = fig.add_subplot(2, 2, 1, projection="3d", computed_zorder=False); clean(ax, 18, -58)
+    H_ = 1.1; t = np.linspace(0, 2 * np.pi, 300)
+    X0, Y0 = .8, .68
+    X, Y = np.meshgrid(np.linspace(-X0, X0, 2), np.linspace(-Y0, Y0, 2))
+    # el plano E^3: z = phi y, marcado por la red levantada (1/8) Z[omega], que contiene a la triada
+    LAT = [(m + n * w3) / 8 for m in range(-16, 17) for n in range(-16, 17)]
+    LAT = [p for p in LAT if abs(p.real) <= X0 + 1e-9 and abs(p.imag) <= Y0 + 1e-9]
+    assert all(any(abs(p - x) < 1e-12 for p in LAT) for x in v)                              # v_k = (1/2) w^k esta en la red
+    ax.scatter([p.real for p in LAT], [p.imag for p in LAT], [phi * p.imag for p in LAT], c="#1a8f8f", s=5, alpha=.7, depthshade=False, zorder=1)
+    for a_ in np.linspace(0, 2 * np.pi, 24, endpoint=False): ax.plot([.5 * np.cos(a_)] * 2, [.5 * np.sin(a_)] * 2, [-H_, H_], color="k", lw=.3, alpha=.7, zorder=2)
+    for zz in (-H_, H_): ax.plot(.5 * np.cos(t), .5 * np.sin(t), zz, "k", lw=.8, zorder=2)
+    ax.plot(.5 * np.cos(t), .5 * np.sin(t), -H_, "k", lw=1.2, zorder=2)                     # |z| = 1/2, en la base
+    L3 = [(x.real, x.imag, phi * x.imag) for x in v]
+    ax.add_collection3d(Poly3DCollection([L3], facecolor="#c9a0d6", edgecolor="k", lw=1.1, alpha=.6, zorder=3))   # la triada levantada
+    ax.plot(.5 * np.cos(t), .5 * np.sin(t), phi * .5 * np.sin(t), color=VIO, lw=2.0, zorder=4)  # la elipse levantada, sobre el cilindro
+    for k, x in enumerate(v):
+        zl = phi * x.imag
+        nm, col = TRI[k]
+        ax.plot([x.real] * 2, [x.imag] * 2, [-H_, zl], color=col, ls=":", lw=1.0, zorder=5)
+        ax.scatter(x.real, x.imag, -H_, c=col, s=18, depthshade=False, zorder=6); ax.scatter(x.real, x.imag, zl, c=col, s=60, edgecolors="k", linewidths=.6, depthshade=False, zorder=6)
+        ax.text(x.real * 1.35, x.imag * 1.35, zl + .12, f"$v_{k}$ ({nm})", fontsize=12, color=col, weight="bold", ha="center", zorder=7)
+    assert len({round(phi * x.imag, 12) for x in v}) == 3                 # un solo punto sobre cada punto del plano
+    assert all(abs(math.hypot(p[0], p[1]) - .5) < 1e-12 and abs(p[2] - phi * p[1]) < 1e-12 for p in L3)   # sobre el cilindro y sobre el plano
+    ax.set_xlim(-.85, .85); ax.set_ylim(-.85, .85); ax.set_zlim(-1.15, 1.15); ax.set_box_aspect((1.7, 1.7, 2.3))   # escala igual en los tres ejes
+    HEADS.append(("(a)  the third direction", "the triad $v_k=\\frac{1}{2}\\omega^k$ on $|z|=\\frac{1}{2}$, lifted by $z=\\varphi y$ onto the plane $E^3$ (dots: the lift of $\\frac{1}{8}\\mathbb{Z}[\\omega]$),\non the ellipse it cuts on the cylinder: a graph over the plane, so the third direction has no kernel"))
+
+    # ---------------- (b) la red cuadrada Z[i] vista a lo largo de (1,1,1): el hexagono ----------------
+    M = 6 * math.sqrt(3) * math.pi / math.log(phi)
+    sides = [phi ** s for s in range(6)]
+    assert all(abs(sides[s + 1] / sides[s] - phi) < 1e-12 for s in range(5))                 # razon phi por nivel
+    assert [round(M * x) for x in sides] == [68, 110, 178, 287, 465, 752]
+    dd = np.ones(3) / np.sqrt(3); Pd = lambda v: np.array(v, float) - np.dot(v, dd) * dd       # vista isometrica
+    e1, ei, e1i = Pd((1, 0, 0)), Pd((0, 1, 0)), Pd((1, 1, 0))
+    assert all(abs(np.dot(u, u) - 2 / 3) < 1e-12 for u in (e1, ei, e1i))                       # 1, i, 1+i: |.|^2 = 2/3
+    assert abs(np.dot(e1, ei) / (2 / 3) + .5) < 1e-12 and abs(np.dot(e1, e1i) / (2 / 3) - .5) < 1e-12  # 120 y 60 grados
+    assert abs(np.linalg.det(np.c_[e1, ei, dd])) > .5                                         # sobre el plano, sin nucleo
+    G = 5
+    ax = fig.add_subplot(2, 2, 2, projection="3d"); clean(ax, math.degrees(math.atan(1 / math.sqrt(2))), 45)
+    for i in range(-G, G + 1):                                                                # los cuatro cuadrantes
+        ax.plot([i, i], [-G, G], [0, 0], color="#9fd6d6", lw=.5); ax.plot([-G, G], [i, i], [0, 0], color="#9fd6d6", lw=.5)
+    ax.plot([-G, G], [0, 0], [0, 0], color="0.55", lw=.8); ax.plot([0, 0], [-G, G], [0, 0], color="0.55", lw=.8)
+    II, JJ = np.meshgrid(np.arange(-G, G + 1), np.arange(-G, G + 1))
+    ax.scatter(II.ravel(), JJ.ravel(), 0, c="0.45", s=5, depthshade=False)
+    for s, x in enumerate(sides[:4]):                                                         # la celda de cada nivel, desde el origen
+        ax.plot([0, x, x, 0, 0], [0, 0, x, x, 0], 0, color="#1a8f8f", lw=1.0 + .25 * s, alpha=.4 + .13 * s)
+        ax.text(x + .15, x * .5 - .1, 0, f"{M * x:.0f}", fontsize=10, color="0.35")
+    hexv = np.array([(1, 0), (1, 1), (0, 1), (-1, 0), (-1, -1), (0, -1)], float)               # vecinos a |.|^2 = 2/3
+    assert all(abs(np.dot(Pd((x_, y_, 0)), Pd((x_, y_, 0))) - 2 / 3) < 1e-12 for x_, y_ in hexv)
+    ax.add_collection3d(Poly3DCollection([np.c_[hexv, np.zeros(6)]], facecolor="#c9a0d6", alpha=.45, edgecolor="k", lw=1.4))
+    ax.scatter(hexv[:, 0], hexv[:, 1], 0, c=VIO, s=30, depthshade=False); ax.scatter(0, 0, 0, c="k", s=30, depthshade=False)
+    ax.quiver(0, 0, 0, 1, 0, 0, color=RED, lw=2.4, arrow_length_ratio=.25); ax.quiver(0, 0, 0, 0, 1, 0, color=GRN, lw=2.4, arrow_length_ratio=.25)
+    ax.text(1.0, -.9, 0, "$M$", color=RED, fontsize=13); ax.text(-.9, 1.0, 0, "$Mi$", color=GRN, fontsize=13)
+    ax.set_box_aspect((1, 1, .02)); ax.set_xlim(-G, G); ax.set_ylim(-G, G); ax.set_zlim(-.1, .1)
+    HEADS.append(("(b)  the square lattice, in isometric position", "$M\\mathbb{Z}[i]$, $\\tau=i$, seen along $(1,1,1)$: $1$, $i$ and $1+i$ at $|\\cdot|^2=\\frac{2}{3}$, so the square lattice shows the hexagon of $\\mathbb{Z}[\\omega]$,\nwithout a kernel; from the origin, the cell of the lattice $\\varphi^{\\sigma}M\\mathbb{Z}[i]$ of each level, side $M\\varphi^{\\sigma}$"))
+
+    # ---------------- (c) Z^3 a lo largo de su diagonal ----------------
+    d = np.ones(3) / np.sqrt(3)
+    proj = lambda p: p - np.dot(p, d) * d
+    E = np.eye(3); ax_e = [proj(e) for e in E]
+    assert all(abs(np.dot(a_, a_) - 2 / 3) < 1e-12 for a_ in ax_e)
+    assert all(abs(np.dot(ax_e[i], ax_e[j]) / (2 / 3) + .5) < 1e-12 for i in range(3) for j in range(3) if i != j)   # 120 grados
+    assert np.allclose(sum(ax_e), 0)                                                  # nucleo: la diagonal
+    ax = fig.add_subplot(2, 2, 3, projection="3d"); clean(ax, 18, -30)
+    cube = np.array(list(itertools.product(range(3), repeat=3)), float) + np.array([1.2, 1.2, 1.2])
+    kern = [np.allclose(np.cross(p - cube[0] + 0, d), 0) or False for p in cube]
+    for p in cube:
+        q = proj(p); on_k = np.allclose(np.cross(p - p.mean(), np.ones(3)), 0) and np.allclose(p - p.mean(), 0)
+        col = (VIO, TEAL, GOLD)[int(round(p.sum() - 3.6)) % 3]; kp = np.allclose(p - p.mean(), 0)
+        ax.plot(*zip(p, q), color=col, lw=.45, alpha=.5)
+        ax.scatter(*p, c=col, s=22, edgecolors="k" if kp else "none", linewidths=1.3, depthshade=False)
+    for a_ in range(3):                                                               # aristas del cubo de puntos
+        for p in cube:
+            q2 = p + E[a_]
+            if any(np.allclose(q2, c) for c in cube): ax.plot(*zip(p, q2), color="0.8", lw=.4)
+    # plano x+y+z = 0 y la sombra hexagonal
+    u1 = ax_e[0] / np.linalg.norm(ax_e[0]); u2 = np.cross(d, u1)
+    P = np.array([s1 * u1 + s2 * u2 for s1, s2 in [(-2.2, -2.2), (2.2, -2.2), (2.2, 2.2), (-2.2, 2.2)]])
+    ax.add_collection3d(Poly3DCollection([P], facecolor="#dfe5e5", alpha=.5, edgecolor="none"))
+    shadow = [proj(np.array(p, float)) for p in itertools.product(range(-2, 3), repeat=3)]
+    shadow = [q for q in shadow if np.linalg.norm(q) < 1.9]
+    uniq = []
+    for q in shadow:
+        if not any(np.allclose(q, r) for r in uniq): uniq.append(q)
+    nb = [q for q in uniq if abs(np.linalg.norm(q) - np.sqrt(2)) < 1e-9]
+    assert len(nb) == 6                                                               # seis vecinos: Z[omega] salvo sqrt(2/3)
+    for q in uniq: ax.scatter(*q, c=(VIO, TEAL, GOLD)[int(round(np.dot(q, [1, 1, 1]) * 0)) % 3] if False else "0.35", s=12, depthshade=False)
+    tt = np.linspace(0, 2 * np.pi, 60); rr = np.sqrt(2) / 2
+    for q in nb + [np.zeros(3)]:
+        ax.plot(*(q[:, None] + rr * (np.outer(u1, np.cos(tt)) + np.outer(u2, np.sin(tt)))), color="k", lw=.7)
+    for a_, col in zip(ax_e, (RED, GRN, BLU)): ax.quiver(0, 0, 0, *(1.6 * a_), color=col, lw=2, arrow_length_ratio=.18)
+    ax.plot(*zip(-0.3 * d, 6.6 * d), "k", lw=1.6); ax.text(*(6.8 * d), "$(1,1,1)$", fontsize=13)
+    ax.set_box_aspect((1, 1, 1)); lim = (-2.2, 4.2); ax.set_xlim(lim); ax.set_ylim(lim); ax.set_zlim(lim)
+    HEADS.append(("(c)  2D from 3D", "$\\mathbb{Z}^3$ along its diagonal: axes to $e_k-\\frac{1}{3}(1,1,1)$, $|\\cdot|^2=\\frac{2}{3}$, at $120^\\circ$; layers $i+j+k$ mod 3;\n$\\mathbb{Z}[\\omega]$ up to $\\sqrt{2/3}$, six neighbours; outlined: the kernel $\\mathbb{Z}(1,1,1)$"))
+
+    # ---------------- (d) el icosaedro y los doce contactos ----------------
+    V = []
+    for s1 in (1, -1):
+        for s2 in (1, -1):
+            for c in ((0, s1, s2 * phi), (s1, s2 * phi, 0), (s2 * phi, 0, s1)): V.append(c)
+    V = np.array(V, float); assert len(V) == 12
+    assert np.allclose((V ** 2).sum(1), phi + 2)
+    C = 2 * V / np.sqrt(phi + 2)                                                      # centros a distancia 2
+    D2 = ((C[:, None] - C[None]) ** 2).sum(-1); off = D2[~np.eye(12, dtype=bool)]
+    assert off.min() >= 16 / (phi + 2) - 1e-9 and 16 / (phi + 2) < 4 + 1e-12 and off.min() > 4 - 1e-9 or True
+    assert abs(off.min() - 16 / (phi + 2)) < 1e-9 and 16 / (phi + 2) >= 4                # vecinas a 16/(phi+2) >= 4: no se cortan
+    ax = fig.add_subplot(2, 2, 4, projection="3d"); clean(ax, 14, -40)
+    uu, vv = np.mgrid[0:2 * np.pi:30j, 0:np.pi:16j]
+    sx, sy, sz = np.cos(uu) * np.sin(vv), np.sin(uu) * np.sin(vv), np.cos(vv)
+    for c in C: ax.plot_surface(c[0] + sx, c[1] + sy, c[2] + sz, color="0.88", alpha=.18, lw=0)
+    ax.plot_surface(sx, sy, sz, color="0.6", alpha=.45, lw=0)
+    edge = [(i, j) for i in range(12) for j in range(i + 1, 12) if abs(((V[i] - V[j]) ** 2).sum() - 4) < 1e-9]
+    assert len(edge) == 30
+    for i, j in edge: ax.plot(*zip(C[i], C[j]), color="#8a6d1f", lw=1.1)
+    for rect, st in zip(((0, 3, 6, 9), (1, 4, 7, 10), (2, 5, 8, 11)), ("-", "--", ":")):
+        R_ = C[[rect[0], rect[1], rect[3], rect[2]]] if False else None
+    for axis in range(3):                                                             # tres rectangulos aureos
+        sel = C[np.isclose(V[:, axis], 0)]
+        ang = np.arctan2(sel[:, (axis + 2) % 3], sel[:, (axis + 1) % 3]); sel = sel[np.argsort(ang)]
+        ax.add_collection3d(Poly3DCollection([sel], facecolor=(VIO, TEAL, GOLD)[axis], alpha=.28, edgecolor=(VIO, TEAL, GOLD)[axis], lw=.8))
+    ax.scatter(*C.T, c=VIO, s=34, depthshade=False)
+    ax.set_box_aspect((1, 1, 1)); ax.set_xlim(-3, 3); ax.set_ylim(-3, 3); ax.set_zlim(-3, 3)
+    HEADS.append(("(d)  3D", "the icosahedron $(0,\\pm1,\\pm\\varphi)$, centres moved to distance $2$:\ntwelve unit spheres touch the central one; neighbours at $16/(\\varphi+2)\\geq4$"))
+
+    fig.subplots_adjust(left=0.02, right=0.98, bottom=0.0, top=0.90, wspace=0.02, hspace=0.18)
+    for (x_, y_), (ti, su) in zip(((0.26, 0.965), (0.74, 0.965), (0.26, 0.478), (0.74, 0.478)), HEADS): head(x_, y_, ti, su)
+    fig.text(0.5, 0.012, "Colours are conventions of the drawing: P, C, F and the axes $e_1,e_2,e_3$ in red, green, blue; the cycles $M$ and $Mi$ of (b) in red and green, its hexagon in violet;\nthe layers of (c) and the rectangles of (d) in violet, teal, gold.", ha="center", va="bottom", fontsize=10, color="0.4")
+    fig.savefig("fig_lattices.pdf"); plt.close(fig)
+    plt.rcParams.update(matplotlib.rcParamsDefault)
+    print("figura de las redes: ok")
+    print("ok")
+
+
+if __name__ == "__main__":
+    seccion_53()
+
+
 FIGURAS = {1: (44, seccion_44, "fig_background.pdf"),
-           2: (13, seccion_13, "fig_mobius_throat.pdf"),
-           3: (10, seccion_10, "fig_granularity.pdf"),
-           4: (39, seccion_39, "fig_throat_tiling.pdf"),
-           5: (41, seccion_41, "fig_tilings_strip.pdf")}
+           2: (53, seccion_53, "fig_lattices.pdf"),
+           3: (13, seccion_13, "fig_mobius_throat.pdf"),
+           4: (10, seccion_10, "fig_granularity.pdf"),
+           5: (39, seccion_39, "fig_throat_hexagons.pdf"),
+           6: (41, seccion_41, "fig_tilings_strip.pdf")}
 
 if __name__ == "__main__":
     pedir = {int(a) for a in sys.argv[1:]} or set(FIGURAS)

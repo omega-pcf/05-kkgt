@@ -44,17 +44,18 @@ C_LIGHT = 299792458.0                     # m/s
 G_NEWTON = 6.67430e-11                    # m^3 kg^-1 s^-2
 MPC_M = 3.0856775814913673e22             # m
 
-# ── Sections 10, 44, 13, 39, 41: the five figures of the manuscript ───────
-# main.tex includes exactly these five files and attributes each to a section.
+# ── Sections 44, 53, 13, 10, 39, 41: the six figures of the manuscript ───────
+# main.tex includes exactly these six files and attributes each to a section.
 FIGURES = {
     10: "fig_granularity.pdf",
     44: "fig_background.pdf",
     13: "fig_mobius_throat.pdf",
-    39: "fig_throat_tiling.pdf",
+    53: "fig_lattices.pdf",
+    39: "fig_throat_hexagons.pdf",
     41: "fig_tilings_strip.pdf",
 }
 
-# ── Byte-stability pin of those five figures (SPEC-002 §1.1) ──────────────
+# ── Byte-stability pin of those six figures (SPEC-002 §1.1) ───────────────
 # md5 of ``images/<file>`` as committed.  ``pnpm run figures`` regenerates
 # them byte for byte (SOURCE_DATE_EPOCH + pinned rcParams, see
 # scripts/figures/generators/rc.py), so a different digest here means the
@@ -64,7 +65,8 @@ FIGURE_MD5 = {
     "fig_background.pdf": "d1e51a619baa8461af29668037acef94",
     "fig_granularity.pdf": "ab37500a351a265611d672769673b3b5",
     "fig_mobius_throat.pdf": "d63b8545ace9b1cf39d8ff4c3305b7e5",
-    "fig_throat_tiling.pdf": "7acf424e21cf86ae2307fa00c07cb52d",
+    "fig_lattices.pdf": "27c96bff5ed41b611280ab1f46bbf723",
+    "fig_throat_hexagons.pdf": "b3ad447ba33755747156551ed7a64c87",
     "fig_tilings_strip.pdf": "b6b961d2bc9cdc76f6f047be4944888c",
 }
 

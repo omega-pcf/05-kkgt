@@ -655,8 +655,8 @@ class TestSection39FibonacciTiling:
         (SPEC-002 §1.1), so only the committed bytes are verified here.
         """
         fibonacci_tiling_statements()
-        # section 39 checks figure 4 but no longer draws it (SPEC-002 §1.1)
-        verify_figure_artifact("fig_throat_tiling.pdf")
+        # section 39 checks figure 5 but no longer draws it (SPEC-002 §1.1)
+        verify_figure_artifact("fig_throat_hexagons.pdf")
 
 
 # ══════════════════════════════════════════════════════════ section 40 ══

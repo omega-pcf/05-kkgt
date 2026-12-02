@@ -303,7 +303,7 @@ class TestTexTestRefs:
         """
         assert "repro" + "duce" not in TEX.lower()
 
-    def test_tex_includes_the_five_figure_files(self):
+    def test_tex_includes_the_six_figure_files(self):
         for name in FIGURES.values():
             assert name in TEX, f"main.tex does not include {name}"
 
@@ -336,7 +336,7 @@ class TestFigureSections:
         assert set(FIGURE_MD5) == set(FIGURES.values()), FIGURE_MD5
 
     def test_slow_figure_sections_are_declared(self):
-        """Section 41 (figure 5) renders >10 s and carries the slow mark.
+        """Section 41 (figure 6) renders >10 s and carries the slow mark.
 
         Figure 1 moved from section 12 to section 44 and got cheaper:
         0.8 s for the checks of 12, 2.2 s for the figure of 44.

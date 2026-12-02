@@ -207,8 +207,8 @@ From wormholes, black holes and baby universes\\to the criteria for an observer 
 % the render, so the PDF prints the measured value.
 % counts:begin id="macros"
 \newcommand{\CountSections}{47}
-\newcommand{\CountTests}{587}
-\newcommand{\CountNotSlow}{584}
+\newcommand{\CountTests}{588}
+\newcommand{\CountNotSlow}{585}
 \newcommand{\CountTheorems}{185}
 \newcommand{\CountAxioms}{6}
 \newcommand{\CountSorry}{0}
@@ -1783,6 +1783,12 @@ redundant records make a level objective~\cite{Kie26,CW6}.
 
 \begin{figure}[p]
 \centering
+\includegraphics[width=0.82\textwidth]{fig_lattices.pdf}
+\caption{The third direction and the lattices. (a)~The triad $v_k=\tfrac12\omega^k$, $\omega=e^{2\pi i/3}$, on the circle $|z|=\tfrac12$ at the base of the cylinder, lifted by $z=\golden y$ to the plane $E^3=\{z=\golden y\}$, drawn as the lift of the lattice $\tfrac18\mathbb Z[\omega]$, which contains the triad. The lifted points lie on the ellipse that the plane cuts on the cylinder; each point of the base has exactly one point above it, so the third direction is a graph over the plane and carries no kernel. The view is an ordinary oblique one, in which the lifted triangle is not equilateral. (b)~The square lattice $M\mathbb Z[i]$, $\tau=i$, with $M=M_{\mathrm{PCF}}$ as the unit, seen along $(1,1,1)$: $1$, $i$ and $1+i$ project to vectors of squared length $\tfrac23$, $1$ and $i$ at $120^\circ$, so the six points $\pm1,\pm i,\pm(1+i)$ form a regular hexagon and the square lattice appears as the hexagonal lattice $\mathbb Z[\omega]$ scaled by $\sqrt{2/3}$, with no point of the plane lost. From the origin, the squares of side $M\golden^{\sigma}$, $\sigma=0,\dots,3$, labelled $68,110,178,287$: each is the cell of the lattice $\golden^{\sigma}M\mathbb Z[i]$ of its level, not a cell of the lattice drawn. (c)~$\mathbb Z^3$ seen along its diagonal: the axes project to $e_k-\tfrac13(1,1,1)$, of squared length $\tfrac23$ and at $120^\circ$, so $\mathbb Z^3$ projects onto $\mathbb Z[\omega]$ scaled by $\sqrt{2/3}$, each point with six nearest neighbours; the layers $i+j+k\bmod 3$ are coloured, and the points of the diagonal, the kernel $\mathbb Z(1,1,1)$ of this projection, are outlined. (d)~The icosahedron with vertices the cyclic permutations of $(0,\pm1,\pm\golden)$, scaled to distance $2$ from the centre, with its three golden rectangles: twelve unit spheres touch the central one, and neighbouring centres are at squared distance $16/(\golden+2)\ge4$, so they do not overlap. Exact: the lift and its graph, the projections and their lengths and angles, the cells and their sides, the icosahedron and its distances. Conventions of the drawing: the views, the colours, the size of the points and the extent of the lattices.}\label{fig:lattices}
+\end{figure}
+
+\begin{figure}[p]
+\centering
 \includegraphics[width=0.80\textwidth]{fig_mobius_throat.pdf}
 \caption{The two reciprocal families at the levels $\sigma=12,\dots,18$. Left: the rings of the
 throat, radius $\propto z(\sigma)=\golden^{\sigma}$, growing upwards. Right: the M\"obius fibre on its
@@ -1810,8 +1816,8 @@ carries $S=\pi\sqrt N$, not one digit per halving.}\label{fig:granularity}
 
 \begin{figure}[p]
 \centering
-\includegraphics[width=0.9\textwidth]{fig_throat_tiling.pdf}
-\caption{The throat of Figure~\ref{fig:background}(i), drawn at $\sigma=0,\dots,6$, with the tiling of its rings; by self-similarity the levels $12,\dots,18$ have the same form. Each band between two levels is cut by meridians into long and short tiles, whose arcs on a ring are in the ratio $\golden$; one level up a long tile becomes a long and a short one and a short tile a long one, so every boundary on a ring continues to the next, and the ring of each level is covered exactly by $A_\sigma$ long and $B_\sigma$ short tiles, $(2,1),(3,2),\dots,(34,21)$ \witness[fibonacci\_substitution\_unique]{P}. On the right each ring is unrolled at equal width, the long tiles shaded. Weighted by $1/(4G_N)=\tfrac12$ the tiles give $S(\sigma)=\pi(A_\sigma\golden^{-2}+B_\sigma\golden^{-3})$ exactly \witness[two\_tile\_entropy]{P}; their number, $F_{\sigma+4}=3,5,\dots,55$, is not $S$ and tends to $0.9757\,S$, while the dots are the $\lfloor S\rfloor$ modes, $3,5,\dots,56$. On the left, the numbers of each level; the thick line turns by $\log\golden$ per level and never closes (dashed behind the throat); in the middle column, the half-turn loop of each level, of radius $\propto\tau(\sigma)$, with $z\tau$ constant (Figure~\ref{fig:mobius}). Exact: the profile, the rings and their ratio $\golden$, the meridians of the tiles, the counts and the weights. Conventions of the drawing: the tilt of the view, the even spacing of the dots and the scale of the loops.}\label{fig:throattiling}
+\includegraphics[width=\textwidth]{fig_throat_hexagons.pdf}
+\caption{The throat of Figure~\ref{fig:background}(i), drawn at $\sigma=0,\dots,6$, with the tiling of its rings; by self-similarity the levels $12,\dots,18$ have the same form. Each band between two levels is cut by meridians into long and short tiles, whose arcs on a ring are in the ratio $\golden$; one level up a long tile becomes a long and a short one and a short tile a long one, so every boundary on a ring continues to the next, and the ring of each level is covered exactly by $A_\sigma$ long and $B_\sigma$ short tiles, $(2,1),(3,2),\dots,(34,21)$ \witness[fibonacci\_substitution\_unique]{P}. In the second column on the right, the regular hexagon of area $S(\sigma)$ of each level, drawn at equal size and filled with the cells of the hexagonal lattice $\mathbb Z[\omega]$ of covolume~$1$ whose centres lie inside it: $1,7,7,13,19,31,55$ of them, the whole cells white and those cut by the edge grey; this number is not $S$ either. In the last column each ring is unrolled at equal width, the long tiles shaded. Weighted by $1/(4G_N)=\tfrac12$ the tiles give $S(\sigma)=\pi(A_\sigma\golden^{-2}+B_\sigma\golden^{-3})$ exactly \witness[two\_tile\_entropy]{P}; their number, $F_{\sigma+4}=3,5,\dots,55$, is not $S$ and tends to $0.9757\,S$, while the dots are the $\lfloor S\rfloor$ modes, $3,5,\dots,56$. On the left, the numbers of each level; the thick line turns by $\log\golden$ per level and never closes (dashed behind the throat); in the first column on the right, the half-turn loop of each level, of radius $\propto\tau(\sigma)$, with $z\tau$ constant (Figure~\ref{fig:mobius}). Exact: the profile, the rings and their ratio $\golden$, the meridians of the tiles, the hexagons, their areas and their cells, the counts and the weights. Conventions of the drawing: the tilt of the view, the even spacing of the dots and the scale of the loops.}\label{fig:throattiling}
 \end{figure}
 
 \begin{figure}[p]

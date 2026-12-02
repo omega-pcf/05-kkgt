@@ -1,9 +1,9 @@
 """
-Los cinco generadores de «One object instead of a choice of vacuum…»
+Los seis generadores de «One object instead of a choice of vacuum…»
 registrados con @register.
 
 El código de dibujo y de comprobación (assert) vive en
-``figuras_v201.py`` (el generador de la ronda v201 del autor, con la
+``figuras_v202.py`` (el generador de la ronda v202 del autor, con la
 figura 1 adaptada in situ por el informe FIG-001: la prosa de cada panel
 está en el caption y no en el lienzo) y NO se toca aquí: este módulo sólo
 lo registra en la convención familiar y redirige la salida —los
@@ -24,7 +24,7 @@ if str(_parent_dir) not in sys.path:
 from generators import register  # noqa: E402
 from generators.rc import apply_rc  # noqa: E402  (rcParams deterministas)
 
-import figuras_v201  # noqa: E402  (código del autor, intacto)
+import figuras_v202  # noqa: E402  (código del autor, intacto)
 
 
 def _run_redirected(fn, output_dir: Path) -> None:
@@ -58,6 +58,6 @@ def _make_generator(fn, section: int, pdf: str):
     return generate
 
 
-# FIGURAS = {n: (sección, función, pdf)} en figuras_v201.py — fuente única.
-for _num, (_section, _fn, _pdf) in sorted(figuras_v201.FIGURAS.items()):
+# FIGURAS = {n: (sección, función, pdf)} en figuras_v202.py — fuente única.
+for _num, (_section, _fn, _pdf) in sorted(figuras_v202.FIGURAS.items()):
     register(Path(_pdf).stem)(_make_generator(_fn, _section, _pdf))

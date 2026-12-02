@@ -4,7 +4,7 @@ Mirrors 03-crystalline-worldsheet/tests/conftest.py: shared fixtures live
 here, the importable support code lives in ``tests/src/kkgt`` (constants
 and generic harness only), and no test imports a script.
 
-The suite is headless and generates nothing: the five figures belong to
+The suite is headless and generates nothing: the six figures belong to
 the generators of ``scripts/figures`` (the tests only verify the
 committed artifacts of ``images/``) and ``MPLBACKEND`` is forced to Agg
 before any module can import pyplot (SPEC-002 §1.1).

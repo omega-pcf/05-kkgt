@@ -24,7 +24,7 @@ Why this module exists (do not delete):
    never change what is rendered here.  DejaVu is bundled with matplotlib
    itself, so the pipeline needs no font installed on the host.
 
-The author's code (``figuras_v201.py``) is never modified: it sets its own
+The author's code (``figuras_v202.py``) is never modified: it sets its own
 ``font.family``/``mathtext.fontset`` per figure and resets the rcParams at
 the end of figure 1, which is exactly why :func:`apply_rc` is called again
 before *every* generator instead of once at start-up.

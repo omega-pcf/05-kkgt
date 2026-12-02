@@ -10,7 +10,7 @@ docs/
 ├── architecture.md    # Release system architecture
 ├── citations.md       # CSL single-source citation pipeline and witness contract
 ├── counts.md          # Generated counts ledger (pnpm run counts; never edited by hand)
-├── figures.md         # Deterministic figure pipeline (the five PDFs)
+├── figures.md         # Deterministic figure pipeline (the six PDFs)
 ├── installation.md    # Prerequisites and setup
 ├── style-guide.md     # Family style guide v2.2: editorial (§1–§12), code quality D1–D7 (§13), tex/proofreading (§14)
 ├── style/             # Portable extracts of the style guide
