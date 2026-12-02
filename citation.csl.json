@@ -3314,7 +3314,7 @@
   },
   {
     "id": "Mar18",
-    "type": "article",
+    "type": "article-journal",
     "title": "Holographic codes on Bruhat--Tits buildings and Drinfeld symmetric spaces",
     "author": [
       {
@@ -3325,14 +3325,17 @@
     "issued": {
       "date-parts": [
         [
-          2018
+          2020
         ]
       ]
     },
-    "container-title": "arXiv",
-    "note": "arXiv:1801.09623; published version: Pure and Applied Mathematics Quarterly 16 (2020) no. 1, 1--33, doi:10.4310/PAMQ.2020.v16.n1.a1",
-    "DOI": "10.48550/arXiv.1801.09623",
-    "URL": "https://arxiv.org/abs/1801.09623"
+    "container-title": "Pure and Applied Mathematics Quarterly",
+    "container-title-short": "Pure Appl. Math. Q.",
+    "volume": "16",
+    "issue": "1",
+    "page": "1-33",
+    "DOI": "10.4310/PAMQ.2020.v16.n1.a1",
+    "note": "arXiv:1801.09623"
   },
   {
     "id": "JE21",
@@ -4346,7 +4349,7 @@
   },
   {
     "id": "Sus03",
-    "type": "article",
+    "type": "chapter",
     "title": "The anthropic landscape of string theory",
     "author": [
       {
@@ -4354,17 +4357,24 @@
         "family": "Susskind"
       }
     ],
+    "editor": [
+      {
+        "given": "Bernard",
+        "family": "Carr"
+      }
+    ],
     "issued": {
       "date-parts": [
         [
-          2003
+          2007
         ]
       ]
     },
-    "container-title": "arXiv",
-    "DOI": "10.48550/arXiv.hep-th/0302219",
-    "URL": "https://arxiv.org/abs/hep-th/0302219",
-    "note": "arXiv:hep-th/0302219; also in B. Carr (ed.), Universe or Multiverse?, Cambridge University Press (2007) 247-266, chapter DOI 10.1017/cbo9781107050990.018"
+    "container-title": "Universe or Multiverse?",
+    "page": "247-266",
+    "publisher": "Cambridge University Press",
+    "DOI": "10.1017/CBO9781107050990.018",
+    "note": "arXiv:hep-th/0302219"
   },
   {
     "id": "Vir70",
