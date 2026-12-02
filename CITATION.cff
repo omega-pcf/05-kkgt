@@ -2313,20 +2313,20 @@ references:
   - authors:
       - family-names: Marcolli
         given-names: Matilde
-    doi: 10.48550/arXiv.1801.09623
+    doi: 10.4310/PAMQ.2020.v16.n1.a1
     identifiers:
       - type: doi
-        value: 10.48550/arXiv.1801.09623
-      - type: url
-        value: https://arxiv.org/abs/1801.09623
+        value: 10.4310/PAMQ.2020.v16.n1.a1
     title: Holographic codes on Bruhat--Tits buildings and Drinfeld symmetric spaces
-    url: https://arxiv.org/abs/1801.09623
-    date-published: 2018-01-01
-    year: 2018
-    journal: arXiv
-    notes: "arXiv:1801.09623; published version: Pure and Applied Mathematics
-      Quarterly 16 (2020) no. 1, 1--33, doi:10.4310/PAMQ.2020.v16.n1.a1"
+    date-published: 2020-01-01
+    year: 2020
+    issue: "1"
+    journal: Pure and Applied Mathematics Quarterly
+    notes: arXiv:1801.09623
+    start: "1"
+    end: "33"
     type: article
+    volume: "16"
   - authors:
       - family-names: Jahn
         given-names: Alexander
@@ -2958,21 +2958,23 @@ references:
   - authors:
       - family-names: Susskind
         given-names: Leonard
-    doi: 10.48550/arXiv.hep-th/0302219
+    doi: 10.1017/CBO9781107050990.018
     identifiers:
       - type: doi
-        value: 10.48550/arXiv.hep-th/0302219
-      - type: url
-        value: https://arxiv.org/abs/hep-th/0302219
+        value: 10.1017/CBO9781107050990.018
     title: The anthropic landscape of string theory
-    url: https://arxiv.org/abs/hep-th/0302219
-    date-published: 2003-01-01
-    year: 2003
-    journal: arXiv
-    notes: arXiv:hep-th/0302219; also in B. Carr (ed.), Universe or Multiverse?,
-      Cambridge University Press (2007) 247-266, chapter DOI
-      10.1017/cbo9781107050990.018
-    type: article
+    date-published: 2007-01-01
+    year: 2007
+    editors:
+      - family-names: Carr
+        given-names: Bernard
+    journal: Universe or Multiverse?
+    notes: arXiv:hep-th/0302219
+    publisher:
+      name: Cambridge University Press
+    start: "247"
+    end: "266"
+    type: generic
   - authors:
       - family-names: Virasoro
         given-names: Miguel A.
