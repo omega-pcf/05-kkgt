@@ -211,9 +211,6 @@ def seccion_39():
     fig.savefig("fig_throat_hexagons.pdf",bbox_inches="tight",pad_inches=0.05)
 
 
-if __name__ == "__main__":
-    seccion_39()
-
 def seccion_41():
     """Cinco teselados {p,q} de discos de radio arcsinh phi^sigma, centros exactos (reflejados con los
     vertices): teselas dentro de cada disco, tangencias del borde de un nivel con aristas, y por que una
@@ -709,10 +706,6 @@ def seccion_53():
     print("ok")
 
 
-if __name__ == "__main__":
-    seccion_53()
-
-
 FIGURAS = {1: (44, seccion_44, "fig_background.pdf"),
            2: (53, seccion_53, "fig_lattices.pdf"),
            3: (13, seccion_13, "fig_mobius_throat.pdf"),
@@ -721,8 +714,17 @@ FIGURAS = {1: (44, seccion_44, "fig_background.pdf"),
            6: (41, seccion_41, "fig_tilings_strip.pdf")}
 
 if __name__ == "__main__":
+    # The driver's own entry point (documented at the top of this file) must
+    # write the same bytes the family entry point writes: apply the same
+    # pinned rcParams before every figure (generators/rc.py).  Without it
+    # matplotlib stamps the wall clock into /CreationDate and embeds Type 3
+    # fonts, so `python3 figuras_v202.py` rewrote images/ with a different
+    # PDF on every run and busted the byte pin of the committed figure.
+    from generators.rc import apply_rc
+
     pedir = {int(a) for a in sys.argv[1:]} or set(FIGURAS)
     for n in sorted(pedir):
         sec, f, nombre = FIGURAS[n]
         print(f"\n{'#'*72}\n# Figura {n} (sección {sec}) -> {nombre}\n{'#'*72}")
+        apply_rc()
         f()
