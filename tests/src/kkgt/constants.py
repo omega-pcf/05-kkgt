@@ -65,7 +65,7 @@ FIGURE_MD5 = {
     "fig_background.pdf": "d1e51a619baa8461af29668037acef94",
     "fig_granularity.pdf": "ab37500a351a265611d672769673b3b5",
     "fig_mobius_throat.pdf": "d63b8545ace9b1cf39d8ff4c3305b7e5",
-    "fig_lattices.pdf": "27c96bff5ed41b611280ab1f46bbf723",
+    "fig_lattices.pdf": "3d0577968c590f6ee5713d705a311089",
     "fig_throat_hexagons.pdf": "b3ad447ba33755747156551ed7a64c87",
     "fig_tilings_strip.pdf": "b6b961d2bc9cdc76f6f047be4944888c",
 }

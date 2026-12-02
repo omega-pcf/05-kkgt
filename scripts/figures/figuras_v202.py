@@ -583,13 +583,6 @@ def seccion_53():
         ax.set_proj_type("ortho")
 
     fig = plt.figure(figsize=(17, 16))
-    def head(x, y, txt, sub):
-        fig.text(x, y, txt, ha="center", va="top", fontsize=13, color=INK)
-        fig.text(x, y - 0.016, sub, ha="center", va="top", fontsize=10, color="0.4")
-    HEADS = []
-    fig.suptitle("The third direction and the lattices", fontsize=16, y=0.995, color=INK)
-    from matplotlib.lines import Line2D
-    fig.add_artist(Line2D([0.04, 0.96], [0.50, 0.50], color="0.85", lw=.8))
 
     # ---------------- (a) el plano z = phi y y el cilindro en una sola vista: la triada levantada ----------------
     v = [0.5 * w3 ** k for k in range(3)]
@@ -614,12 +607,10 @@ def seccion_53():
         nm, col = TRI[k]
         ax.plot([x.real] * 2, [x.imag] * 2, [-H_, zl], color=col, ls=":", lw=1.0, zorder=5)
         ax.scatter(x.real, x.imag, -H_, c=col, s=18, depthshade=False, zorder=6); ax.scatter(x.real, x.imag, zl, c=col, s=60, edgecolors="k", linewidths=.6, depthshade=False, zorder=6)
-        ax.text(x.real * 1.35, x.imag * 1.35, zl + .12, f"$v_{k}$ ({nm})", fontsize=12, color=col, weight="bold", ha="center", zorder=7)
+        ax.text(x.real * 1.35, x.imag * 1.35, zl + .12, f"$v_{k}$ ({nm})", fontsize=26, color=col, weight="bold", ha="center", zorder=7)
     assert len({round(phi * x.imag, 12) for x in v}) == 3                 # un solo punto sobre cada punto del plano
     assert all(abs(math.hypot(p[0], p[1]) - .5) < 1e-12 and abs(p[2] - phi * p[1]) < 1e-12 for p in L3)   # sobre el cilindro y sobre el plano
     ax.set_xlim(-.85, .85); ax.set_ylim(-.85, .85); ax.set_zlim(-1.15, 1.15); ax.set_box_aspect((1.7, 1.7, 2.3))   # escala igual en los tres ejes
-    HEADS.append(("(a)  the third direction", "the triad $v_k=\\frac{1}{2}\\omega^k$ on $|z|=\\frac{1}{2}$, lifted by $z=\\varphi y$ onto the plane $E^3$ (dots: the lift of $\\frac{1}{8}\\mathbb{Z}[\\omega]$),\non the ellipse it cuts on the cylinder: a graph over the plane, so the third direction has no kernel"))
-
     # ---------------- (b) la red cuadrada Z[i] vista a lo largo de (1,1,1): el hexagono ----------------
     M = 6 * math.sqrt(3) * math.pi / math.log(phi)
     sides = [phi ** s for s in range(6)]
@@ -639,16 +630,14 @@ def seccion_53():
     ax.scatter(II.ravel(), JJ.ravel(), 0, c="0.45", s=5, depthshade=False)
     for s, x in enumerate(sides[:4]):                                                         # la celda de cada nivel, desde el origen
         ax.plot([0, x, x, 0, 0], [0, 0, x, x, 0], 0, color="#1a8f8f", lw=1.0 + .25 * s, alpha=.4 + .13 * s)
-        ax.text(x + .15, x * .5 - .1, 0, f"{M * x:.0f}", fontsize=10, color="0.35")
+        ax.text(x + .15, x * .5 - .1, 0, f"{M * x:.0f}", fontsize=22, color="0.35")
     hexv = np.array([(1, 0), (1, 1), (0, 1), (-1, 0), (-1, -1), (0, -1)], float)               # vecinos a |.|^2 = 2/3
     assert all(abs(np.dot(Pd((x_, y_, 0)), Pd((x_, y_, 0))) - 2 / 3) < 1e-12 for x_, y_ in hexv)
     ax.add_collection3d(Poly3DCollection([np.c_[hexv, np.zeros(6)]], facecolor="#c9a0d6", alpha=.45, edgecolor="k", lw=1.4))
     ax.scatter(hexv[:, 0], hexv[:, 1], 0, c=VIO, s=30, depthshade=False); ax.scatter(0, 0, 0, c="k", s=30, depthshade=False)
     ax.quiver(0, 0, 0, 1, 0, 0, color=RED, lw=2.4, arrow_length_ratio=.25); ax.quiver(0, 0, 0, 0, 1, 0, color=GRN, lw=2.4, arrow_length_ratio=.25)
-    ax.text(1.0, -.9, 0, "$M$", color=RED, fontsize=13); ax.text(-.9, 1.0, 0, "$Mi$", color=GRN, fontsize=13)
+    ax.text(1.0, -.9, 0, "$M$", color=RED, fontsize=28); ax.text(-.9, 1.0, 0, "$Mi$", color=GRN, fontsize=28)
     ax.set_box_aspect((1, 1, .02)); ax.set_xlim(-G, G); ax.set_ylim(-G, G); ax.set_zlim(-.1, .1)
-    HEADS.append(("(b)  the square lattice, in isometric position", "$M\\mathbb{Z}[i]$, $\\tau=i$, seen along $(1,1,1)$: $1$, $i$ and $1+i$ at $|\\cdot|^2=\\frac{2}{3}$, so the square lattice shows the hexagon of $\\mathbb{Z}[\\omega]$,\nwithout a kernel; from the origin, the cell of the lattice $\\varphi^{\\sigma}M\\mathbb{Z}[i]$ of each level, side $M\\varphi^{\\sigma}$"))
-
     # ---------------- (c) Z^3 a lo largo de su diagonal ----------------
     d = np.ones(3) / np.sqrt(3)
     proj = lambda p: p - np.dot(p, d) * d
@@ -684,10 +673,8 @@ def seccion_53():
     for q in nb + [np.zeros(3)]:
         ax.plot(*(q[:, None] + rr * (np.outer(u1, np.cos(tt)) + np.outer(u2, np.sin(tt)))), color="k", lw=.7)
     for a_, col in zip(ax_e, (RED, GRN, BLU)): ax.quiver(0, 0, 0, *(1.6 * a_), color=col, lw=2, arrow_length_ratio=.18)
-    ax.plot(*zip(-0.3 * d, 6.6 * d), "k", lw=1.6); ax.text(*(6.8 * d), "$(1,1,1)$", fontsize=13)
+    ax.plot(*zip(-0.3 * d, 6.6 * d), "k", lw=1.6); ax.text(*(6.8 * d), "$(1,1,1)$", fontsize=28)
     ax.set_box_aspect((1, 1, 1)); lim = (-2.2, 4.2); ax.set_xlim(lim); ax.set_ylim(lim); ax.set_zlim(lim)
-    HEADS.append(("(c)  2D from 3D", "$\\mathbb{Z}^3$ along its diagonal: axes to $e_k-\\frac{1}{3}(1,1,1)$, $|\\cdot|^2=\\frac{2}{3}$, at $120^\\circ$; layers $i+j+k$ mod 3;\n$\\mathbb{Z}[\\omega]$ up to $\\sqrt{2/3}$, six neighbours; outlined: the kernel $\\mathbb{Z}(1,1,1)$"))
-
     # ---------------- (d) el icosaedro y los doce contactos ----------------
     V = []
     for s1 in (1, -1):
@@ -715,11 +702,7 @@ def seccion_53():
         ax.add_collection3d(Poly3DCollection([sel], facecolor=(VIO, TEAL, GOLD)[axis], alpha=.28, edgecolor=(VIO, TEAL, GOLD)[axis], lw=.8))
     ax.scatter(*C.T, c=VIO, s=34, depthshade=False)
     ax.set_box_aspect((1, 1, 1)); ax.set_xlim(-3, 3); ax.set_ylim(-3, 3); ax.set_zlim(-3, 3)
-    HEADS.append(("(d)  3D", "the icosahedron $(0,\\pm1,\\pm\\varphi)$, centres moved to distance $2$:\ntwelve unit spheres touch the central one; neighbours at $16/(\\varphi+2)\\geq4$"))
-
-    fig.subplots_adjust(left=0.02, right=0.98, bottom=0.0, top=0.90, wspace=0.02, hspace=0.18)
-    for (x_, y_), (ti, su) in zip(((0.26, 0.965), (0.74, 0.965), (0.26, 0.478), (0.74, 0.478)), HEADS): head(x_, y_, ti, su)
-    fig.text(0.5, 0.012, "Colours are conventions of the drawing: P, C, F and the axes $e_1,e_2,e_3$ in red, green, blue; the cycles $M$ and $Mi$ of (b) in red and green, its hexagon in violet;\nthe layers of (c) and the rectangles of (d) in violet, teal, gold.", ha="center", va="bottom", fontsize=10, color="0.4")
+    fig.subplots_adjust(left=0.02, right=0.98, bottom=0.02, top=0.98, wspace=0.02, hspace=0.18)
     fig.savefig("fig_lattices.pdf"); plt.close(fig)
     plt.rcParams.update(matplotlib.rcParamsDefault)
     print("figura de las redes: ok")
