@@ -400,8 +400,8 @@ The masses of this note have that shape. To leading order
 \begin{equation}\label{eq:leading}
   m_k\simeq\pi\bigl(k+\tfrac14\bigr)\,M\golden^{12},
 \end{equation}
-and the two numbers, $\tfrac14$ and $12$, are not fitted. The formula is the leading term: it gives
-$397$~GeV \witness[\testref{test\_the\_leading\_first\_mode\_is\_397\_gev}]{N} for the first mode, and the exact zero of $J_1$, which carries McMahon's correction, gives
+and the two numbers, $\tfrac14$ and $12$, are not fitted. The formula is the leading term: for the first mode it gives
+$397$~GeV \witness[\testref{test\_the\_leading\_first\_mode\_is\_397\_gev}]{N}, and the exact zero of $J_1$, which carries McMahon's correction, gives
 $387$~GeV.
 
 They are fixed by four conditions, none of which follows from another; two of them, reflection
@@ -958,8 +958,7 @@ they are imposed, derived or reinstated where they appear.
 The construction uses statements of the Crystalline Worldsheet~\cite{CW6} and of the pentagonal
 $\mathbb{F}_1$-descent~\cite{F1}, which are theorems there of the axioms (B1)--(B3), and classical results
 that the argument composes, cited with their sources (Imported statement~\ref{imp:clocks}). Each is stated,
-with its source, where the argument first uses it, as a numbered Imported statement (I1, I2, \dots), so that the note can be read on its own; those
-marked \witness{P} name the formal statement that carries them, in this note's Lean module or, where their source is cited, in that of~\cite{CW6}, and the proofs the note gives of their
+with its source, where the argument first uses it, as a numbered Imported statement (I1, I2, \dots), so that the note can be read on its own; one that carries \witness{P} has its formal statement as a named declaration in this note's Lean module or, where its source is cited, in that of~\cite{CW6}, and the proofs the note gives of their
 mathematical content stand with the statements or where they are used.
 
 \subsubsection*{The criteria a single object must meet}
@@ -1143,8 +1142,8 @@ self-adjoint and positive semidefinite in $\langle u,v\rangle_{e^{2A}}$, so $m^2
 no mode is tachyonic, which is the spectral condition of Wightman's axioms~\cite{SW64} for the free fields of the tower.
 For the continuum statement, see~\cite{RS99,DHR00}; on a finite throat the problem is a
 regular Sturm--Liouville problem, with smooth positive coefficients, and the second-order
-convergence of the three-point scheme to its eigenvalues is classical~\cite{Pry94}; \witness[\testref{test\_second\_order\_convergence\_on\_the\_golden\_grid}]{N} for the
-values on the golden grid. The zeros of $J_1$ enter Lean as an axiom with their source
+convergence of the three-point scheme to its eigenvalues is classical~\cite{Pry94}, and the
+values on the golden grid are checked to second order \witness[\testref{test\_second\_order\_convergence\_on\_the\_golden\_grid}]{N}. The zeros of $J_1$ enter Lean as an axiom with their source
 \witness[bessel\_J1\_zeros]{P}.
 \end{theorem}
 
@@ -1279,8 +1278,8 @@ closer than $\pi$ in units of $M\golden^{12}$: the tower repels at $m=\pi$, and 
 operator~\eqref{eq:sl} fixes every level (Theorem~\ref{thm:bessel}), not only the envelope that Imported
 statement~\ref{imp:envelope} gives a deterministic operator. Gravity is the rigid
 end, the zeros of $\zeta$ the statistical one. The decrease from above is classical~\cite{Wat44}; the
-limit is that of the asymptotic form $j_{1,k}-\pi(k+\tfrac14)\to0$ \witness[bessel\_J1\_zeros]{P}; \witness[\testref{test\_offset\_of\_j1\_zeros\_tends\_to\_one\_quarter}]{N} for the $2000$
-spacings checked.
+limit is that of the asymptotic form $j_{1,k}-\pi(k+\tfrac14)\to0$ \witness[bessel\_J1\_zeros]{P}, and the $2000$
+spacings checked are verified numerically \witness[\testref{test\_offset\_of\_j1\_zeros\_tends\_to\_one\_quarter}]{N}.
 
 The widths do not separate the golden throat from the warped model. Equation~\eqref{eq:sl} is the warped graviton
 equation written on the golden grid, so its widths are those of the warped model,
@@ -1546,11 +1545,13 @@ The following hold.
   triangle $\tfrac12\omega^k$ of~\cite{CW6}, and $ST\equiv\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)$, the
   companion matrix of $\golden$, modulo $2$. Their common power is the centre,
   $S^2=(ST)^3=-1=e^{i\pi}$, and $\operatorname{lcm}(4,6)=12=-1/\zeta(-1)$ (Imported
-  statement~\ref{imp:clocks}). The amalgam is classical~\cite{Ser73}; \witness[euler\_char\_amalgam, modular\_orders, twelve\_of\_the\_icosahedron]{P} for the arithmetic
+  statement~\ref{imp:clocks}). The amalgam is classical~\cite{Ser73}, and its arithmetic carries the derivation certificate \witness[euler\_char\_amalgam, modular\_orders, twelve\_of\_the\_icosahedron]{P}
 \item The clock of $\golden$ is $24$ modulo $N=6$, $9$, $12$, $16$, $18$, $24$, $36$, $48$, $72$ and $144$, and modulo no other $N$ (Imported statement~\ref{imp:clocks}), all of them moduli $2^a3^b$ of the binary and ternary registers of~\cite{CW6}, the bases $2$ and $3$ that the tower
   carries, $\golden^{\mu\log_\golden2}=\sqrt2$ and $\golden^{\mu\log_\golden3}=\sqrt3$ (\cite{CW6}, \S3.3), and on each of them the half-turn is $\golden^{12}=F_{11}+F_{12}\golden=89+144\golden$, an integer residue because each of them divides $144$; modulo $6$, $9$ and $18$ it is $-1$. Modulo $5$ the clock is $20$ and
-  $\golden^{12}$ is not an involution. Imported statement~\ref{imp:clocks} for the clocks; for the half-turn
-  \witness[half\_turn\_of\_clock24, not\_half\_turn\_of\_clock20]{P}; \witness[\testref{test\_the\_ten\_moduli\_of\_clock\_24\_are\_the\_divisors\_of\_144}]{N} for the residues.
+  $\golden^{12}$ is not an involution. Imported statement~\ref{imp:clocks} supplies the clocks; the
+  half-turn and its failure modulo $5$ carry the derivation certificate
+  \witness[half\_turn\_of\_clock24, not\_half\_turn\_of\_clock20]{P}, and the residues are verified
+  numerically \witness[\testref{test\_the\_ten\_moduli\_of\_clock\_24\_are\_the\_divisors\_of\_144}]{N}.
 \item The monodromy of the fibre is the half-turn $e^{i\pi}=-1$ of the microstate
   $\Omega=P\cdot C\cdot F$ (\cite{CW6}, eq.~(24)), the product of its past, centre and future
   factors, three complex numbers of moduli $\|P\|=1/\sqrt3$, $\|C\|=1$ and $\|F\|=\sqrt3/2$, whose
@@ -1596,8 +1597,8 @@ four-point function. Since $\lambda(-1/\tau)=1-\lambda(\tau)$ and $S$ fixes $\ta
   \lambda(i)=\tfrac12 \qquad\text{ \witness[crossing\_point\_half]{P}},
 \]
 the crossing-symmetric point at which the conformal bootstrap expands its equations~\cite{PRV19},
-and the value of the modulus $\mu=\tfrac12$ of the microstate (W5) \witness[pairing\_FP\_modulus\_half]{P}: the two are proved separately, and both are the fixed point of an involution (\S\ref{sec:inputs}). \witness[\testref{test\_the\_lambda\_transformation\_laws\_hold\_to\_1e\_16}]{N} for the transformation laws, checked to
-$3\times10^{-15}$ at four points.
+and the value of the modulus $\mu=\tfrac12$ of the microstate (W5) \witness[pairing\_FP\_modulus\_half]{P}: the two are proved separately, and both are the fixed point of an involution (\S\ref{sec:inputs}); the transformation laws are checked to
+$3\times10^{-15}$ at four points \witness[\testref{test\_the\_lambda\_transformation\_laws\_hold\_to\_1e\_16}]{N}.
 \end{corollary}
 
 \noindent No level of the tower is privileged as its bottom by its construction: everything in it is built from $\golden$ and $\pi$; the construction fixes the level $0$ as its origin, the level of one cell, $S(0)=\pi$, and the only one at which $\Lambda(\sigma)=6\golden^{-\sigma}$ equals $|\Lambda_5|=6$ \witness[flip\_level]{P}, and the arity $n=3$ fixes the levels $\sigma=0,\dots,2n$ at which~\cite[\S4.4]{CW6} activates gravity, at $\sigma_G=n-1=2$, the gauge factors and $\Lambda$, at the ceiling $\sigma_\Lambda=2n=6$ (\S\ref{sec:scale}); among the levels, only the clock marks one as the bottom.
@@ -2195,7 +2196,7 @@ Gaussian window of Imported statement~\ref{imp:gauss}, it is an identification o
 
 This part says what the structure of \S\ref{ssec:math} represents. Its claims are identifications
 of mathematical objects with physical ones, the axioms (B) read on their physical side and the
-axioms (F); each is marked where it is made, and which of them the data test is said in \S\ref{sec:inputs}.
+axioms (F); each is stated where it is made, and which of them the data test is said in \S\ref{sec:inputs}.
 
 \emph{The fifth dimension.} In~\cite{RS99} the extra dimension is postulated, and with it $k$,
 $k\pi r$ and $d$. Here it is the tower of the framework, the levels $\sigma$ of its scale operator,
@@ -2307,8 +2308,9 @@ In de~Sitter space of radius $R_{\mathrm{dS}}$ the causal diamond of an interval
 \[
   \tau_\diamond(\sigma)=R_{\mathrm{dS}}\,\operatorname{artanh}\golden^{(\sigma-\sigma_{\mathrm{obs}})/2},\qquad \sigma<\sigma_{\mathrm{obs}},
 \]
-which increases with $\sigma$ and diverges as $\sigma\to\sigma_{\mathrm{obs}}$: the diamonds are nested, one for each level, and the static patch is their limit.
-\witness[diamond\_level\_iff]{P}; \witness[\testref{test\_the\_diamond\_screen\_is\_r\_tanh\_tau\_over\_r}]{N} for the radius of the screen
+which increases with $\sigma$ and diverges as $\sigma\to\sigma_{\mathrm{obs}}$: the diamonds are nested, one for each level, and the static patch is their limit. The identification of the level
+carries the derivation certificate \witness[diamond\_level\_iff]{P}, and the radius of the screen is
+verified numerically \witness[\testref{test\_the\_diamond\_screen\_is\_r\_tanh\_tau\_over\_r}]{N}.
 \end{proposition}
 
 \begin{proof}
@@ -2344,7 +2346,8 @@ Let $\gamma$ be a geodesic of de~Sitter space, $SO(1,4)$ the group of its isomet
 (i) $gB_\gamma g^{-1}$ translates the proper time of $g\gamma$: $e^{s\,gB_\gamma g^{-1}}g\gamma(t)=g\gamma(t+s)$.
 (ii) $g$ carries the diamonds of $\gamma$ to the diamonds of $g\gamma$ of the same proper time, with screens of the same area.
 (iii) Two Hermitian operators with the same spectrum on Hilbert spaces of the same finite dimension are conjugate by a unitary.
-\witness[conj\_generator\_translates]{P}; \witness[\testref{test\_the\_isometries\_of\_ds4\_keep\_one\_spectrum}]{N} for (ii) and (iii)
+(i) carries the derivation certificate \witness[conj\_generator\_translates]{P}, and (ii) and (iii)
+are verified numerically \witness[\testref{test\_the\_isometries\_of\_ds4\_keep\_one\_spectrum}]{N}.
 \end{proposition}
 
 \begin{proof}
@@ -2372,7 +2375,7 @@ lies far above the scales the data reach. The same modulus gives the slope of th
 $|\partial_\Phi V|/V=1/\sqrt2=0.707$: of order one, as the de~Sitter conjecture
 asks~\cite{Obi18,OPSV19}, but below the asymptotic lower bound $\sqrt{2/3}=0.817$ of trans-Planckian
 censorship~\cite{BV20} \witness[moduli\_slope\_below\_tcc]{P}, in a region that is asymptotic, since the
-canonical distance $\sqrt2\,\sigma\log\golden$ grows without bound along the tower, $397$ Planck units \witness[\testref{test\_canonical\_distance\_along\_the\_tower}]{N}
+canonical distance $\sqrt2\,\sigma\log\golden$ grows without bound along the tower, $397$ Planck units
 at the observer \witness[\testref{test\_canonical\_distance\_along\_the\_tower}]{N}. Under these assumptions this contrast of admissibility
 fails. It is a conflict with a conjecture, not an exclusion by data, and it falls on those assumptions
 first: with $K=-k\log\mathrm{Im}\,\tau$ the slope is $1/\sqrt{2k}$ and the bound holds if and only if
@@ -2448,8 +2451,9 @@ by half a wavelength and offset by the quarter-turn of four dimensions; and thei
 information stored at the bottom, which sits where the half-turn of the fibre, the phase that gives
 matter its spin $\tfrac12$ (Imported statement~\ref{imp:monodromy}), closes on the clock of $\golden$. The candidate
 of~\cite{LYR26} at $700$~GeV is, in this representation, the second tone
-of the gravitational response of about a thousand bits at the scale of the leptons. \witness[mass\_is\_bottom\_information]{P} for the
-identity, \witness{P} in~\cite{CW6} for the weld; the rest is its physical reading. A bit here is the unit of Fisher information of one mode (item (c) of the premises of
+of the gravitational response of about a thousand bits at the scale of the leptons, the identity
+carrying its derivation certificate \witness[mass\_is\_bottom\_information]{P} and the weld
+carrying \witness{P} in~\cite{CW6}; the rest is its physical reading. A bit here is the unit of Fisher information of one mode (item (c) of the premises of
 Jacobson's construction, \S\ref{ssec:math}), and each mode takes the area $4\ell_P^2$ that the area quantum of
 axiom~(B1) assigns to one unit of $S$: a physical quantity of the bottom of the throat, and, as a record, one of the redundant records that the modes of the level themselves hold (above). The
 equality of the four quantities in $S(\sigma)$ is mathematics, an equality of numbers; that they are
@@ -2483,8 +2487,8 @@ $N$ is irrational means the levels of the boundary are real, as the levels $\sig
 which is the reading of the granularity given above. Figure~\ref{fig:mobius} shows the structure this
 reading proposes (ring and loop, reciprocal), Figure~\ref{fig:granularity} the distribution of the marks it lays on
 the ring. The central charge $c=3$ is that of the boundary torus, two-dimensional, while the phase
-$\tfrac14$ uses $d=4$ for the radial tower (axiom~(F2)); both were already in the note, and this reading makes their coexistence explicit: for the entropy of the ring the four-dimensional area law is a capacity, $2\pi z^2$, which $S=\pi z$ saturates only at $z=\tfrac12$ (\S\ref{ssec:math}), and the phase keeps $d=4$. \witness[area\_law\_4d\_meets\_weld\_iff]{P} for the
-identities; the reading is axioms~(F6) and~(F7).
+$\tfrac14$ uses $d=4$ for the radial tower (axiom~(F2)); both were already in the note, and this reading makes their coexistence explicit: for the entropy of the ring the four-dimensional area law is a capacity, $2\pi z^2$, which $S=\pi z$ saturates only at $z=\tfrac12$ (\S\ref{ssec:math}), and the phase keeps $d=4$; the identities carry the derivation certificate
+\witness[area\_law\_4d\_meets\_weld\_iff]{P}, and the reading is axioms~(F6) and~(F7).
 
 \emph{The tower and the cosmological constant.} Read with axiom~(F8), the tower descends with the
 cosmological constant of the level by a fixed power.
@@ -2549,7 +2553,7 @@ What this note leaves open falls in four parts: what is not derived or tested; t
 
 \subsection*{What is not derived or tested}
 
-The ratio between sectors is not derived. Normalising the vector sector by the first zero of its operator on $\sigma\in[-6,6]$, and the graviton sector by the second, at its measured mass, gives gluon/graviton $=\golden^{5.40}$ to $\golden^{5.62}$ \witness[\testref{test\_the\_sector\_scales\_read\_off\_the\_second\_graviton\_mode}]{N} for a first gluon at $3.6$--$4.0$~TeV. \cite[\S4.4]{CW6} places gravity at $\sigma_G=2$ and $\mathrm{SU}(3)$ at $\sigma=5$ on the same ladder of scales (\S\ref{sec:scale}); read as scales, these levels of activation would give gluon/graviton $=\golden^{3}$, against $\golden^{5.40}$ to $\golden^{5.62}$, so the levels at which the sectors activate do not give the ratio of their spectra. The breakdown of universality stays open, as in~\cite{LYR26}. The gluon bottom lies at $\log_\golden\bigl(m_1/(j_{0,1}M)\bigr)=17.6$--$17.8$, not an integer, and depends on the depth; Proposition~\ref{prop:twelve} places only the graviton bottom. Not treated: the quark candidates of~\cite{LYR26} ($1040$ and $2150$~GeV) and the $Z_{\mathrm{KK}}$ indication at $3$~TeV, since the quark profiles depend on bulk masses the framework does not fix and~\cite{CW6} leaves the quark spectrum and mixing open (Theorem ``The colour scale and running are derived from $M$''). The crossing equations and the coefficients of the operator product expansion are not derived, only their group and point. The gap of~\cite{HPPS09} and the colour gap against the Higuchi bound in physical units reduce to the unit that relates $M$ and $G$ (below).
+The ratio between sectors is not derived. For a first gluon at $3.6$--$4.0$~TeV, normalising the vector sector by the first zero of its operator on $\sigma\in[-6,6]$, and the graviton sector by the second, at its measured mass, gives gluon/graviton $=\golden^{5.40}$ to $\golden^{5.62}$ \witness[\testref{test\_the\_sector\_scales\_read\_off\_the\_second\_graviton\_mode}]{N}. \cite[\S4.4]{CW6} places gravity at $\sigma_G=2$ and $\mathrm{SU}(3)$ at $\sigma=5$ on the same ladder of scales (\S\ref{sec:scale}); read as scales, these levels of activation would give gluon/graviton $=\golden^{3}$, against $\golden^{5.40}$ to $\golden^{5.62}$, so the levels at which the sectors activate do not give the ratio of their spectra. The breakdown of universality stays open, as in~\cite{LYR26}. The gluon bottom lies at $\log_\golden\bigl(m_1/(j_{0,1}M)\bigr)=17.6$--$17.8$, not an integer, and depends on the depth; Proposition~\ref{prop:twelve} places only the graviton bottom. Not treated: the quark candidates of~\cite{LYR26} ($1040$ and $2150$~GeV) and the $Z_{\mathrm{KK}}$ indication at $3$~TeV, since the quark profiles depend on bulk masses the framework does not fix and~\cite{CW6} leaves the quark spectrum and mixing open (Theorem ``The colour scale and running are derived from $M$''). The crossing equations and the coefficients of the operator product expansion are not derived, only their group and point. The gap of~\cite{HPPS09} and the colour gap against the Higuchi bound in physical units reduce to the unit that relates $M$ and $G$ (below).
 
 The data of \S\ref{sec:data} test none of (F5)--(F9): the masses depend only on $\pi\golden^{12}$, not on the weld being one mechanism, and no candidate measures the winding of a string, the level of the boundary theory or the subdivision of the ring. (F5) and (F7) pass only contrasts of admissibility (\S\ref{ssec:math}, \S\ref{ssec:phys}); (F6) enters only through the invariance of the closed-string spectrum. (F10) requires $w=-1$, so the evolving dark energy the data prefer~\cite{DESI25} is in tension with it; an evolution confirmed by the criterion of (F10) (\S\ref{sec:inputs}) refutes it, and a dynamical $\sigma$, an exponential quintessence of slope $1/\sqrt2$, would displace it.
 
@@ -2563,7 +2567,7 @@ The average over boundary theories of low-dimensional holography is a different 
 
 \subsection*{The physics of de~Sitter space before the constant}
 
-Axiom~(F10), a physical axiom, states its history in geometric terms: cells that fill, a throat that compresses each level into a smaller ring, a capacity that saturates at $z=\tfrac12$, a burst that is the rotation of (F8) (\S\ref{ssec:phys}). Which particles accumulate before the Big Bang, how they interact, and what the compression does to them are not treated. In~\cite{CW6} what they do to the throat is computed: each level holds a shell whose tension is fixed by its modes, $\lambda_\sigma=\lfloor S(\sigma)\rfloor/M_{\mathrm{PCF}}$, with no free parameter, and the shell kinks the warp by the junction condition, $[A']=-\tfrac{4\pi}{3}\lambda_\sigma$, the prefactor $8\pi G_5/3$ being $4\pi/3$ only with $G_5=\tfrac12$, the five-dimensional Newton constant of~\cite{CW6}, of the same value as $G_N$, so that the accumulated modes, $3,8,16,29,50,84,140$ up to the levels $0,\dots,6$, deepen the local $|\Lambda|$ (Propositions ``The shell tension carries no free parameter'' and ``Israel junction: the back-reaction of each level'', Remark ``The cumulative back-reaction'') \witness[shell\_tension\_determined, israel\_jump\_determined, backreaction\_cumulative]{P}; in~\cite{CW6} the tension is \witness{P}, the junction condition is cited and the cumulative count is \witness{P}. This is how the accumulation before the burst acts on the constant of the throat. At the level $0$ the kink is $0.185$ of the slope $|A'|=1$ of the throat \witness[\testref{test\_the\_modes\_and\_the\_israel\_jump\_of\_the\_back\_reaction}]{N}. (F10) states its history on the throat without it, and there the size of the constant that crosses the burst is fixed by $d$ and $\ell$ (\S\ref{ssec:phys}). Open: whether that back-reaction changes the size. The note uses only the colour gap welded to the tower, its positivity and scaling (Imported statement~\ref{imp:weld}); the continuum Yang--Mills mass gap of~\cite{CW6} (Theorem ``The mass gap'' and Corollary ``The gap survives the continuum'') is not used, since no mass of the tower depends on it; the spin-two content of the colour tower is not fixed; and the Hawking--Page transition, the thermal counterpart of confinement~\cite{HP83,Wit98b}, and the Scherk--Schwarz shift are comparisons of form, not identifications. Open: whether confinement occurs in the compression.
+Axiom~(F10), a physical axiom, states its history in geometric terms: cells that fill, a throat that compresses each level into a smaller ring, a capacity that saturates at $z=\tfrac12$, a burst that is the rotation of (F8) (\S\ref{ssec:phys}). Which particles accumulate before the Big Bang, how they interact, and what the compression does to them are not treated. In~\cite{CW6} what they do to the throat is computed: each level holds a shell whose tension is fixed by its modes, $\lambda_\sigma=\lfloor S(\sigma)\rfloor/M_{\mathrm{PCF}}$, with no free parameter, and the shell kinks the warp by the junction condition, $[A']=-\tfrac{4\pi}{3}\lambda_\sigma$, the prefactor $8\pi G_5/3$ being $4\pi/3$ only with $G_5=\tfrac12$, the five-dimensional Newton constant of~\cite{CW6}, of the same value as $G_N$, so that the accumulated modes, $3,8,16,29,50,84,140$ up to the levels $0,\dots,6$, deepen the local $|\Lambda|$ (Propositions ``The shell tension carries no free parameter'' and ``Israel junction: the back-reaction of each level'', Remark ``The cumulative back-reaction'') \witness[shell\_tension\_determined, israel\_jump\_determined, backreaction\_cumulative]{P}; in~\cite{CW6} the tension carries its derivation certificate \witness{P}, the junction condition is cited, and the cumulative count carries its own \witness{P}. This is how the accumulation before the burst acts on the constant of the throat. At the level $0$ the kink is $0.185$ of the slope $|A'|=1$ of the throat \witness[\testref{test\_the\_modes\_and\_the\_israel\_jump\_of\_the\_back\_reaction}]{N}. (F10) states its history on the throat without it, and there the size of the constant that crosses the burst is fixed by $d$ and $\ell$ (\S\ref{ssec:phys}). Open: whether that back-reaction changes the size. The note uses only the colour gap welded to the tower, its positivity and scaling (Imported statement~\ref{imp:weld}); the continuum Yang--Mills mass gap of~\cite{CW6} (Theorem ``The mass gap'' and Corollary ``The gap survives the continuum'') is not used, since no mass of the tower depends on it; the spin-two content of the colour tower is not fixed; and the Hawking--Page transition, the thermal counterpart of confinement~\cite{HP83,Wit98b}, and the Scherk--Schwarz shift are comparisons of form, not identifications. Open: whether confinement occurs in the compression.
 
 \subsection*{Fourier analysis from the irrational side}
 
