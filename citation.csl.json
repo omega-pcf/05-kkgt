@@ -1,7 +1,7 @@
 [
   {
     "id": "LYR26",
-    "type": "posted-content",
+    "type": "article",
     "title": "Evidence for Kaluza--Klein excitations of the graviton, gluon and quark at LHC",
     "author": [
       {
@@ -22,11 +22,12 @@
     },
     "DOI": "10.48550/arXiv.2610.31458",
     "URL": "https://arxiv.org/abs/2610.31458",
-    "note": "contribution to the European Strategy for future accelerators (October 26, 2026); arXiv:2610.31458"
+    "note": "contribution to the European Strategy for future accelerators (October 26, 2026); arXiv:2610.31458",
+    "container-title": "arXiv"
   },
   {
     "id": "Wit01",
-    "type": "posted-content",
+    "type": "article",
     "title": "Quantum gravity in de Sitter space",
     "author": [
       {
@@ -43,11 +44,12 @@
     },
     "DOI": "10.48550/arXiv.hep-th/0106109",
     "URL": "https://arxiv.org/abs/hep-th/0106109",
-    "note": "arXiv:hep-th/0106109"
+    "note": "arXiv:hep-th/0106109",
+    "container-title": "arXiv"
   },
   {
     "id": "BF01",
-    "type": "posted-content",
+    "type": "article",
     "title": "M-theory observables for cosmological space-times",
     "author": [
       {
@@ -68,7 +70,8 @@
     },
     "DOI": "10.48550/arXiv.hep-th/0102077",
     "URL": "https://arxiv.org/abs/hep-th/0102077",
-    "note": "arXiv:hep-th/0102077"
+    "note": "arXiv:hep-th/0102077",
+    "container-title": "arXiv"
   },
   {
     "id": "CLPW23",
@@ -185,7 +188,7 @@
   },
   {
     "id": "MQ18",
-    "type": "posted-content",
+    "type": "article",
     "title": "Eternal traversable wormhole",
     "author": [
       {
@@ -206,7 +209,8 @@
     },
     "DOI": "10.48550/arXiv.1804.00491",
     "URL": "https://arxiv.org/abs/1804.00491",
-    "note": "arXiv:1804.00491"
+    "note": "arXiv:1804.00491",
+    "container-title": "arXiv"
   },
   {
     "id": "SW22",
@@ -309,7 +313,7 @@
   },
   {
     "id": "dGMS26",
-    "type": "posted-content",
+    "type": "article",
     "title": "LHC constraints on resonant Kaluza--Klein gravitons",
     "author": [
       {
@@ -334,11 +338,12 @@
     },
     "DOI": "10.48550/arXiv.2607.12012",
     "URL": "https://arxiv.org/abs/2607.12012",
-    "note": "arXiv:2607.12012"
+    "note": "arXiv:2607.12012",
+    "container-title": "arXiv"
   },
   {
     "id": "LYR26b",
-    "type": "posted-content",
+    "type": "article",
     "title": "Influence of the KK graviton decay into hh on the triple Higgs measurement at LHC",
     "author": [
       {
@@ -359,7 +364,8 @@
     },
     "DOI": "10.48550/arXiv.2606.29922",
     "URL": "https://arxiv.org/abs/2606.29922",
-    "note": "arXiv:2606.29922"
+    "note": "arXiv:2606.29922",
+    "container-title": "arXiv"
   },
   {
     "id": "Koi82",
@@ -411,7 +417,7 @@
   },
   {
     "id": "RG05",
-    "type": "posted-content",
+    "type": "article",
     "title": "The strange formula of Dr. Koide",
     "author": [
       {
@@ -432,7 +438,8 @@
     },
     "DOI": "10.48550/arXiv.hep-ph/0505220",
     "URL": "https://arxiv.org/abs/hep-ph/0505220",
-    "note": "arXiv:hep-ph/0505220"
+    "note": "arXiv:hep-ph/0505220",
+    "container-title": "arXiv"
   },
   {
     "id": "Haw88",
@@ -668,7 +675,7 @@
   },
   {
     "id": "MV20",
-    "type": "posted-content",
+    "type": "article",
     "title": "Baby universes, holography, and the swampland",
     "author": [
       {
@@ -689,7 +696,8 @@
     },
     "DOI": "10.48550/arXiv.2004.06738",
     "URL": "https://arxiv.org/abs/2004.06738",
-    "note": "arXiv:2004.06738"
+    "note": "arXiv:2004.06738",
+    "container-title": "arXiv"
   },
   {
     "id": "Zur09",
@@ -1214,7 +1222,7 @@
   },
   {
     "id": "Obi18",
-    "type": "posted-content",
+    "type": "article",
     "title": "De Sitter space and the swampland",
     "author": [
       {
@@ -1282,7 +1290,7 @@
   },
   {
     "id": "AAN25",
-    "type": "posted-content",
+    "type": "article",
     "title": "Has DESI detected exponential quintessence?",
     "author": [
       {
@@ -1754,7 +1762,7 @@
   },
   {
     "id": "LYR25",
-    "type": "posted-content",
+    "type": "article",
     "title": "Evidence for BSM spin 0 and spin 2 resonances at LHC: possible interpretations",
     "author": [
       {
@@ -1780,7 +1788,7 @@
   },
   {
     "id": "CW6",
-    "type": "posted-content",
+    "type": "article",
     "title": "The Crystalline Worldsheet: a string theoretical framework based on 𝔽₁, for the de Sitter observer problem",
     "author": [
       {
@@ -1808,11 +1816,12 @@
       ]
     },
     "publisher": "Zenodo",
-    "DOI": "10.5281/zenodo.21343602"
+    "DOI": "10.5281/zenodo.21343602",
+    "container-title": "Zenodo"
   },
   {
     "id": "F1",
-    "type": "posted-content",
+    "type": "article",
     "title": "Odd Zeta Values from Pentagonal 𝔽₁-Descent: a Λ-structure on ℤ[φ], the character χ₅, and the zeta function",
     "author": [
       {
@@ -1840,11 +1849,12 @@
       ]
     },
     "publisher": "Zenodo",
-    "DOI": "10.5281/zenodo.19492791"
+    "DOI": "10.5281/zenodo.19492791",
+    "container-title": "Zenodo"
   },
   {
     "id": "SSS19",
-    "type": "posted-content",
+    "type": "article",
     "title": "JT gravity as a matrix integral",
     "author": [
       {
@@ -1901,7 +1911,7 @@
   },
   {
     "id": "PRES",
-    "type": "document",
+    "type": "manuscript",
     "title": "¿Cómo representar un agujero de gusano? Presentación de un programa de investigación sobre modelos de juguete en gravedad cuántica desde una perspectiva de tendencia realista crítica",
     "author": [
       {
@@ -1920,7 +1930,7 @@
   },
   {
     "id": "REPR",
-    "type": "document",
+    "type": "manuscript",
     "title": "Representación y representado en la física teórica",
     "author": [
       {
@@ -2113,7 +2123,7 @@
   },
   {
     "id": "BBL24",
-    "type": "posted-content",
+    "type": "article",
     "title": "The Dry Ten Martini Problem for Sturmian Hamiltonians",
     "author": [
       {
@@ -2138,7 +2148,8 @@
     },
     "note": "arXiv:2402.16703",
     "DOI": "10.48550/arXiv.2402.16703",
-    "URL": "https://arxiv.org/abs/2402.16703"
+    "URL": "https://arxiv.org/abs/2402.16703",
+    "container-title": "arXiv"
   },
   {
     "id": "Wall60",
@@ -2389,7 +2400,7 @@
   },
   {
     "id": "SW98",
-    "type": "posted-content",
+    "type": "article",
     "title": "The holographic bound in anti-de Sitter space",
     "author": [
       {
@@ -2410,7 +2421,8 @@
     },
     "note": "arXiv:hep-th/9805114",
     "DOI": "10.48550/arXiv.hep-th/9805114",
-    "URL": "https://arxiv.org/abs/hep-th/9805114"
+    "URL": "https://arxiv.org/abs/hep-th/9805114",
+    "container-title": "arXiv"
   },
   {
     "id": "Hur91",
@@ -3013,7 +3025,7 @@
   },
   {
     "id": "HP26",
-    "type": "posted-content",
+    "type": "article",
     "title": "The Hilbert–Pólya Operator and the Primitive Structure of the Complex Plane: Between 𝔽₁, String Theory, and Ancient Geometry",
     "author": [
       {
@@ -3046,7 +3058,8 @@
     },
     "publisher": "Zenodo",
     "DOI": "10.5281/zenodo.21712308",
-    "note": "Preprint, version 2.5.4"
+    "note": "Preprint, version 2.5.4",
+    "container-title": "Zenodo"
   },
   {
     "id": "MT45",
@@ -3301,7 +3314,7 @@
   },
   {
     "id": "Mar18",
-    "type": "posted-content",
+    "type": "article",
     "title": "Holographic codes on Bruhat--Tits buildings and Drinfeld symmetric spaces",
     "author": [
       {
@@ -4021,7 +4034,7 @@
   },
   {
     "id": "Bor09",
-    "type": "posted-content",
+    "type": "article",
     "title": "Lambda-rings and the field with one element",
     "author": [
       {
@@ -4333,7 +4346,7 @@
   },
   {
     "id": "Sus03",
-    "type": "posted-content",
+    "type": "article",
     "title": "The anthropic landscape of string theory",
     "author": [
       {
@@ -4445,7 +4458,7 @@
   },
   {
     "id": "DC07",
-    "type": "document",
+    "type": "report",
     "title": "Eleven Lessons: Managing Design in Eleven Global Brands",
     "author": [
       {
@@ -4738,7 +4751,7 @@
   },
   {
     "id": "Sch13",
-    "type": "posted-content",
+    "type": "article",
     "title": "Differential cohomology in a cohesive ∞-topos",
     "author": [
       {
@@ -5569,7 +5582,7 @@
   },
   {
     "id": "CCFR25",
-    "type": "posted-content",
+    "type": "article",
     "title": "Additional evidence of a new 690 GeV scalar resonance",
     "author": [
       {
@@ -5598,7 +5611,8 @@
     },
     "DOI": "10.48550/arXiv.2501.03708",
     "URL": "https://arxiv.org/abs/2501.03708",
-    "note": "arXiv:2501.03708"
+    "note": "arXiv:2501.03708",
+    "container-title": "arXiv"
   },
   {
     "id": "CMS20ww",
@@ -5622,7 +5636,7 @@
   },
   {
     "id": "CMS26zz",
-    "type": "posted-content",
+    "type": "article",
     "title": "Search for a new heavy scalar resonance decaying to a pair of Z bosons in the four-lepton final state in proton-proton collisions at √s = 13 TeV",
     "author": [
       {
@@ -5638,7 +5652,8 @@
     },
     "DOI": "10.48550/arXiv.2605.26462",
     "URL": "https://arxiv.org/abs/2605.26462",
-    "note": "arXiv:2605.26462"
+    "note": "arXiv:2605.26462",
+    "container-title": "arXiv"
   },
   {
     "id": "CSTY26",
@@ -5905,7 +5920,7 @@
   },
   {
     "id": "KLMR22",
-    "type": "posted-content",
+    "type": "article",
     "title": "Searches for scalars at LHC and interpretation of the findings",
     "author": [
       {
@@ -5934,7 +5949,8 @@
     },
     "DOI": "10.48550/arXiv.2211.11723",
     "URL": "https://arxiv.org/abs/2211.11723",
-    "note": "arXiv:2211.11723"
+    "note": "arXiv:2211.11723",
+    "container-title": "arXiv"
   },
   {
     "id": "KW14",
@@ -6095,7 +6111,7 @@
   },
   {
     "id": "Pos06",
-    "type": "posted-content",
+    "type": "article",
     "title": "Total positivity, Grassmannians, and networks",
     "author": [
       {
@@ -6112,11 +6128,12 @@
     },
     "DOI": "10.48550/arXiv.math/0609764",
     "URL": "https://arxiv.org/abs/math/0609764",
-    "note": "arXiv:math/0609764"
+    "note": "arXiv:math/0609764",
+    "container-title": "arXiv"
   },
   {
     "id": "SSV01",
-    "type": "posted-content",
+    "type": "article",
     "title": "Les Houches lectures on de Sitter space",
     "author": [
       {
@@ -6141,7 +6158,8 @@
     },
     "DOI": "10.48550/arXiv.hep-th/0110007",
     "URL": "https://arxiv.org/abs/hep-th/0110007",
-    "note": "arXiv:hep-th/0110007"
+    "note": "arXiv:hep-th/0110007",
+    "container-title": "arXiv"
   },
   {
     "id": "Ven68",
