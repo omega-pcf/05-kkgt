@@ -34,11 +34,11 @@
 % Every mark selects its own font with \normalfont..., so neither an enclosing
 % \itshape (amsthm's plain theorem style) nor an open \emph can leak into it.
 % ---------------------------------------------------------------------------
-\definecolor{tierP}{rgb}{0.15,0.35,0.65}   % blue   -- P: a formal artefact of the module
+\definecolor{tierP}{rgb}{0.15,0.35,0.65}   % blue   -- P: a derivation certificate of the module
 \definecolor{tierPs}{rgb}{0.70,0.45,0.05}  % ochre  -- written, not yet
 % verified against the corpus (docs/witness-contract.md §6.6): the star's
 % one denotation, intermediate layers only, zero stars at release
-\definecolor{tierN}{rgb}{0.05,0.40,0.20}   % green  -- N: a test of the suite
+\definecolor{tierN}{rgb}{0.05,0.40,0.20}   % green  -- N: a statement verified numerically, the test named in the mark
 \definecolor{tierW}{rgb}{0.00,0.35,0.45}   % teal   -- witness item
 % Line breaking of an id list (contract §6.12 S8): comma-first, "_" only as
 % a fallback.  The break after ", " is the natural interword break (penalty
@@ -531,12 +531,13 @@ hold that an adequate theory, able to unify disparate phenomena, has a conceptua
 reflects the natural one~\cite[p.~111]{HM75}.
 
 \noindent\emph{Evidence tags.} A mark set beside a claim is a pointer to where the claim is
-checked, never a verdict: it names a re-executable artefact and says nothing about the truth of
-the sentence that carries it. \witness{P} names a machine-checked artefact of this note's Lean
-module for the formal statement printed beside it, the correspondence between the two being a
-reading of both. \witness{N} names an executable check of the numerical suite, with the
-tolerance stated where the number is. A mark is never an alias for \emph{proved}, and the alphabet is \witness{P} and
-\witness{N}.
+checked, never a verdict: it says nothing about the truth of the sentence that carries it.
+\witness{P} names a derivation certificate for the formal statement printed beside it: the Lean
+declaration named in the mark, elaborated and verified by the kernel of its module against the
+hypotheses that declaration states; the correspondence between the two is a reading of both.
+\witness{N} names a statement verified numerically, the mark carrying the test that recomputes
+it, with the tolerance stated where the number is. A mark is never an alias for
+\emph{proved}; the alphabet has two marks, \witness{P} and \witness{N}.
 
 \subsubsection{The necessity of a maximal use of the space of possibility across dimensions}
 This perspective made us see which structures could occupy that place in each domain. In
@@ -2820,7 +2821,7 @@ $T(\sigma_1,\sigma_2)$, $D(\sigma)$ & the bridge between two levels, $D(\sigma_1
 \multicolumn{3}{l}{\emph{Criteria and marks}}\\
 W1--W12 & the criteria a single object must meet & \S\ref{sec:inputs}\\
 (M), (B), (F) & the mathematical, mixed and physical axioms & \S\ref{sec:inputs}\\
-\mbox{\witness{P}, \witness{N}} & the evidence marks: $P$ a formal artefact, $N$ a test & the gloss at the first mark of the text\\
+\mbox{\witness{P}, \witness{N}} & the evidence marks: $P$ a derivation certificate, a named Lean declaration verified by the kernel of its module; $N$ a statement verified numerically, the test named in the mark & the gloss at the first mark of the text\\
 \multicolumn{3}{l}{\emph{Symbols with two meanings}}\\
 $\tau$ & the modulus of a torus, $\tau=i$ its self-dual point (\S\ref{sec:background}); with an argument, $\tau(\sigma)=M_{\mathrm{PCF}}\golden^{-\sigma}$, the weld time; $\tau_n=i\golden^{-2n}$, the window tori (\S\ref{ssec:math}); $\tau_F$, $\tau_D$, the Fisher and decoherence times (\S\ref{sec:intro}); $\tau_\diamond$, half the proper time of a diamond (Prop.~\ref{prop:diamonds}); the axio-dilaton (\S\ref{sec:background}) & Imp.~\ref{imp:lengths}\\
 $V$ & the isometry of the triad, $V^\dagger V=\mathbf 1$ (Imp.~\ref{imp:adscft}); with an argument, $V(\sigma)=\varepsilon_0\golden^{-\sigma}$ in the colour gap & Imp.~\ref{imp:weld}\\
