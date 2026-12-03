@@ -39,10 +39,10 @@ import {
   writeFileSync,
 } from 'fs';
 import { tmpdir } from 'os';
-import { join } from 'path';
+import { basename, join } from 'path';
 import { compilePDF, spawnLatexmk } from '../tasks/compile.js';
 import type { SpawnFn } from '../tasks/compile.js';
-import { cleanBuildIntermediates, cleanupOldVersions } from '../tasks/cleanup.js';
+import { cleanBuildArtifacts, cleanBuildIntermediates, cleanupOldVersions } from '../tasks/cleanup.js';
 import type { ReleaseConfig } from '../types.js';
 
 const VERSION = '1.0.0';
@@ -285,4 +285,23 @@ test('a PATH that lost docker falls back to the absolute locations without waiti
   assert.deepEqual(seen, ['docker', '/usr/bin/docker'], 'PATH first, then the absolute location');
   assert.equal(result.status, 0, 'the fallback attempt is the successful one');
   assert.equal(result.error, undefined);
+});
+
+test('build:cleanup leaves only the current versioned PDF behind', () => {
+  withFixture(dir => {
+    const build = join(dir, 'build');
+    writeFileSync(join(build, 'document-v0.4.0.pdf'), makePdf('previous release'));
+    writeFileSync(join(build, 'document-v0.6.0.pdf'), makePdf('failed bump'));
+    writeFileSync(join(build, 'main.aux'), 'stale');
+    writeFileSync(join(build, 'main.log'), 'stale');
+    mkdirSync(join(build, 'src'));
+    writeFileSync(join(build, 'src', 'chapter.aux'), 'stale');
+    const before = readFileSync(join(dir, OUTPUT_PDF));
+
+    cleanBuildArtifacts('build', VERSION);
+
+    assert.deepEqual(readdirSync(build), [basename(OUTPUT_PDF)], 'only the current artifact survives');
+    assert.deepEqual(readFileSync(join(dir, OUTPUT_PDF)), before, 'the kept PDF is untouched');
+    assert.ok(existsSync(join(dir, 'main.tex')), 'the source is out of scope');
+  });
 });

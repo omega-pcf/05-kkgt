@@ -33,6 +33,7 @@
     "test": "uv run pytest tests/ -q",
     "build": "pnpm exec tsx scripts/build.ts",
     "build:full": "pnpm run generate:figures && pnpm run build",
+    "build:cleanup": "pnpm exec tsx scripts/tasks/cleanup.ts",
     "release": "dotenv -e .env -- release-it",
     "release:dry-run": "pnpm run build:full && dotenv -e .env -- release-it --dry-run --no-git.requireCleanWorkingDir"
   },
