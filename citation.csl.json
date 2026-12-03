@@ -1817,6 +1817,7 @@
     },
     "publisher": "Zenodo",
     "DOI": "10.5281/zenodo.21343602",
+    "note": "Preprint",
     "container-title": "Zenodo"
   },
   {
@@ -1850,6 +1851,7 @@
     },
     "publisher": "Zenodo",
     "DOI": "10.5281/zenodo.19492791",
+    "note": "Preprint",
     "container-title": "Zenodo"
   },
   {
@@ -3057,7 +3059,7 @@
       ]
     },
     "publisher": "Zenodo",
-    "DOI": "10.5281/zenodo.21712308",
+    "DOI": "10.5281/zenodo.17619486",
     "note": "Preprint, version 2.5.4",
     "container-title": "Zenodo"
   },
@@ -6193,5 +6195,273 @@
     },
     "DOI": "10.1007/BF02824451",
     "URL": "https://doi.org/10.1007/BF02824451"
+  },
+  {
+    "id": "Dio89",
+    "type": "article-journal",
+    "title": "Models for universal reduction of macroscopic quantum fluctuations",
+    "author": [
+      {
+        "family": "Diósi",
+        "given": "L."
+      }
+    ],
+    "container-title": "Physical Review A",
+    "volume": "40",
+    "issue": "3",
+    "page": "1165-1174",
+    "issued": {
+      "date-parts": [
+        [
+          1989
+        ]
+      ]
+    },
+    "DOI": "10.1103/PhysRevA.40.1165",
+    "URL": "https://doi.org/10.1103/PhysRevA.40.1165"
+  },
+  {
+    "id": "EPR35",
+    "type": "article-journal",
+    "title": "Can quantum-mechanical description of physical reality be considered complete?",
+    "author": [
+      {
+        "family": "Einstein",
+        "given": "A."
+      },
+      {
+        "family": "Podolsky",
+        "given": "B."
+      },
+      {
+        "family": "Rosen",
+        "given": "N."
+      }
+    ],
+    "container-title": "Physical Review",
+    "volume": "47",
+    "issue": "10",
+    "page": "777-780",
+    "issued": {
+      "date-parts": [
+        [
+          1935
+        ]
+      ]
+    },
+    "DOI": "10.1103/PhysRev.47.777",
+    "URL": "https://doi.org/10.1103/PhysRev.47.777"
+  },
+  {
+    "id": "Ein05",
+    "type": "article-journal",
+    "title": "Zur Elektrodynamik bewegter Körper",
+    "author": [
+      {
+        "family": "Einstein",
+        "given": "A."
+      }
+    ],
+    "container-title": "Annalen der Physik",
+    "volume": "322",
+    "issue": "10",
+    "page": "891-921",
+    "issued": {
+      "date-parts": [
+        [
+          1905
+        ]
+      ]
+    },
+    "DOI": "10.1002/andp.19053221004",
+    "URL": "https://doi.org/10.1002/andp.19053221004"
+  },
+  {
+    "id": "Fey48",
+    "type": "article-journal",
+    "title": "Space-time approach to non-relativistic quantum mechanics",
+    "author": [
+      {
+        "family": "Feynman",
+        "given": "R. P."
+      }
+    ],
+    "container-title": "Reviews of Modern Physics",
+    "volume": "20",
+    "issue": "2",
+    "page": "367-387",
+    "issued": {
+      "date-parts": [
+        [
+          1948
+        ]
+      ]
+    },
+    "DOI": "10.1103/RevModPhys.20.367",
+    "URL": "https://doi.org/10.1103/RevModPhys.20.367"
+  },
+  {
+    "id": "Lan13",
+    "type": "article-journal",
+    "title": "A clock directly linking time to a particle's mass",
+    "author": [
+      {
+        "family": "Lan",
+        "given": "Shau-Yu"
+      },
+      {
+        "family": "Kuan",
+        "given": "Pei-Chen"
+      },
+      {
+        "family": "Estey",
+        "given": "Brian"
+      },
+      {
+        "family": "English",
+        "given": "Damon"
+      },
+      {
+        "family": "Brown",
+        "given": "Justin M."
+      },
+      {
+        "family": "Hohensee",
+        "given": "Michael A."
+      },
+      {
+        "family": "Müller",
+        "given": "Holger"
+      }
+    ],
+    "container-title": "Science",
+    "volume": "339",
+    "issue": "6119",
+    "page": "554-557",
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "DOI": "10.1126/science.1230767",
+    "URL": "https://doi.org/10.1126/science.1230767"
+  },
+  {
+    "id": "Pan02",
+    "type": "article-journal",
+    "title": "Synchronization of metronomes",
+    "author": [
+      {
+        "family": "Pantaleone",
+        "given": "James"
+      }
+    ],
+    "container-title": "American Journal of Physics",
+    "volume": "70",
+    "issue": "10",
+    "page": "992-1000",
+    "issued": {
+      "date-parts": [
+        [
+          2002
+        ]
+      ]
+    },
+    "DOI": "10.1119/1.1501118",
+    "URL": "https://doi.org/10.1119/1.1501118"
+  },
+  {
+    "id": "Pen10",
+    "type": "book",
+    "title": "Cycles of Time: An Extraordinary New View of the Universe",
+    "author": [
+      {
+        "family": "Penrose",
+        "given": "Roger"
+      }
+    ],
+    "publisher": "The Bodley Head",
+    "publisher-place": "London",
+    "issued": {
+      "date-parts": [
+        [
+          2010
+        ]
+      ]
+    }
+  },
+  {
+    "id": "Pen96",
+    "type": "article-journal",
+    "title": "On gravity's role in quantum state reduction",
+    "author": [
+      {
+        "family": "Penrose",
+        "given": "Roger"
+      }
+    ],
+    "container-title": "General Relativity and Gravitation",
+    "volume": "28",
+    "issue": "5",
+    "page": "581-600",
+    "issued": {
+      "date-parts": [
+        [
+          1996
+        ]
+      ]
+    },
+    "DOI": "10.1007/BF02105068",
+    "URL": "https://doi.org/10.1007/BF02105068"
+  },
+  {
+    "id": "Sch05",
+    "type": "article-journal",
+    "title": "Decoherence, the measurement problem, and interpretations of quantum mechanics",
+    "author": [
+      {
+        "family": "Schlosshauer",
+        "given": "Maximilian"
+      }
+    ],
+    "container-title": "Reviews of Modern Physics",
+    "volume": "76",
+    "issue": "4",
+    "page": "1267-1305",
+    "issued": {
+      "date-parts": [
+        [
+          2005
+        ]
+      ]
+    },
+    "DOI": "10.1103/RevModPhys.76.1267",
+    "URL": "https://doi.org/10.1103/RevModPhys.76.1267"
+  },
+  {
+    "id": "dBr25",
+    "type": "article-journal",
+    "title": "Recherches sur la théorie des quanta",
+    "author": [
+      {
+        "family": "de Broglie",
+        "given": "Louis"
+      }
+    ],
+    "container-title": "Annales de Physique",
+    "volume": "10",
+    "issue": "3",
+    "page": "22-128",
+    "issued": {
+      "date-parts": [
+        [
+          1925
+        ]
+      ]
+    },
+    "DOI": "10.1051/anphys/192510030022",
+    "URL": "https://doi.org/10.1051/anphys/192510030022"
   }
 ]
