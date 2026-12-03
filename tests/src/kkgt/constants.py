@@ -53,6 +53,7 @@ FIGURES = {
     53: "fig_lattices.pdf",
     39: "fig_throat_hexagons.pdf",
     41: "fig_tilings_strip.pdf",
+    54: "fig_levels_clock.pdf",
 }
 
 # ── Byte-stability pin of those six figures (SPEC-002 §1.1) ───────────────
@@ -68,6 +69,7 @@ FIGURE_MD5 = {
     "fig_lattices.pdf": "3d0577968c590f6ee5713d705a311089",
     "fig_throat_hexagons.pdf": "b3ad447ba33755747156551ed7a64c87",
     "fig_tilings_strip.pdf": "b6b961d2bc9cdc76f6f047be4944888c",
+    "fig_levels_clock.pdf": "f4b99f3b2683336c4442b066d0336489",
 }
 
 # ── Sections measured slower than 10 s on this machine ───────────────────

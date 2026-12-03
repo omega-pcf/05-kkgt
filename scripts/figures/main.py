@@ -10,12 +10,12 @@ Entry point (SPEC-002 §1.1): ``pnpm run figures`` (alias of
 figure-writing computations live ONLY here; no test produces a figure
 (tests verify the committed artifacts in ``images/``).
 
-The generators are the author's own code (``figuras_v202.py``, six
+The generators are the author's own code (``figuras_v206.py``, six
 figures: ``fig_background``, ``fig_lattices``, ``fig_mobius_throat``,
 ``fig_granularity``, ``fig_throat_hexagons``, ``fig_tilings_strip``); each one checks what it
 draws numerically (assert) before saving.  Their entry points are the
 section functions (``seccion_44`` … ) collected in the module-level
-``FIGURAS`` table; ``generators/v202.py`` registers them as the English
+``FIGURAS`` table; ``generators/v206.py`` registers them as the English
 ``generate_fig_*`` entry points of the family convention.  This entry
 point only registers them and redirects their ``savefig`` (relative to
 the CWD) into ``images/``.
@@ -45,7 +45,7 @@ from generators.registry import (  # noqa: E402
     list_figures,
 )
 
-import figuras_v202  # noqa: E402
+import figuras_v206  # noqa: E402
 
 
 def main(args: Optional[list[str]] = None) -> int:
@@ -119,12 +119,12 @@ Examples:
 
     figure = parsed_args.figure
     if figure and figure.isdigit():
-        # article number -> pdf stem, como en figuras_v202.FIGURAS
+        # article number -> pdf stem, como en figuras_v206.FIGURAS
         number = int(figure)
-        if number not in figuras_v202.FIGURAS:
+        if number not in figuras_v206.FIGURAS:
             print(f"❌ Unknown figure number: {figure}", file=sys.stderr)
             return 1
-        figure = Path(figuras_v202.FIGURAS[number][2]).stem
+        figure = Path(figuras_v206.FIGURAS[number][2]).stem
 
     try:
         if figure:

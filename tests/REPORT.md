@@ -88,9 +88,9 @@ Every section `N` has **at least two tests**: one that *runs* it (id
 On top of that `tests/test_section_census.py` (10 tests) pins the numbering: it parses
 `main.tex` and requires the cited `sections~N` = {2,10,12,13,29,36,37,38,39,40,41,42,43}
 ⊆ registry, the 43 sections to be 1..43 contiguous, every `seccion_N` to
-carry a `# N.` banner in the source, and the six figures included by the tex
+carry a `# N.` banner in the source, and the seven figures included by the tex
 (`fig_background`, `fig_lattices`, `fig_mobius_throat`, `fig_granularity`,
-`fig_throat_hexagons`, `fig_tilings_strip`) to be written by their own section.
+`fig_throat_hexagons`, `fig_tilings_strip`, `fig_levels_clock`) to be written by their own section.
 
 Total: **447 tests** = 43 execution + 394 deep + 10 census.
 

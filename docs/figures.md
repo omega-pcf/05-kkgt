@@ -10,9 +10,9 @@
 
 `pnpm run figures` (alias of `pnpm run generate:figures`) runs
 `scripts/figures/main.py`, which registers the
-author's six generators (`scripts/figures/figuras_v202.py`, shipped with the
-v202 round and taking the place of the v134/v138/v201 line; registered as the
-`generate_fig_*` entry points by `scripts/figures/generators/v202.py`) and
+author's seven generators (`scripts/figures/figuras_v206.py`, shipped with the
+v206 round and taking the place of the v134/v138/v201/v202 line; registered as the
+`generate_fig_*` entry points by `scripts/figures/generators/v206.py`) and
 redirects their
 `savefig` into `images/`. The author's drawing code is
 left alone except for `seccion_44` (figure 1), which was re-adapted in place

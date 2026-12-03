@@ -64,10 +64,10 @@ def list_figures() -> list[str]:
     return sorted(_generators.keys())
 
 
-# Ensure parent directory is in path for imports (figuras_v202.py vive aquí)
+# Ensure parent directory is in path for imports (figuras_v206.py vive aquí)
 _parent_dir = Path(__file__).parent.parent
 if str(_parent_dir) not in sys.path:
     sys.path.insert(0, str(_parent_dir))
 
 # Import existing generators (they register automatically via @register)
-import generators.v202  # noqa: E402, F401
+import generators.v206  # noqa: E402, F401
