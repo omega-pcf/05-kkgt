@@ -191,9 +191,10 @@ practice consolidated in software engineering and interface design:
 
 - **Semantic typing:** names say what they are. An identifier
   `test_…` needs no gloss; the reader who looks for the check finds it.
-  The bracket of the witness inherits that discipline: it admits only
-  internal identifiers, never bibliography keys or printed numbers, so its
-  content is always a searchable name.
+  The bracket of the witness inherits that discipline: it admits internal
+  ids and the external names of sibling repositories — the name, never the
+  key — so its content is always a searchable name and never a printed
+  number.
 - **Colour as a *UX* marker, redundant with the label:** in serious
   interfaces colour speeds up reading, but the label still carries the
   meaning; colour is never the only path. Applied to the manuscript: blue
@@ -342,12 +343,25 @@ lives in this documentation, not in that gloss.
 
 **It does not replace the citation.** The external source is and remains
 the `\cite`, in its own form beside the claim: `[N]~\cite{key}` and
-`[P] in~\cite{key}`. The optional argument of `\witness` admits **only**
-internal identifiers — a `\testref` or the raw name of a declaration of
-the repository's Lean file — and the preamble raises a `\PackageError`
-before anything else, so a mark bracket never prints a reference number.
+`[P] in~\cite{key}`. The optional argument of `\witness` admits **the
+repository's internal identifiers or the external names of sibling
+repositories** — a `\testref` or the raw name of a declaration, the
+repository's own or a sibling's; an external name prints in the tag,
+beside its `\cite`, and is never wrapped in `\code` (§6.5, D11.1). The
+preamble raises a `\PackageError` on a citation key — a `\cite` token
+inside the argument — and never on an external name, so a mark bracket
+never prints a reference number.
 A bracket that said "it is cited" would be redundant with the citation
 that is already there.
+
+**The witness serves the manuscript's own claim.** Its origin is the
+manuscript itself: the manuscript makes claims, each claim is one claim,
+and the machine-checked proof stands as a *witness* replicating exactly
+what the paper states and, in replicating it, sustains it. The direction
+does not reverse: the proof is in the manuscript, not the manuscript in
+the proof. A mark therefore never originates a statement and never
+upgrades one; it points at the evidence that sustains a claim the text
+already made, and where the two disagree §6.0 reads the text first.
 
 **One claim, one mark.** There are no two adjacent marks, nor a mark and a
 `\cite` saying the same thing, nor marks in figure captions (rule 8 of
@@ -483,6 +497,12 @@ or to the derivation itself.
   and not a proof.
 - **A mark** is never an alias for *proved*, and no mark carries a degree
   of confidence, a provenance grade or a citation.
+- **A mark is never a verb, and never a synonym of *proven*.** No
+  conjugation — a sentence never turns `P` or `N` into a verb —, no swap
+  for *proved*, and the phrase "proven in Lean" is banned: verification
+  presented as the source of a statement whose origin is the manuscript
+  (§5) inverts cause and effect, and the remedy is literal prose that
+  states the position — a witness of a claim the paper already makes.
 
 The word *proved* is predicated of the sentence; a mark is predicated of the
 pair. Naming a class *proved* would move the certificate across the reading
@@ -509,7 +529,7 @@ before editing:
 | Class | Route |
 |---|---|
 | **S1** witness id | stays inside the mark — `\witness[ids]{X}`, `\testref{…}` — written raw, never beside the tag |
-| **S2** code mention | `\code` |
+| **S2** code mention | `\code`; a **witness name is not a code mention** and is never wrapped in `\code` (§6.5, D11.1) |
 | **S3** decorated name (`*`, `°`, `†`) | `*` under §6.6; `°` and `†` under §6.9 |
 | **S4** `Lean:` accounting line | no canonical form yet: the sites stay where they are and are not migrated in bulk |
 | **S5** unclassifiable | recorded as an open site in the generated census, never guessed |
@@ -519,11 +539,13 @@ that does not is a work item, not an exception.
 
 ### 6.5 Grammar of the tag argument
 
-The optional argument of a tag holds **internal ids only** — a
-`\testref{…}` or the raw names of the repository's own declarations,
+The optional argument of a tag holds **ids only** — a `\testref{…}` or the
+raw names of declarations, the repository's own or a sibling repository's,
 several of them separated by `,` — and a citation key is never written
-inside a tag; an external source stays an adjacent `\cite`, printed beside
-the mark, never fused into it.
+inside a tag; the source itself stays an adjacent `\cite`, printed beside
+the mark, never fused into it. What the tag may hold is the external
+*name*, printed there and never wrapped in `\code`; what it may never hold
+is the *key*.
 
 The macro does not enforce this by the shape of its argument. A
 character-shape test (`\_`, `,` or `\testref` present, otherwise an error)
@@ -536,8 +558,8 @@ underscore, every other token passes through unchanged, and the only error
 the macro raises at run time is a literal `\cite` token inside the
 argument, which is never an id.
 
-The rule that the bracket holds no external source is enforced where the
-key set exists: a test reads every `\witness[…]` argument of the
+The rule that the bracket holds no external citation key is enforced where
+the key set exists: a test reads every `\witness[…]` argument of the
 argument of the manuscript, splits it on the commas that sit outside
 `\testref{…}`, and fails when a part equals the id of a record of
 `citation.csl.json` or contains a `\cite` token, reporting `file:line` and
@@ -554,9 +576,12 @@ The render of a legal tag is always the same shape: **the tag first, its
 ids inside the brackets** — `P[name1, name2]`, `N[test_x]`. The ids never
 precede the tag either, so a test witnessed in prose appears as
 `\witness{N} (\testref{test_x})`, never as `(\testref{test_x}) \witness{N}`.
-External sources stay outside the tag: the claim keeps its `\cite` next to
+The citation stays outside the tag — only the external name, when the
+sentence quotes it, prints inside: the claim keeps its `\cite` next to
 it, in the standard form `[P] in~\cite{key}` for a statement whose formal artefact is carried by the
-source and `[N]~\cite{key}` for a value quoted from one. Two bracket
+source and `[N]~\cite{key}` for a value quoted from one; with that name
+the tag carries it and the render is
+`P[name] in [12]`. Two bracket
 groups in a row (`[P] in [12]`) are then the tag's own bracket plus the
 citation's, each printed by its own macro — and a tag alone never carries
 a number.
@@ -568,24 +593,30 @@ beside `N[test_x]`), which is the duplication this standard replaced. Every
 internal name now lives **inside** the tag — `\witness[name1, name2]{P}` — or
 inside a `\witness{}` block; an external name (a declaration of a sibling
 repository) is printed in the same tag and set beside the citation of the work that
-carries it — `\witness[name]{P}~in~\cite{key}`, printing `P[name] in [12]`,
-or the citation preceding the mark in the same clause when the sentence
-quotes the theorem it names — the citation identifies the module, not an
-unwritten convention.
+carries it — **`\witness[name]{P}~in~\cite{key}`**, printing `P[name] in [12]` —
+or beside the citation preceding the mark in the same clause when the sentence
+quotes the theorem it names; the citation identifies the module, not an
+unwritten convention. In that form the external name is printed **in the
+tag** and never wrapped in `\code` (`\code` is for a code mention, S2,
+never for a witness).
 
 #### The writing rules
 
 1. **One claim, one tag.** No two tags are ever adjacent — `\witness{P}
    \witness{N}` is a bug, not a summary.
-2. **An external source is the citation, not a tag — and never the key of
-   one.** The source of a claim is its `\cite`, set immediately after the
-   claim it supports: no tag says "this is cited", because the bracket of
-   the citation already says it, and in numeric style a repeat carries its
-   number like any other reference. What a tag carries is an *internal*
-   witness, by identifier: a Lean name inside its brackets,
-   `\witness{}` or `\testref{}`. `\witness[key]{X}` does not exist — the
-   optional argument of `\witness` holds internal ids only and the preamble
-   errors on anything else.
+2. **An external source is the citation plus the name printed in the tag —
+   never the key of one.** The source of a claim is its `\cite`, set
+   immediately after the claim it supports: no tag says "this is cited",
+   because the bracket of the citation already says it, and in numeric
+   style a repeat carries its number like any other reference. What a tag
+   carries is a witness, by name: a Lean name inside its brackets — the
+   repository's own, or an external declaration set beside its citation,
+   `\witness[name]{P}~in~\cite{key}` — together with `\witness{}` and
+   `\testref{}`. Two things are forbidden: the *key*, `\witness[key]{X}`,
+   which does not exist — the optional argument holds no citation key and
+   the preamble errors on a `\cite` token — and an external name printed
+   without its citation: no `\code` ever wraps a witness name, and a tag
+   that carries an external name always has its `\cite` beside it.
 3. **A bare tag needs a witness in its sentence.** If the sentence has
    none, add the most honest one (the `\testref{}` of the test that checks
    the number, the Lean declaration
@@ -625,6 +656,12 @@ captions.** A caption already names the test that
    generates the figure (`\testref{…}` of that test, and the test of the
    claim itself), which is where the pointer to the check is; a `\witness` inside
    `\caption{…}` is removed, not kept. Marks belong to the body.
+
+9. **A script filename is provenance, not witness.** A tag with an id
+   never carries a filename: the id routes the reader to the test, and
+   the deposit is the repository's own snapshot, where a search finds
+   that id. An appendix route stays only where the table declares the
+   deposit.
 
 ### 6.6 The star
 
@@ -1016,6 +1053,31 @@ only as a fallback.** Concretely:
 the measurable targets: 13/15/16 px sizes, right edge on the margin,
 `\medskip` both sides, indent 11.95 after the block, 0 overfull, letter
 colour on ids.
+
+**S10. The own-line multi-id form — `\witnessblock[ids]{X}{note}`.** A block
+whose ids carry a scope note is still *one* object: the mark and the note sit
+inside a single `\parbox{\dimexpr\linewidth-1em\relax}` set `\raggedleft`,
+with the ids in `\ttfamily` and the note glossed inside the same box (`\par
+\smallskip`, `\normalfont\small`); the block opens with `\par\medskip
+\noindent\hfill` and closes with `\par\medskip`, as S2–S4 prescribe for
+`\witness`. There is **no indented body paragraph after the box**: the note
+states what the ids cover ("(i), (ii) from Mathlib", "on the counting law of
+the corpus"), so it belongs to the mark, never to the prose that follows. An
+empty `#3` renders the plain own-line block exactly.
+
+**Why it exists.** The migration first wrote these sites as a bare
+`{\raggedright …}` paragraph and set the note as the next own-line text. That
+split one mark into two own-lines with different left edges — the box flush
+right, the gloss at the `\parindent` — and the note read as the opening of a
+new paragraph. Folding the note into the box is what makes the pair one object
+again.
+
+**Signature and census.** `\witnessblock[ids]{X}{note}`, with the same tag
+argument as `\witness` (§6.5): the ids are optional and read as an arbitrary
+string, `X` is the class, `note` is the gloss. The witness census
+(`scripts/tasks/witness-inventory.ts`, §0) counts `\witnessblock` as a mark —
+the same tally as `\witness`, because it is the same mark with the note folded
+in — and gives it its own row in the decoration table.
 
 #### Sources
 
