@@ -12,9 +12,9 @@
 | `pytest.census` | 15 | `uv run pytest tests/test_section_census.py -q --collect-only` | — |
 | `testref.occurrences` | 131 | occurrences of `\testref{` in `main.tex` | — |
 | `testref.distinct` | 113 | distinct ids inside `\testref{…}` in `main.tex` | — |
-| `lean.theorems` | 185 | declarations in `lean/TorreKK_LYR_v43.lean` (comments stripped) | `README.md` (`lean`), `main.tex` (`macros`), `main.tex` (`lean`) |
-| `lean.axioms` | 6 | axioms in `lean/TorreKK_LYR_v43.lean` (comments stripped) | `README.md` (`lean`), `main.tex` (`macros`), `main.tex` (`lean`), `main.tex` (`axioms`) |
-| `lean.sorry` | 0 | `sorry` in `lean/TorreKK_LYR_v43.lean` (comments stripped) | `README.md` (`lean`), `main.tex` (`macros`), `main.tex` (`lean`), `main.tex` (`sorry-claim`) |
+| `lean.theorems` | 185 | declarations in `lean/KKTower_LYR_v43.lean` (comments stripped) | `README.md` (`lean`), `main.tex` (`macros`), `main.tex` (`lean`) |
+| `lean.axioms` | 6 | axioms in `lean/KKTower_LYR_v43.lean` (comments stripped) | `README.md` (`lean`), `main.tex` (`macros`), `main.tex` (`lean`), `main.tex` (`axioms`) |
+| `lean.sorry` | 0 | `sorry` in `lean/KKTower_LYR_v43.lean` (comments stripped) | `README.md` (`lean`), `main.tex` (`macros`), `main.tex` (`lean`), `main.tex` (`sorry-claim`) |
 | `kkgt.sections` | 47 | distinct `TestSection<N>` classes in `tests/test_sections_*.py` | `main.tex` (`macros`), `main.tex` (`sections`), `main.tex` (`sections-map`) |
 | `pytest.section.1` | 46 | collected items of the `TestSection1…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-1`) |
 | `pytest.section.2` | 6 | collected items of the `TestSection2…` class (`uv run pytest tests/ -q --collect-only`, the cached suite run) | `tests/README.md` (`section-2`) |

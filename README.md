@@ -52,7 +52,7 @@ González García, J. A., González García, V. M., Dressler Pérez, I. M., & Ga
 
 ### Formal Verification (`lean/`)
 
-- **`lean/TorreKK_LYR_v43.lean`**: the entire development in one file (<!-- counts:begin id="lean" -->185 theorems, 6 axioms, 0 `sorry`<!-- counts:end id="lean" -->).
+- **`lean/KKTower_LYR_v43.lean`**: the entire development in one file (<!-- counts:begin id="lean" -->185 theorems, 6 axioms, 0 `sorry`<!-- counts:end id="lean" -->).
 - **`lean/lakefile.toml`**: lake build configuration with the Mathlib dependency (`a8754b1890a7f7f1c859d48281cb84a1fce64139`, i.e. `a8754b18`).
 - **`lean/lean-toolchain`**: `leanprover/lean4:v4.36.0-rc2`.
 
@@ -68,7 +68,7 @@ González García, J. A., González García, V. M., Dressler Pérez, I. M., & Ga
 
 ```bash
 pnpm run validate     # = selfcitations:check + verify; verify = verify:py (pytest) + verify:lean (lake) + type-check
-pnpm run verify:lean  # cd lean && lake build TorreKK_LYR_v43
+pnpm run verify:lean  # cd lean && lake build KKTower_LYR_v43
 ```
 
 ## Build and Compilation

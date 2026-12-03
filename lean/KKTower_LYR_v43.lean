@@ -1,5 +1,5 @@
 /-
-  TorreKK_LYR.lean, v43 (28 de noviembre de 2026; v43 añade mirror_factor_unique, antipode_commutes, pairing_orthogonal_iff_antisymmetric y antisymmetric_pairing_is_J; v42: 28 de noviembre de 2026; v42 añade page_deficit_factor, smaller_factor_iff, partial_trace_mixed y doubled_deficit_le_half; v41: 27 de noviembre de 2026; v41 añade screen_grades_iff, hodge_intertwiner_real_to_one, diamond_level_iff, planck_step_level y conj_generator_translates. v40, 24 de noviembre de 2026; v40 sustituye patch_and_throat_six_iff por throat_six_iff_four. v39 añade capacity_point_eq_G y tower_exponent_half_iff. v38, 23 de noviembre de 2026; v38 añade section_shift_isometry y area_quantum_half_iff. v36, 17 de noviembre de 2026; v36 añade golden_is_half_mod_five. v35, 16 de noviembre de 2026: v35 añade pentagon_side_golden. v34, 11 de noviembre de 2026: v34 añade la foliación de Hopf, J, el límite de compresión y la mitad del observador, y renombra el axioma de Dedekind a dedekindEta para no chocar con la métrica eta): todo lo que el artículo 9 demuestra en Lean.
+  KKTower_LYR.lean, v43 (28 de noviembre de 2026; v43 añade mirror_factor_unique, antipode_commutes, pairing_orthogonal_iff_antisymmetric y antisymmetric_pairing_is_J; v42: 28 de noviembre de 2026; v42 añade page_deficit_factor, smaller_factor_iff, partial_trace_mixed y doubled_deficit_le_half; v41: 27 de noviembre de 2026; v41 añade screen_grades_iff, hodge_intertwiner_real_to_one, diamond_level_iff, planck_step_level y conj_generator_translates. v40, 24 de noviembre de 2026; v40 sustituye patch_and_throat_six_iff por throat_six_iff_four. v39 añade capacity_point_eq_G y tower_exponent_half_iff. v38, 23 de noviembre de 2026; v38 añade section_shift_isometry y area_quantum_half_iff. v36, 17 de noviembre de 2026; v36 añade golden_is_half_mod_five. v35, 16 de noviembre de 2026: v35 añade pentagon_side_golden. v34, 11 de noviembre de 2026: v34 añade la foliación de Hopf, J, el límite de compresión y la mitad del observador, y renombra el axioma de Dedekind a dedekindEta para no chocar con la métrica eta): todo lo que el artículo 9 demuestra en Lean.
   Estado: [P*] escrito, SIN COMPILAR (no hay Lean en el entorno donde se escribió).
   Sin sorry. Axiomas, al final, para resultados clásicos que Mathlib aún no tiene (cada uno con su fuente).
 
@@ -35,7 +35,7 @@ set_option linter.style.longLine false
 
 open Real Complex
 
-namespace TorreKK
+namespace KKTower
 
 /-! ### 1–3. La métrica de la garganta -/
 
@@ -1690,4 +1690,4 @@ theorem antisymmetric_pairing_is_J (c z1 z2 : ℂ) :
     (starRingEnd ℂ) z1 * c = c * (starRingEnd ℂ) z1 := by
   refine ⟨rfl, ?_, ?_⟩ <;> ring
 
-end TorreKK
+end KKTower
