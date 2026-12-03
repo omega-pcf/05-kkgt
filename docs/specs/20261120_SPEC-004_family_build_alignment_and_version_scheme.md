@@ -4,7 +4,7 @@
 |---|---|
 | **id** | `SPEC-004` |
 | **title** | Scope agreement for the family-wide build refactor: hybrid contract (option C of `BLD-001`) plus a development version identifier that does not compete with the release tag |
-| **status** | **amended 2026-11-22 (D2 wave)** — toolchain-pin amendment (§3): family Lean pin `v4.33.1` → `v4.36.0-rc2` + Mathlib `a8754b18`, reason: the author's pin v168. **amended 2026-11-20 (approved)** — version-token amendment approved by the operator and executed family-wide: the committed token is the clean `vX.Y.Z`, the `-dev@<sha>` form is injected at build time only (§2, AC-12, §3.1). Previously: approved 2026-11-20 — in execution (P0…P7, family-wide, `02` included) |
+| **status** | **amended 2026-12-02 (approved)** — development-identifier amendment: the dev id derives from the source CONTENT, not from HEAD (§2, §3.1, AC-11), with a property test (`test:build`). **amended 2026-11-22 (D2 wave)** — toolchain-pin amendment (§3): family Lean pin `v4.33.1` → `v4.36.0-rc2` + Mathlib `a8754b18`, reason: the author's pin v168. **amended 2026-11-20 (approved)** — version-token amendment approved by the operator and executed family-wide: the committed token is the clean `vX.Y.Z`, the `-dev@<sha>` form is injected at build time only (§2, AC-12, §3.1). Previously: approved 2026-11-20 — in execution (P0…P7, family-wide, `02` included) |
 | **date** | 2026-11-20 |
 | **supersedes** | nothing; implements `BLD-001` §4–§5 (option C chosen by the operator 2026-11-20) |
 | **repositories** | `01-hilbert-polya`, `03-crystalline-worldsheet`, `04-mersenne-cr`, `05-kk-golden-throat` — **family-wide in one pass**, `05-granularity` excluded (draft), `02-odd-zeta` read-only until the author's version lands |
@@ -36,12 +36,35 @@
      token inside the `selfcite` region is exactly `vX.Y.Z` — tag, CFF, `.zenodo.json`
      and PDF share one string (the chain `BLD-001` §3 documents).
 
-### Tier 2 — development identifier: `vX.Y.Z-dev@<shortsha>` (+`-dirty`)
+### Tier 2 — development identifier: `vX.Y.Z-dev@<id>` (+`-dirty`)
 
 - **Every build that is not the release path** prints
-  `Version: v0.1.0-dev@a1b2c3d` (and `…-a1b2c3d-dirty` when the worktree has
-  uncommitted changes). Derived at build time, never written by hand:
-  `git rev-parse --short HEAD` + `git status --porcelain`.
+  `Version: v0.1.0-dev@e568021` (and `…-e568021-dirty` while the render's
+  sources differ from HEAD). Derived at build time, never written by hand —
+  and derived from the **content**, not from the commit
+  *(amended 2026-12-02, approved)*:
+  - `<id>` is the first `DEV_ID_LENGTH` (7) hex characters of the **same
+    SHA-256 digest of the enumerated sources that yields the build epoch**
+    (`scripts/utils/git.ts`: `digest = SHA-256(concat, over the sources sorted
+    by path, of "<path> NUL <sha256 of the file bytes> LF")`; the epoch is
+    `BASE + int(digest) mod WINDOW`). One digest, two projections: the stamp
+    and the identifier can never disagree about which tree they describe.
+  - `-dirty` is decided by comparing the **working-tree digest** against the
+    digest of the same source set **as recorded at HEAD** (`git show
+    HEAD:<path>` over the files `git ls-tree` lists under the same roots and
+    extensions). Content against content: the marker means "the sources that
+    reach the PDF are not what HEAD records", and a change outside the render
+    (a document, a script) never marks it. A repository with no HEAD is dirty
+    by construction.
+- **Why the content and not the short SHA** *(amended 2026-12-02, approved)*:
+  a HEAD-derived id moved on every commit, so the same tree printed a
+  different identifier before and after the commit that recorded it — the
+  exact non-idempotence the epoch already shed, still visible on the page-1
+  line and therefore still in the PDF bytes. With both the stamp and the id
+  content-derived, `build ×2` and `commit + rebuild` produce a **byte-identical
+  PDF in the development mode too**, not only in a release build. The
+  distinction the identifier must carry survives: it still cannot be mistaken
+  for a release tag (`-dev`), and `-dirty` still marks work in progress.
 - **Typeset in monospace (2026-11-20).** The page-1 line sets only the
   identifier in `\texttt`; the labels stay `\textbf` and `Version: ` itself
   is not typed:
@@ -51,7 +74,7 @@
   ```
 
   Both tiers print inside that wrapper — `injectDevVersion()` replaces only
-  the token between the braces, so the `-dev@<sha>` form is monospaced as
+  the token between the braces, so the `-dev@<id>` form is monospaced as
   well — and `selfcitations --check` together with `parity` fail when a
   committed token sits outside `\texttt{…}` (the sync wraps it back).
 - **It cannot compete with the release tag** by construction: it is a *display*
@@ -90,7 +113,10 @@
 
 - `selfcitations.ts` exposes `computeDisplayVersion()`:
   release context (explicit version argument from `build.ts ${version}`, or the
-  release-it environment) → `v${version}`; otherwise → `v${pkg.version}-dev@${sha}`.
+  release-it environment) → `v${version}`; otherwise →
+  `v${pkg.version}-dev@${contentId}` where `contentId = getSourceDigest().slice(0, DEV_ID_LENGTH)`
+  and `-dirty` comes from `isSourceTreeDirty()` (both in `scripts/utils/git.ts`;
+  amended 2026-12-02).
 - `VERSION_TOKEN` widens to
   `/v\d+\.\d+\.\d+(?:-dev@[0-9a-f]{7,}(?:-dirty)?)?/`, still applied **only inside**
   the `% selfcite:begin/end id="version"` region (exactly-one-marker rule intact).
@@ -130,8 +156,8 @@ Every repository exposes the same `package.json` scripts with the same semantics
 
 | script | contract |
 |---|---|
-| `build` | `tsx scripts/build.ts [version?]` — with an argument = release build (clean token); without = development build (`@sha` token) |
-| `verify` | composition of `verify:py` (when the repo has Python tests), `verify:lean` (when it has a `lean/`), `type-check` |
+| `build` | `tsx scripts/build.ts [version?]` — with an argument = release build (clean token); without = development build (`@<content id>` token) |
+| `verify` | composition of `test:build` (the dev-identifier property test, every repo), `verify:py` (when the repo has Python tests), `verify:lean` (when it has a `lean/`), `type-check` |
 | `figures` | regenerate the repo's figures through its own mechanism, byte-stable (`git diff --exit-code -- images/` afterwards) |
 | `selfcitations` / `selfcitations:check` | rewrite / verify the citation regions **and** the version token (ported from05) |
 | `validate` | `selfcitations:check && verify` |
@@ -158,11 +184,11 @@ committed token equal to `package.json`'s clean `vX.Y.Z` — never a
 
 | repository | `build` | `verify` | `figures` | `selfcitations` | `selfcitations:check` | `validate` | `scripts/tasks/parity.ts` | `main.tex` version region |
 |---|---|---|---|---|---|---|---|---|
-| `01-hilbert-polya` | ✓ | `verify:py && verify:lean && type-check` | ✓ → `generate:figures` | ✓ | ✓ | `selfcitations:check && parity && counts:check && manifest:check && verify` | ✓ | exactly one pair |
-| `02-odd-zeta` | ✓ | `verify:py && verify:lean && type-check` | ✓ → declares no committed figures | ✓ | ✓ | `selfcitations:check && parity && counts:check && manifest:check && verify` | ✓ | exactly one pair |
-| `03-crystalline-worldsheet` | ✓ | `verify:py && verify:lean && type-check` | ✓ → `generate:figures` | ✓ | ✓ | `selfcitations:check && parity && counts:check && manifest:check && verify` | ✓ | exactly one pair |
-| `04-mersenne-cr` | ✓ | `verify:lean && type-check` (no Python suite) | ✓ → `generate:figures` | ✓ | ✓ | `selfcitations:check && parity && counts:check && manifest:check && verify` | ✓ | exactly one pair |
-| `05-kk-golden-throat` | ✓ | `verify:py && verify:lean && type-check` | ✓ → `generate:figures` | ✓ | ✓ | `selfcitations:check && parity && counts:check && manifest:check && verify` | ✓ (wired by the 2026-11-20 amendment) | exactly one pair |
+| `01-hilbert-polya` | ✓ | `test:build && verify:py && verify:lean && type-check` | ✓ → `generate:figures` | ✓ | ✓ | `selfcitations:check && parity && counts:check && manifest:check && verify` | ✓ | exactly one pair |
+| `02-odd-zeta` | ✓ | `test:build && verify:py && verify:lean && type-check` | ✓ → declares no committed figures | ✓ | ✓ | `selfcitations:check && parity && counts:check && manifest:check && verify` | ✓ | exactly one pair |
+| `03-crystalline-worldsheet` | ✓ | `test:build && verify:py && verify:lean && type-check` | ✓ → `generate:figures` | ✓ | ✓ | `selfcitations:check && parity && counts:check && manifest:check && verify` | ✓ | exactly one pair |
+| `04-mersenne-cr` | ✓ | `test:build && verify:lean && type-check` (no Python suite) | ✓ → `generate:figures` | ✓ | ✓ | `selfcitations:check && parity && counts:check && manifest:check && verify` | ✓ | exactly one pair |
+| `05-kk-golden-throat` | ✓ | `test:build && verify:py && verify:lean && type-check` | ✓ → `generate:figures` | ✓ | ✓ | `selfcitations:check && parity && counts:check && manifest:check && verify` | ✓ (wired by the 2026-11-20 amendment) | exactly one pair |
 
 Notes:
 
@@ -288,10 +314,15 @@ Notes:
 - `02-odd-zeta` was ported **on `main`** through a temporary worktree — the
   local checkout sits on `scratch/lean-release` (the author's pending line)
   and predates this manifest, so read `02`'s contract from `origin/main`.
-- **Version token (amendment approved 2026-11-20).**  Every *rendered* build
-  shows `vX.Y.Z-dev@<shortsha>[-dirty]`, derived from `git rev-parse --short
-  HEAD` + `git status --porcelain` at build time; the token **committed** in
-  `main.tex` is always the clean `vX.Y.Z` of `package.json`.  The dev form
+- **Version token (amended 2026-11-20 and 2026-12-02).**  Every *rendered*
+  build shows `vX.Y.Z-dev@<id>[-dirty]`, where `<id>` is the leading hex of the
+  source-content digest that also yields the build epoch and `-dirty` compares
+  that digest against HEAD's (both in `scripts/utils/git.ts`) — the identifier
+  derives from the source content, not from the commit, so `commit + rebuild`
+  leaves the PDF byte-identical in development mode as well
+  (`scripts/tests/dev-identifier.test.ts`, run by `pnpm run test:build` inside
+  `verify`).  The token **committed** in `main.tex` is always the clean
+  `vX.Y.Z` of `package.json`.  The dev form
   exists only in the PDF — `build.ts` injects it, renders and restores the
   original bytes from memory — so `pnpm run selfcitations:check` and
   `pnpm run validate` stay green at rest after every commit instead of going
@@ -318,9 +349,13 @@ strings unchanged (`03` keeps its `CW6`), DOIs/keys untouched, one commit per re
 ## 5. Acceptance criteria
 
 - AC-1 … AC-10 of `SPEC-001` remain the base for the selfcitations port.
-- AC-11: `pnpm run build` in any repo prints `Version: vX.Y.Z-dev@<sha>` in the
-  rendered PDF; the same build invoked as `tsx scripts/build.ts <version>`
-  prints `Version: vX.Y.Z`.  Either way the committed `main.tex` keeps the
+- AC-11 *(amended 2026-12-02)*: `pnpm run build` in any repo prints
+  `Version: vX.Y.Z-dev@<id>` in the rendered PDF, with `<id>` a function of the
+  source content (same tree → same id, also across the commit that records it;
+  changed source → different id; `-dirty` exactly while the working-tree digest
+  differs from HEAD's); the same build invoked as `tsx scripts/build.ts <version>`
+  prints `Version: vX.Y.Z`.  Pinned by `pnpm run test:build`
+  (`scripts/tests/dev-identifier.test.ts`) in every repository.  Either way the committed `main.tex` keeps the
   clean token (the suffix is injected and restored around the render).
 - AC-12 *(rewritten by the 2026-11-20 amendment, extended the same day)*: a
   deliberately wrong base (`v9.9.9`) in the committed token fails
