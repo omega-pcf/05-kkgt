@@ -1330,6 +1330,7 @@ references:
     date-published: 2026-01-01
     year: 2026
     journal: Zenodo
+    notes: Preprint
     publisher:
       name: Zenodo
     type: article
@@ -1351,6 +1352,7 @@ references:
     date-published: 2026-01-01
     year: 2026
     journal: Zenodo
+    notes: Preprint
     publisher:
       name: Zenodo
     type: article
@@ -2135,10 +2137,10 @@ references:
         given-names: Luz María
       - family-names: Moreno
         given-names: M.
-    doi: 10.5281/zenodo.21712308
+    doi: 10.5281/zenodo.17619486
     identifiers:
       - type: doi
-        value: 10.5281/zenodo.21712308
+        value: 10.5281/zenodo.17619486
     title: "The Hilbert–Pólya Operator and the Primitive Structure of the Complex
       Plane: Between 𝔽₁, String Theory, and Ancient Geometry"
     date-published: 2026-01-01
@@ -4222,4 +4224,202 @@ references:
     end: "197"
     type: article
     volume: "57"
+  - authors:
+      - family-names: Diósi
+        given-names: L.
+    doi: 10.1103/PhysRevA.40.1165
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevA.40.1165
+      - type: url
+        value: https://doi.org/10.1103/PhysRevA.40.1165
+    title: Models for universal reduction of macroscopic quantum fluctuations
+    url: https://doi.org/10.1103/PhysRevA.40.1165
+    date-published: 1989-01-01
+    year: 1989
+    issue: "3"
+    journal: Physical Review A
+    start: "1165"
+    end: "1174"
+    type: article
+    volume: "40"
+  - authors:
+      - family-names: Einstein
+        given-names: A.
+      - family-names: Podolsky
+        given-names: B.
+      - family-names: Rosen
+        given-names: N.
+    doi: 10.1103/PhysRev.47.777
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRev.47.777
+      - type: url
+        value: https://doi.org/10.1103/PhysRev.47.777
+    title: Can quantum-mechanical description of physical reality be considered
+      complete?
+    url: https://doi.org/10.1103/PhysRev.47.777
+    date-published: 1935-01-01
+    year: 1935
+    issue: "10"
+    journal: Physical Review
+    start: "777"
+    end: "780"
+    type: article
+    volume: "47"
+  - authors:
+      - family-names: Einstein
+        given-names: A.
+    doi: 10.1002/andp.19053221004
+    identifiers:
+      - type: doi
+        value: 10.1002/andp.19053221004
+      - type: url
+        value: https://doi.org/10.1002/andp.19053221004
+    title: Zur Elektrodynamik bewegter Körper
+    url: https://doi.org/10.1002/andp.19053221004
+    date-published: 1905-01-01
+    year: 1905
+    issue: "10"
+    journal: Annalen der Physik
+    start: "891"
+    end: "921"
+    type: article
+    volume: "322"
+  - authors:
+      - family-names: Feynman
+        given-names: R. P.
+    doi: 10.1103/RevModPhys.20.367
+    identifiers:
+      - type: doi
+        value: 10.1103/RevModPhys.20.367
+      - type: url
+        value: https://doi.org/10.1103/RevModPhys.20.367
+    title: Space-time approach to non-relativistic quantum mechanics
+    url: https://doi.org/10.1103/RevModPhys.20.367
+    date-published: 1948-01-01
+    year: 1948
+    issue: "2"
+    journal: Reviews of Modern Physics
+    start: "367"
+    end: "387"
+    type: article
+    volume: "20"
+  - authors:
+      - family-names: Lan
+        given-names: Shau-Yu
+      - family-names: Kuan
+        given-names: Pei-Chen
+      - family-names: Estey
+        given-names: Brian
+      - family-names: English
+        given-names: Damon
+      - family-names: Brown
+        given-names: Justin M.
+      - family-names: Hohensee
+        given-names: Michael A.
+      - family-names: Müller
+        given-names: Holger
+    doi: 10.1126/science.1230767
+    identifiers:
+      - type: doi
+        value: 10.1126/science.1230767
+      - type: url
+        value: https://doi.org/10.1126/science.1230767
+    title: A clock directly linking time to a particle's mass
+    url: https://doi.org/10.1126/science.1230767
+    date-published: 2013-01-01
+    year: 2013
+    issue: "6119"
+    journal: Science
+    start: "554"
+    end: "557"
+    type: article
+    volume: "339"
+  - authors:
+      - family-names: Pantaleone
+        given-names: James
+    doi: 10.1119/1.1501118
+    identifiers:
+      - type: doi
+        value: 10.1119/1.1501118
+      - type: url
+        value: https://doi.org/10.1119/1.1501118
+    title: Synchronization of metronomes
+    url: https://doi.org/10.1119/1.1501118
+    date-published: 2002-01-01
+    year: 2002
+    issue: "10"
+    journal: American Journal of Physics
+    start: "992"
+    end: "1000"
+    type: article
+    volume: "70"
+  - authors:
+      - family-names: Penrose
+        given-names: Roger
+    title: "Cycles of Time: An Extraordinary New View of the Universe"
+    date-published: 2010-01-01
+    year: 2010
+    publisher:
+      name: The Bodley Head
+    type: book
+  - authors:
+      - family-names: Penrose
+        given-names: Roger
+    doi: 10.1007/BF02105068
+    identifiers:
+      - type: doi
+        value: 10.1007/BF02105068
+      - type: url
+        value: https://doi.org/10.1007/BF02105068
+    title: On gravity's role in quantum state reduction
+    url: https://doi.org/10.1007/BF02105068
+    date-published: 1996-01-01
+    year: 1996
+    issue: "5"
+    journal: General Relativity and Gravitation
+    start: "581"
+    end: "600"
+    type: article
+    volume: "28"
+  - authors:
+      - family-names: Schlosshauer
+        given-names: Maximilian
+    doi: 10.1103/RevModPhys.76.1267
+    identifiers:
+      - type: doi
+        value: 10.1103/RevModPhys.76.1267
+      - type: url
+        value: https://doi.org/10.1103/RevModPhys.76.1267
+    title: Decoherence, the measurement problem, and interpretations of quantum
+      mechanics
+    url: https://doi.org/10.1103/RevModPhys.76.1267
+    date-published: 2005-01-01
+    year: 2005
+    issue: "4"
+    journal: Reviews of Modern Physics
+    start: "1267"
+    end: "1305"
+    type: article
+    volume: "76"
+  - authors:
+      - family-names: de Broglie
+        given-names: Louis
+    doi: 10.1051/anphys/192510030022
+    identifiers:
+      - type: doi
+        value: 10.1051/anphys/192510030022
+      - type: url
+        value: https://doi.org/10.1051/anphys/192510030022
+    title: Recherches sur la théorie des quanta
+    url: https://doi.org/10.1051/anphys/192510030022
+    date-published: 1925-01-01
+    year: 1925
+    issue: "3"
+    journal: Annales de Physique
+    start: "22"
+    end: "128"
+    type: article
+    volume: "10"
 doi: 10.5281/zenodo.24635463
