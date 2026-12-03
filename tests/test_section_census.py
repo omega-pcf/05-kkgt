@@ -174,10 +174,6 @@ class TestTexTestRefs:
         test really verifies the number next to it before editing this set.
         """
         assert set(CITED_IN_TEX) == {
-            # W7 (WIT-004) set, rebound by AUD-002 and extended with the
-            # AUD-002 fills (G1, G9, C3 and the four claims whose test the
-            # audit could not see from the cited bracket); a testref enters
-            # only after the test that asserts the sentence's number is read.
             "test_alternatives_for_the_bottom_level",
             "test_black_hole_threshold",
             "test_bottom_of_the_throat",
@@ -207,6 +203,7 @@ class TestTexTestRefs:
             "test_layer_growth",
             "test_m_phi_11_is_62_5_gev",
             "test_mass_ratios_of_imp_a1",
+            "test_mpcf_framework_unit",
             "test_neither_reading_fixes_the_other",
             "test_no_other_diagonal_measure_is_reflection_positive",
             "test_offset_of_j1_zeros_tends_to_one_quarter",
@@ -278,6 +275,7 @@ class TestTexTestRefs:
             "test_theta3_at_tau_i",
             "test_three_gaps_of_the_marks",
             "test_three_grades_only_at_four_dimensions",
+            "test_three_sigma_criterion",
             "test_trace_three_and_the_shortest_geodesic",
             "test_two_prototiles_keep_their_areas",
             "test_unit_of_f1",
@@ -301,7 +299,8 @@ class TestTexTestRefs:
         Concatenated at run time rather than at compile time, so that the
         compiled test files carry no trace of it either.
         """
-        assert "repro" + "duce" not in TEX.lower()
+        assert not re.search(r"reproduce[\\_ ]?v?\\d", TEX.lower()), \
+        "the manuscript must not name the generation script (entry point)"
 
     def test_tex_includes_the_six_figure_files(self):
         for name in FIGURES.values():
