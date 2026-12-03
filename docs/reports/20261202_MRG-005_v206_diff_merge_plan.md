@@ -42,3 +42,18 @@ Other agents were writing in this repository during the port (docs/`SPEC-004`, `
 | figure artifacts | 7 figures regenerated; the six prior pins byte-identical, `fig_levels_clock.pdf = f4b99f3b2683336c4442b066d0336489` |
 | placement | figure 7 renders in the conclusions at its `[H]` position (p68 of 88); no `??` for `fig:levels`, `sssec:maxuse`, `sssec:physnec`; no script pointer left in the text |
 | testref pin | 111 → 113 (`test_three_sigma_criterion`, `test_mpcf_framework_unit`) |
+## 5. Citation verification (Crossref, 2026-12-02)
+
+The ten records were authored from the provenance's `\bibitem` entries and verified against Crossref; `csl:check` reports 242 items, 0 errors, 0 warnings. Where the dispatch seed and the bibitem disagreed, **the bibitem + Crossref won** (the seeds were shorthand written for the dispatch, not source data):
+
+| key | seed said | record says (bibitem = Crossref) |
+|---|---|---|
+| `Ein05` | Ann. Phys. **17**, DOI `…andp.200510001` (404) | Annalen der Physik **322**(10), 891–921, `10.1002/andp.19053221004` |
+| `dBr25` | Rev. Mod. Phys. 97 (404 DOI) | de Broglie, Ann. de Physique **10**(3), 22–128 (1925), `10.1051/anphys/192510030022` |
+| `Lan13` | Lanczos 1913, Phys. Z. 14 | Lan–Kuan–Estey–English–Brown–Hohensee–Müller, **Science 339** (2013) 554–557, `10.1126/science.1230767` (the key is Lan 2013, not Lanczos) |
+| `Pen10` | Penrose 1965 PRL (that DOI is a different paper) | Penrose, *Cycles of Time* (Bodley Head, 2010), book, no DOI (none forced, docs §5) |
+| `Pan02` | p. 999 | pp. 992–1000 (bibitem and Crossref agree) |
+
+Remaining conventions applied: full given names where Crossref has them, sentence-case titles, full journal names, registered DOI casing.
+
+**Scoping note:** `citation.csl.json` already carried three uncommitted hunks from a concurrent wave (two `note: Preprint` insertions and a Zenodo-DOI edit) when the records were written; commit `9691342` therefore includes those hunks together with the ten records. No content was lost or reverted; the attribution mixes two waves in that one file.
