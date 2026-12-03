@@ -7,8 +7,8 @@
 
 | counter | value | measured from | quoted in |
 |---|---:|---|---|
-| `pytest.collected` | 594 | `uv run pytest tests/ -q --collect-only` | `README.md` (`suite`), `tests/README.md` (`commands`), `tests/README.md` (`suite-total`), `main.tex` (`macros`), `main.tex` (`suite-total`) |
-| `pytest.not_slow` | 591 | `uv run pytest tests/ -q -m 'not slow' --collect-only` | `README.md` (`suite`), `tests/README.md` (`commands`), `main.tex` (`macros`), `main.tex` (`suite-not-slow`) |
+| `pytest.collected` | 596 | `uv run pytest tests/ -q --collect-only` | `README.md` (`suite`), `tests/README.md` (`commands`), `tests/README.md` (`suite-total`), `main.tex` (`macros`), `main.tex` (`suite-total`) |
+| `pytest.not_slow` | 593 | `uv run pytest tests/ -q -m 'not slow' --collect-only` | `README.md` (`suite`), `tests/README.md` (`commands`), `main.tex` (`macros`), `main.tex` (`suite-not-slow`) |
 | `pytest.census` | 15 | `uv run pytest tests/test_section_census.py -q --collect-only` | — |
 | `testref.occurrences` | 131 | occurrences of `\testref{` in `main.tex` | — |
 | `testref.distinct` | 113 | distinct ids inside `\testref{…}` in `main.tex` | — |
