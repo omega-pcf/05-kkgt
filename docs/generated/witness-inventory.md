@@ -34,6 +34,7 @@ Ids carried by `N` marks: **109 ids over 96 distinct**.
 | `\code` | 36 |
 | `\testref` | 132 |
 | `\witness` | 331 |
+| `\witnessblock` | 0 |
 
 ## Gates measured here
 
