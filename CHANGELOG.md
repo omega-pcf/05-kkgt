@@ -1,5 +1,37 @@
 # Changelog
 
+## [0.5.0](https://github.com/omega-pcf/05-kkgt/compare/v0.4.0...v0.5.0) (2026-12-03)
+
+### Features
+
+* **build:** derive the dev identifier from the source content ([5c58315](https://github.com/omega-pcf/05-kkgt/commit/5c58315a9a7749680fcf4a79a8bb43f89ec6689d))
+* **build:** derive the epoch from the source content ([fdf7c7e](https://github.com/omega-pcf/05-kkgt/commit/fdf7c7e46abfdae567a00730fb8b84ed70042df2))
+* **build:** skip csl validation when no csl file exists ([2c253cf](https://github.com/omega-pcf/05-kkgt/commit/2c253cfef3cefaf95c7356a16e99b5ac9fbb4a70))
+* **build:** skip the preprint notes when no csl file exists ([f562ad8](https://github.com/omega-pcf/05-kkgt/commit/f562ad8fa9dea15352cc57bbc756771678124119))
+* **build:** swap the pdf atomically after a successful compile ([3b6b1df](https://github.com/omega-pcf/05-kkgt/commit/3b6b1dfed7799d4be7a96794124bcd6157897392))
+* **build:** validate the csl data against the official schema ([487a3db](https://github.com/omega-pcf/05-kkgt/commit/487a3db660a9239606a8257e939714a06a386360))
+* **citations:** add the ten references the v206 conclusions introduce ([9691342](https://github.com/omega-pcf/05-kkgt/commit/96913424d9ccde806a63c09020c4507bb2a7a2c3))
+* **figures:** port the v202 round — the lattices figure and the hexagon throat ([69770b9](https://github.com/omega-pcf/05-kkgt/commit/69770b92dee3f5f803cea9e60268899b212aaff4))
+* **figures:** port the v206 levels-clock figure and rename the drivers to the round ([394ec96](https://github.com/omega-pcf/05-kkgt/commit/394ec96133dd259d57e1c56e9e89c44c204382a0))
+* **release:** write the preprint note into the generated citation files ([e77966a](https://github.com/omega-pcf/05-kkgt/commit/e77966ac220e29ce1b2ace65436782f3e8470884))
+* **release:** write the preprint version into the csl notes ([fb6b3de](https://github.com/omega-pcf/05-kkgt/commit/fb6b3def4c11e827a9d2a3e74def70fd7654a269))
+* **text:** merge the v206 conclusions, figure 7 and the new labels ([1d85934](https://github.com/omega-pcf/05-kkgt/commit/1d85934859b972782e7c50ab0d72a3aedffb6333))
+* **typography:** port the witnessblock form to the family ([21ed2be](https://github.com/omega-pcf/05-kkgt/commit/21ed2be49352ab4a966d63fe02258ce798e82e21))
+
+### Bug Fixes
+
+* **build:** find docker when the shell PATH has lost the system directories ([f0c3ad4](https://github.com/omega-pcf/05-kkgt/commit/f0c3ad44d622baa0cd6cba5bfb29583e920f5085))
+* **build:** retry a spawn-level latexmk failure and name its cause ([a86407c](https://github.com/omega-pcf/05-kkgt/commit/a86407c7fed9c68bf06ee3f0d541d4bec481f120))
+* **citations:** repair the entries the schema flags ([d506a6f](https://github.com/omega-pcf/05-kkgt/commit/d506a6fe2805dfcee7d909bdf089840f082e1993))
+* **citations:** set the real venues of the unverified entries ([14e4575](https://github.com/omega-pcf/05-kkgt/commit/14e45754654dd7503cd9834c5bf597dac8098c76))
+* **citations:** use article for preprints per csl appendix iii ([4be5e2e](https://github.com/omega-pcf/05-kkgt/commit/4be5e2ebe83f3a527b31b1f6eda4749139b0de44))
+* **figures:** pin the driver's own entry point to the committed figure ([9b44e01](https://github.com/omega-pcf/05-kkgt/commit/9b44e014372a89dd9bdc84f34119110a2edd866e))
+* **figures:** strip the prose from figure 2 and flush the deferred floats ([db72208](https://github.com/omega-pcf/05-kkgt/commit/db722089db9bcec69425a1aac56aa689c589f1fb))
+* **frontmatter:** carry the all-versions DOI in the title footnote, as the siblings do ([ffb7fed](https://github.com/omega-pcf/05-kkgt/commit/ffb7fed912c997a1bd5b6a31c331b905b5ce6ead))
+* **paper:** remove the verb uses of the marks ([01ad319](https://github.com/omega-pcf/05-kkgt/commit/01ad3192bc587d66e6218450de3575ff4eb5b00d))
+* **paper:** set off every mark, box the notation row, and cut the code enumeration ([2fb9012](https://github.com/omega-pcf/05-kkgt/commit/2fb9012c14cfaa75d6a0dfacab1543a7ba4779f1))
+* **paper:** state the evidence classes precisely ([d64ecdb](https://github.com/omega-pcf/05-kkgt/commit/d64ecdbf9cafecf8cdd16cb1672a1ad7a626208a))
+
 ## [0.4.0](https://github.com/omega-pcf/05-kkgt/compare/v0.3.0...v0.4.0) (2026-11-29)
 
 ### Features
