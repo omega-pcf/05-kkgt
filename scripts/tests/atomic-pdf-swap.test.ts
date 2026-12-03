@@ -29,6 +29,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'crypto';
+import { spawnSync } from 'child_process';
 import {
   existsSync,
   mkdirSync,
@@ -42,7 +43,7 @@ import { tmpdir } from 'os';
 import { basename, join } from 'path';
 import { compilePDF, spawnLatexmk } from '../tasks/compile.js';
 import type { SpawnFn } from '../tasks/compile.js';
-import { cleanBuildArtifacts, cleanBuildIntermediates, cleanupOldVersions } from '../tasks/cleanup.js';
+import { cleanBuildDir, cleanBuildIntermediates, cleanupOldVersions, resetGeneratedFiles } from '../tasks/cleanup.js';
 import type { ReleaseConfig } from '../types.js';
 
 const VERSION = '1.0.0';
@@ -298,10 +299,39 @@ test('build:cleanup leaves only the current versioned PDF behind', () => {
     writeFileSync(join(build, 'src', 'chapter.aux'), 'stale');
     const before = readFileSync(join(dir, OUTPUT_PDF));
 
-    cleanBuildArtifacts('build', VERSION);
+    cleanBuildDir('build', VERSION);
 
     assert.deepEqual(readdirSync(build), [basename(OUTPUT_PDF)], 'only the current artifact survives');
     assert.deepEqual(readFileSync(join(dir, OUTPUT_PDF)), before, 'the kept PDF is untouched');
     assert.ok(existsSync(join(dir, 'main.tex')), 'the source is out of scope');
+  });
+});
+
+test('resetGeneratedFiles resets only the named tracked files, never the repo', () => {
+  withFixture(dir => {
+    const git = (...args: string[]): ReturnType<typeof spawnSync> =>
+      spawnSync('git', ['-c', 'core.fileMode=false', '-c', 'user.email=t@t', '-c', 'user.name=t', ...args], {
+        cwd: dir,
+        encoding: 'utf8',
+      });
+    assert.equal(git('init', '-q').status, 0);
+    writeFileSync(join(dir, 'generated.txt'), 'committed');
+    writeFileSync(join(dir, 'foreign.txt'), 'committed');
+    assert.equal(git('add', '.').status, 0);
+    assert.equal(git('commit', '-qm', 'fixture').status, 0);
+
+    // The residue of a failed release: the derived file modified, a foreign
+    // file modified, and an untracked file added.
+    writeFileSync(join(dir, 'generated.txt'), 'dirty');
+    writeFileSync(join(dir, 'foreign.txt'), 'dirty');
+    writeFileSync(join(dir, 'untracked.txt'), 'dirty');
+
+    const reset = resetGeneratedFiles(['generated.txt', 'untracked.txt'], dir);
+
+    assert.deepEqual(reset, ['generated.txt'], 'only the tracked, named file is reset');
+    assert.equal(readFileSync(join(dir, 'generated.txt'), 'utf8'), 'committed');
+    assert.equal(readFileSync(join(dir, 'foreign.txt'), 'utf8'), 'dirty', 'files outside the list are never touched');
+    assert.equal(readFileSync(join(dir, 'untracked.txt'), 'utf8'), 'dirty', 'an untracked file has no committed state');
+    assert.equal(String(git('status', '--porcelain').stdout).trimEnd(), ' M foreign.txt\n?? untracked.txt');
   });
 });
