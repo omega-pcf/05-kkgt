@@ -22,6 +22,12 @@ uv run pytest tests/ -q -m 'not slow'   # without >10 s (591 tests)
 pnpm run test                           # same, through package.json
 ```
 
+The TypeScript harness (`pnpm run test:build`) carries the property tests that
+are not manuscript claims. `scripts/tests/preprint-notes.test.ts` runs the
+release hook against synthetic fixtures: the concept DOI decides, the key list
+is the fallback only without one, and a second pass is byte-identical. The
+guard is covered here without depending on this repository's own entry.
+
 The pytest configuration lives in `pyproject.toml` under `[tool.pytest.ini_options]`
 (`testpaths`, `pythonpath`, `markers`, `addopts`), so a bare `uv run pytest` collects
 the same <!-- counts:begin id="suite-total" -->594<!-- counts:end id="suite-total" --> tests as `uv run pytest tests/ -q`.
