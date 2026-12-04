@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.7.0](https://github.com/omega-pcf/05-kkgt/compare/v0.6.0...v0.7.0) (2026-12-04)
+
+### Features
+
+* **build:** date the document by the last change to its sources ([c46a258](https://github.com/omega-pcf/05-kkgt/commit/c46a258b8f2b5ac51998ea469b3a147c37962880))
+
+### Bug Fixes
+
+* **release:** date the release artifact by the release commit ([4e436e5](https://github.com/omega-pcf/05-kkgt/commit/4e436e5ebea6630c913a57f4b21033aa9048ef5d))
+
 ## [0.6.0](https://github.com/omega-pcf/05-kkgt/compare/v0.5.0...v0.6.0) (2026-12-04)
 
 ### Features
