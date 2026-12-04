@@ -39,8 +39,13 @@ from __future__ import annotations
 import os
 
 # Author's round timestamp (2026-11-09 19:31:03 -06:00) -> UTC epoch.
-# setdefault: an explicitly exported SOURCE_DATE_EPOCH still wins.
-os.environ.setdefault("SOURCE_DATE_EPOCH", "1794274263")
+# Forced, not setdefault: a build or a release exports SOURCE_DATE_EPOCH
+# (the document's epoch, "now" at release time), and matplotlib would stamp
+# that value into every figure -- so the same sources produced different
+# figure bytes on every release, drifting the md5 pins in
+# tests/src/kkgt/constants.py.  A figure's date is the author's round, not
+# the build's: the ambient value must never reach the canvas.
+os.environ["SOURCE_DATE_EPOCH"] = "1794274263"
 
 import matplotlib  # noqa: E402  (after the env pin, on purpose)
 
