@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.6.0](https://github.com/omega-pcf/05-kkgt/compare/v0.5.0...v0.6.0) (2026-12-04)
+
+### Features
+
+* **build:** add pnpm run build:cleanup for on-demand artifact purging ([42c794d](https://github.com/omega-pcf/05-kkgt/commit/42c794d055b6b1f8874f2bd851f2925c2cf4b9d3))
+* **build:** extend build:cleanup to the derived release files ([63a78e6](https://github.com/omega-pcf/05-kkgt/commit/63a78e6cfcf4c713c9df0daf6277ce1b9ebee8ad))
+* **keywords:** declare the printed keyword line and gate it against main.tex ([39014c6](https://github.com/omega-pcf/05-kkgt/commit/39014c63449c750268beda23ab1bee2f74afb063))
+
+### Bug Fixes
+
+* **build:** derive the printed date from the content epoch ([27b86ff](https://github.com/omega-pcf/05-kkgt/commit/27b86ffa1b1feb9796f7c8080df18b43c6834d89))
+* **citations:** adopt the canonical keys (05) ([bf79ee4](https://github.com/omega-pcf/05-kkgt/commit/bf79ee424a20dc07ee4c911094ada45a9e52e87d))
+* **citations:** adopt the canonical keys (05) ([f222eb9](https://github.com/omega-pcf/05-kkgt/commit/f222eb9526a9384f33e2d0f2ddcf10ec44c432c6))
+* **citations:** adopt the canonical keys (05) ([a4a4b1b](https://github.com/omega-pcf/05-kkgt/commit/a4a4b1b0b6817e8e543458f6baa4d29e2ff36fc0))
+* **release:** point the preprint notes at the canonical citation keys ([9449a51](https://github.com/omega-pcf/05-kkgt/commit/9449a51d5cb94447753f5631867d6e1f71773a72))
+
 ## [0.5.0](https://github.com/omega-pcf/05-kkgt/compare/v0.4.0...v0.5.0) (2026-12-03)
 
 ### Features
