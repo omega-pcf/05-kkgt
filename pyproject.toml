@@ -1,6 +1,6 @@
 [project]
 name = "05-kk-golden-throat"
-version = "0.7.0"
+version = "0.8.0"
 description = "One object instead of a choice of vacuum to put the observer in de Sitter space"
 readme = "README.md"
 requires-python = ">=3.12"

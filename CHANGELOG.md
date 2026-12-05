@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.8.0](https://github.com/omega-pcf/05-kkgt/compare/v0.7.0...v0.8.0) (2026-12-05)
+
+### Features
+
+* **release:** guard the published artifacts against the tag, locally ([295e991](https://github.com/omega-pcf/05-kkgt/commit/295e9915ecedcf136146d1e65341ad4275badadb))
+
+### Bug Fixes
+
+* **figures:** pin the figure epoch so a release cannot drift the artifacts ([6bfc133](https://github.com/omega-pcf/05-kkgt/commit/6bfc133b6fdc19a05b5077bace7b97b84840050e))
+* **paper:** date the page from the first Zenodo deposit ([0a8098a](https://github.com/omega-pcf/05-kkgt/commit/0a8098a15a4ac9abf632ce5f9fa601aed52cb031))
+* **release:** run non-interactive by design and keep the config loadable ([c22a301](https://github.com/omega-pcf/05-kkgt/commit/c22a301ef6dff5e68455ed218693ce563588f50b))
+
 ## [0.7.0](https://github.com/omega-pcf/05-kkgt/compare/v0.6.0...v0.7.0) (2026-12-04)
 
 ### Features
