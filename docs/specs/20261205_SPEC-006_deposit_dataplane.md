@@ -168,7 +168,7 @@ Both runners execute the same `scripts/deposit/` module: render payloads from th
 
 ## 11. Zenodo through the REST API (survey; D-2 revisited)
 
-**Status:** survey, read-only · **Date:** 2026-12-07 · **Appended to** the `spec/deposit-dataplane` draft · **Scope:** transport only — §4, §7, §8 and the family's concept-DOI rule are untouched. Every claim below carries either a reproducible command output or a verbatim quote from an official source; anything not backed by one of the two is labelled *(hypothesis)*.
+**Status:** surveyed and **deferred** — ruling 2026-12-07: the GitHub integration is depositing again (record 24948557 for `07-rep-wh` landed with v0.2.0), so the API path is shelved while the family concentrates on the merge and on keeping the deposit layer open to other providers; this section stays as the surveyed option, and §6's Phase-1 row and §5's webhook arrow keep describing the current transport until a workflow actually ships · **Date:** 2026-12-07 · **Appended to** the `spec/deposit-dataplane` draft · **Scope:** transport only — §4, §7, §8 and the family's concept-DOI rule are untouched. Every claim below carries either a reproducible command output or a verbatim quote from an official source; anything not backed by one of the two is labelled *(hypothesis)*.
 
 ### 11.1 What changes in D-2 — and what does not
 
