@@ -166,6 +166,360 @@ Both runners execute the same `scripts/deposit/` module: render payloads from th
 3. **Phase-4 eligibility** (HAL affiliation requirements) — verify per target; drop if gated.
 4. **`date-released` has no raw home.** The README self-citation `year` (and Zenodo's `publication_date`) come from `todayInProjectZone()` stamped at build time, so `selfcitations` must read the freshly-regenerated `CITATION.cff` — the one documented forward edge of §5. If the family ever wants the release date to be a hand-edited fact (e.g. a fixed preprint submission date instead of "today"), it becomes a third raw field in `package.json.metadata` and the edge disappears. Deferred: current behaviour predates the spec and is byte-stable.
 
+## 11. Zenodo through the REST API (survey; D-2 revisited)
+
+**Status:** survey, read-only · **Date:** 2026-12-07 · **Appended to** the `spec/deposit-dataplane` draft · **Scope:** transport only — §4, §7, §8 and the family's concept-DOI rule are untouched. Every claim below carries either a reproducible command output or a verbatim quote from an official source; anything not backed by one of the two is labelled *(hypothesis)*.
+
+### 11.1 What changes in D-2 — and what does not
+
+D-2 as it stands (§3): *"- **D-2 — Zenodo stays official.** Webhook + committed `.zenodo.json`; no migration to the Zenodo REST deposit API [13]."* This section replaces the **transport half** of that sentence:
+
+| | D-2 today | After this section |
+|---|---|---|
+| Target | Zenodo, official channel | Zenodo, official channel — unchanged |
+| Payload | committed `.zenodo.json` | unchanged (D-4, §4.3) |
+| Transport | GitHub integration webhook [13] | REST deposit API [1], called from the §7 GitHub Action |
+| Trigger | GitHub release → Zenodo agent | `release: published` → workflow job (§11.6) |
+| PDF / `checksums.txt` on the landing page | never — the agent takes the zipball only (§11.5) | uploaded by the job |
+
+Three verified facts force the transport change; none of them can be configured away inside the integration:
+
+1. **It cannot target a record that already exists.** *"It is not possible to link a GitHub repository with an existing Zenodo record. Populating the `doi` field in the Zenodo Metadata File has no effect."* [34] — the family cannot repair, extend or re-shape an existing concept record through it.
+2. **Release assets never reach Zenodo.** The agent archives the auto-generated source zip only (family analysis, HANDOFF-002 point 3, citing zenodo/zenodo#1728 — *"creating the release triggers archiving of the Source code files, but not the extra assets"*). Measured today (§11.5): each of the six family records holds **exactly one file**, `omega-pcf/<repo>-<tag>.zip` — hence no preview.
+3. **The deposit type cannot outrun the CFF.** The CFF root `type` enum is `software|dataset` (§11.4), while the family's work is a preprint.
+
+What D-2 protects stays protected: Zenodo remains the official channel, `.zenodo.json` stays committed because it *is* the rendered payload, and the family's citation ruling (HANDOFF-002 §D2: *"the ruling (concept/all-versions DOI) stands"*) is unaffected — the API stacks new versions onto the very concept record the integration minted (§11.2.4).
+
+### 11.2 The deposit flow without webhooks
+
+#### 11.2.1 Create a record vs. cut a new version
+
+Two entry points, as officially documented [1]:
+
+| Purpose | Endpoint | Scope | Success |
+|---|---|---|---|
+| Create a draft (first version of a new concept) | `POST /api/deposit/depositions` | `deposit:write` | `201` |
+| Set/replace metadata | `PUT /api/deposit/depositions/:id` | `deposit:write` | `200` |
+| Upload files — new files API | `PUT {links.bucket}/{filename}` | `deposit:write` | `200` |
+| Upload files — old files API | `POST /api/deposit/depositions/:id/files` | `deposit:write` | `201` |
+| Publish | `POST /api/deposit/depositions/:id/actions/publish` | `deposit:actions` | `202` |
+| Cut a new version | `POST /api/deposit/depositions/:id/actions/newversion` | `deposit:actions` | `201` |
+| Unlock a published record for editing | `POST /api/deposit/depositions/:id/actions/edit` | `deposit:actions` | `201` |
+
+Zenodo's own versioning help says what a new version *is*: *"This is a completely new record with separate metadata, files and persistent identifier, but it is linked to all previous and future versions."* [91] A new record for the identifiers, one chain for the citation — exactly the contract the family needs.
+
+Verbatim semantics (all [1]):
+
+- **Publish** — *"Publish a deposition. Note, once a deposition is published, you can no longer delete it."* → `POST …/actions/publish`, *"Success response — Code: `202 Accepted`"* [1].
+- **New version** — *"This action will create a new deposit, which will be a snapshot of the current resouce, inheriting the metadata as well as snapshot of files. The new version deposit will have a state similar to a new, unpublished deposit, most importantly its files will be modifiable as for a new deposit."* [1]
+- **Built-in idempotency** — *"Only one unpublished new version deposit can be available at any moment, i.e.: calling new version action multiple times will have no effect, as long as the resulting new version deposit from the first call is not published or deleted."* [1]
+- **The identifier trap** — *"NOTES: - The response body of this action is NOT the new version deposit, but the original resource. The new version deposition can be accessed through the `latest_draft` under `links` in the response body. - The `id` used to create this new version has to be the `id` of the latest version. It is not possible to use the global id that references all the versions."* [1]
+
+That last note is the load-bearing line for this family: **`conceptrecid` must never be posted to `newversion`** — it is "the global id that references all the versions". It has to be resolved to the latest version id first (§11.2.4).
+
+#### 11.2.2 `conceptrecid`, `conceptdoi`, `doi`, and `relation.type: isversionof`
+
+The deposit representation itself documents `doi` (*"Digital Object Identifier (DOI). When you publish your deposition, we register a DOI in DataCite for your upload"*), `record_id` (*"Record identifier. This field is only present for published depositions"*) and `state` [1]; the create response shows the concept side directly:
+
+```json
+{ "conceptrecid": "542200", "id": 542201, "state": "unsubmitted",
+  "links": { "bucket": "…", "publish": "…/depositions/542201/actions/publish",
+             "latest_draft": "…" } }
+```
+[1] *Quickstart — Upload*.
+
+On a **published** record the three identifiers separate cleanly (live, 2026-12-07):
+
+```console
+$ curl -sSL https://zenodo.org/api/records/24850819 | jq '{id, doi, conceptdoi, conceptrecid, relations: .metadata.relations}'
+{ "id": 24851126, "doi": "10.5281/zenodo.24851126",
+  "conceptdoi": "10.5281/zenodo.24850819", "conceptrecid": "24850819",
+  "relations": { "version": [ { "index": 1, "is_last": true,
+      "parent": { "pid_type": "recid", "pid_value": "24850819" } } ] } }
+```
+
+So: `doi` = the version DOI of *this* record; `conceptdoi` = the all-versions DOI (what `package.json` `metadata.doi` holds, family rule); `conceptrecid` = the numeric concept record; the first element of `relations.version` carries `parent.pid_value` = the system-managed link back to the concept. InvenioRDM (the software Zenodo runs) is explicit about who owns that link: *"The `parent.id` is the identifier value that ties together all the different versions of a record (as a concept)."* [93].
+
+**Where `relation.type: isversionof` actually lives.** It is *not* an input on the legacy deposit payload — the version relation is created by the `newversion` action and re-emitted by the serializers. Evidence from the official InvenioRDM records package [94]:
+
+- vocabulary fixture `invenio_rdm_records/fixtures/data/vocabularies/relation_types.yaml`: `- id: isversionof / props: datacite: IsVersionOf / title: en: Is version of` [94];
+- Crossref serializer docstring: *"a version DOI links to its concept DOI via `IsVersionOf`"*; DataCite serializer emits `"relationType": "IsVersionOf"` for the parent DOI;
+- DataCite's own schema enumerates `IsVersionOf` among relation types [98].
+
+The legacy API *does* expose a manual relation field — `related_identifiers` with `relation` from a controlled vocabulary that includes `isNewVersionOf` / `isPreviousVersionOf` [1] — and the InvenioRDM schema exposes `related_identifiers[].relation_type.id` [93]. **Recommendation:** never hand-write the concept link; it is system-managed (`parent`/`relations.version`) and a manual duplicate would assert the same fact twice. *(Design decision grounded in the quoted schema; Zenodo publishes no sentence forbidding it — hypothesis.)*
+
+#### 11.2.3 What `publish` does to the DOI pair
+
+Official FAQ, verified live 2026-12-07 (`curl -sSL https://zenodo.org/help/versioning` → 200) [15]:
+
+> *"When you publish an upload for the first time, we register two DOIs: a DOI representing the specific version of your record. a DOI representing all of the versions of your record. Afterwards, we register a DOI for every new version of your upload."* [15]
+> *"The Concept DOI resolves to the landing page of the latest version of your record."* [15]
+
+And the reserve path, if the family ever wants the version DOI *inside* the artefact: *"Set to `true`, to reserve a Digital Object Identifier (DOI) … The DOI is not registered with DataCite until you publish your deposition, and thus cannot be used before then."* (`prereserve_doi`, [1]); UI equivalent *"Get a DOI now!"* with the caveat *"If you delete the draft upload, the reserved DOI is lost."* [92]. The integration FAQ — *"It is not possible to pre-reserve DOIs before using GitHub integration with Zenodo"* — is quoted by the family's own research (DOI-PIPELINE-001) from `support.zenodo.org`; the live article was unreachable from this machine today *(unverified here)*.
+
+#### 11.2.4 Stacking versions on the record the integration created
+
+Identifiers to reuse, per repository — all resolved live today (`curl -sSL https://zenodo.org/api/records/<package.json metadata.doi suffix>`):
+
+| repo | `package.json` `metadata.doi` (concept) | `conceptrecid` | latest version recid | version DOI | `metadata.version` |
+|---|---|---|---|---|---|
+| 01-hilbert-polya | `10.5281/zenodo.17619486` | `17619486` | `24618627` | `10.5281/zenodo.24618627` | `2.6.0` |
+| 02-odd-zeta | `10.5281/zenodo.19492791` | `19492791` | `24815812` | `10.5281/zenodo.24815812` | `2.2.0` |
+| 03-crystalline-worldsheet | `10.5281/zenodo.21343602` | `21343602` | `24618646` | `10.5281/zenodo.24618646` | `1.3.0` |
+| 04-mersenne-cr | `10.5281/zenodo.21681394` | `21681394` | `24816414` | `10.5281/zenodo.24816414` | `0.5.0` |
+| 05-kk-golden-throat | `10.5281/zenodo.24635463` | `24635463` | `24851149` | `10.5281/zenodo.24851149` | `0.8.0` |
+| 06-law-instrument | `10.5281/zenodo.24850819` | `24850819` | `24851126` | `10.5281/zenodo.24851126` | `0.2.1` |
+
+Concept-recid resolution is a documented server behaviour, not a guess:
+
+```console
+$ curl -sSI https://zenodo.org/api/records/24850819
+HTTP/1.1 302 FOUND
+location: /api/records/24851126
+$ curl -sSL https://zenodo.org/api/records/24851126/versions | jq -c '.hits.hits[] | {id, doi, conceptdoi, version: .metadata.version}'
+{"id":24851126,"doi":"10.5281/zenodo.24851126","conceptdoi":"10.5281/zenodo.24850819","version":"0.2.1"}
+{"id":24850820,"doi":"10.5281/zenodo.24850820","conceptdoi":"10.5281/zenodo.24850819","version":"0.2.0"}
+```
+
+Both versions carry the same `conceptdoi`; nothing in that chain knows or cares that the first one was minted by the GitHub integration. The stacking procedure the workflow must follow:
+
+1. read `conceptrecid` = strip `10.5281/zenodo.` from `package.json` `metadata.doi` (no secret needed — it is already the raw identity file of D-4);
+2. `GET /api/records/<conceptrecid>` → follow the `302` → latest version id (the only id `newversion` accepts [1]);
+3. **idempotency check** — if that record's `metadata.version` already equals the release version, stop (§11.6);
+4. `POST /api/deposit/depositions/<latest_id>/actions/newversion` → `201`, read `links.latest_draft` for the new draft id;
+5. upload files to the draft's bucket, `PUT` metadata, `POST …/actions/publish` → `202`;
+6. the concept DOI never changes; a new version DOI is registered for the new version [15].
+
+Why the record survives the integration being switched off, and why the API keeps accepting versions: the deposit representation lists `owner` — *"User identifier of the owner of the deposition."* [1] — and InvenioRDM records carry *"Every record has a `parent` and that parent connects all versions of a record together … ownership for now"* with `parent.access.owned_by.user` [93]. Removal is a *separate, explicit* act — *"A tombstone is created when a record is removed from the system"* [93]. Zenodo publishes **no** sentence saying "disabling the GitHub integration changes API access to existing records"; the conclusion that it does not is a *(hypothesis)* — high confidence, because (a) the toggle is documented only as a repository link [88], (b) nothing in the `newversion`/`publish` contract mentions the integration [1], and (c) every API tooling guide instructs users to disable the integration and then carry on with the same records (virtualcell/zenodo-maint: *"Zenodo's native GitHub integration cannot be pointed at a pre-existing record (it always creates its own concept), so it must stay disabled when you use this tool"* [96]).
+
+### 11.3 Authentication, secrets, and what the disabled integration changes
+
+Official contract [1]:
+
+> *"All API requests must be authenticated and over HTTPS."* [1]
+> *"Go to your Applications, to create a new token."* · *"Select the OAuth scopes you need (for the quick start tutorial you need `deposit:write` and `deposit:actions`)."* [1]
+> Scopes table: *"`deposit:write` — Grants write access to depositions, but does not allow publishing the upload."* · *"`deposit:actions` — Grants access to publish, edit and discard edits for depositions."* [1]
+> Transport: *"An access token must be included in all requests. The recommended and more secure method is using HTTP headers: `Authorization: Bearer <token>`."* [1]
+
+Two scopes are mandatory for the flow of §11.2 (`publish` and `newversion` both require `deposit:actions`). The token must be minted on the **same Zenodo account that owns the six records** — ownership is the `owner` field of §11.2.4, so a token from another account gets `403 Forbidden: … missing scopes` (documented error class, [1]).
+
+**Env-var naming and the secrets doctrine.** `ZENODO_TOKEN` is the name the family's own 2026 workflow used and the name `nmfs-opensci/zenodo-gha` documents (*"Add the token to your GitHub repository secrets as `ZENODO_TOKEN`"*) [37]; `zenodraft/action` uses `ZENODO_ACCESS_TOKEN` [36]. Pick **`ZENODO_TOKEN`** (family precedent) and keep the doctrine already written into this spec — *"secrets never enter the repo"* (§5), *"GH Secrets, one place, per-repo"* vs `.env` per machine (§7 table), *"No secret is ever committed"* (§7). Local `.env` is gitignored (`.gitignore:1: .env`, verified in 05-kk-golden-throat) and today holds only `GITHUB_TOKEN`. Consistent with the operator's wider rule, the token is minted in Zenodo, stored once in the secret manager as the source of truth, and mirrored into GitHub Actions secrets for CI — never written to a dotfile, never committed. Optional non-secret companion: `ZENODO_CONCEPTRECID` is *not* needed, because it is derivable from `package.json` (§11.2.4).
+
+**What changes when the GitHub integration is disabled.**
+
+| | Before | After |
+|---|---|---|
+| Webhook | fires on `release: published`, agent archives the tag [88][89] | silent — no agent run, no Zenodo-side ingestion |
+| Deposits | created by Zenodo, after an unbounded wait (*"Wait for the release to be processed. This could take some time, depending on the size of the release file and the load of Zenodo at that time."* [89]) | created by the workflow, on demand, with visible logs |
+| Existing records | unchanged | unchanged *(hypothesis, §11.2.4)* |
+| Concept/version DOIs | minted on first publish [15] | identical mechanism [1] |
+| New requirement | — | `ZENODO_TOKEN` secret + the workflow |
+
+The disable step itself is the same slider as the enable step: *"Find a repository you wish to enable, then toggle the slider to connect it to Zenodo"* [88] — the documented UI never describes a delete, and nothing in the docs associates toggling with record removal (removal is the tombstone of [93]).
+
+### 11.4 The metadata payload: what the integration derives vs. what the API lets the family state
+
+**What the integration derives today.** From the integration's own documentation [34]:
+
+- *priority*: *"Data in the `.zenodo.json` file has the highest priority, followed by information in the `CITATION.cff` file, and then details in the `LICENSE` file."* and *"If a GitHub repository has both a Zenodo metadata file and a citation metadata file, the Zenodo agent will ignore the citation metadata file completely."* (mirrored verbatim by Zenodo's help page: *"only the `.zenodo.json` metadata will be used … The `CITATION.cff` metadata will be ignored by Zenodo"* [97]);
+- *CFF reach*: *"Only a subset of the citation metadata fields is interpreted by the Zenodo agent. These fields are `abstract`, `authors`, `keywords`, `license`, `title` and `message`."* [34] — the CFF root `type` is **not** among them;
+- *verbatim pass-through*: *"Every information defined in the Zenodo metadata file is transmitted to the resulting Zenodo record as is."* [34].
+
+**What the API accepts.** The deposit metadata schema [1] gives the family fields the integration path never exposed as first-class inputs:
+
+| field | official text [1] |
+|---|---|
+| `upload_type` | controlled vocabulary: `publication`, `poster`, `presentation`, `dataset`, `image`, `video`, `software`, `lesson`, `physicalobject`, `other` |
+| `publication_type` | *"Yes, if upload_type is `publication`."* — vocabulary includes `preprint`, `article`, `report`, … |
+| `communities` | *"List of communities you wish the deposition to appear. The owner of the community will be notified, and can either accept or reject your request."* — `[{"identifier":"ecfunded"}]` |
+| `related_identifiers` | `identifier` + `relation` (controlled vocabulary incl. `isNewVersionOf`) + `resource_type` |
+| `version` | *"Version of the resource. Any string will be accepted, however the suggested format is a semantically versioned tag"* |
+| `language` | *"Specify the main language of the record as ISO 639-2 or 639-3 code"* — `eng` |
+| `prereserve_doi` | see §11.2.3 |
+
+Live proof that this is what the family's records already look like (the integration path produced them from `.zenodo.json`):
+
+```console
+$ curl -sSL https://zenodo.org/api/records/24851126 | jq -c '.metadata.resource_type'
+{"title":"Preprint","type":"publication","subtype":"preprint"}
+$ curl -sSL https://zenodo.org/api/records/24851126 | jq -c '.metadata | {upload_type, publication_type}'
+{"upload_type":null,"publication_type":null}
+```
+(The modern records API returns `resource_type` object and no legacy `upload_type`; the deposit API of [1] still speaks `upload_type`/`publication_type`. Both are the same fact — `publication` + `preprint` — in the two documented encodings.)
+
+**The `CFF type: software` vs `preprint` question.** Family evidence:
+
+```console
+$ jq '.properties.type.enum' scripts/schemas/cff-schema.json
+["dataset","software"]
+$ grep -n '^type' CITATION.cff
+7:type: software
+```
+
+So the CFF can only ever say `software` (or `dataset`), while the deposit says `publication`/`preprint` — the divergence recorded in §10. **Under the API this stops being a constraint:** the deposit type is stated in the payload (table above), the CFF keeps `type: software` for GitHub's citation widget [85], and neither can contradict the other because neither feeds the other. The API also lets the family state what the CFF cannot at all — `communities`, `related_identifiers` relations, `language`, `access_right`, `prereserve_doi` — and lets it pick `upload_type: software` *with* a `publication_type`, or `publication`/`preprint`, on a per-release basis without touching the CFF schema. The 2026-07-28/29 flip-flop history in §10 becomes impossible to repeat: the pairing rule (`publication_type` only valid when `upload_type` is `publication`) is now written in the payload schema gate rather than discovered at deposit time.
+
+### 11.5 Files: the PDF preview, checksums, source
+
+**Current state (live, 2026-12-07)** — the reason the landing page has no preview:
+
+```console
+$ curl -sSL https://zenodo.org/api/records/24851126 | jq -c '.files[] | {key, size, checksum}'
+{"key":"omega-pcf/06-law-instrument-v0.2.1.zip","size":1991106,"checksum":"md5:7c671cf39cae2db50fcb1e9764bcda8e"}
+```
+
+One file, the source zip. No PDF ⇒ no preview. The release *does* ship the PDF: `.release-it.ts` `github.assets: ['build/document-v*.pdf', 'checksums.txt']` (verified in the repo), and the agent ignores release assets [34]-adjacent family evidence (HANDOFF-002 point 3, zenodo/zenodo#1728).
+
+**How the API attaches them.** Two documented routes [1]: the new files API (`PUT {bucket}/{filename}`, *"To use the new files API we will do a PUT request to the bucket link. The bucket is a folder-like object storing the files of our record."*, streamed with `curl --upload-file`) and the old one (`POST /api/deposit/depositions/:id/files` multipart, `data={'name': …}`, `files={'file': …}` → `201` with `{"checksum": "2b70…", "name": "myfirstfile.csv", …}`). Limits: *"You can upload up to a 100 files and a total volume of 50GB"* [90]. The upload response carries the server-side checksum (`"checksum": "md5:…"`), which is how the job can assert that what Zenodo holds equals `checksums.txt`.
+
+**Why the preview then appears.** Official rule [90]:
+
+> *"By default, the first previewable file in alphanumeric order will be the one being displayed on the your record landing page. You can change the default previewed file by checking the checkbox in the **Preview** column."* [90]
+
+and the record schema field [93]: *"The `default_preview` field names the filename of the file which should by default be shown on the record landing page."* (`{ "default_preview": "paper.pdf" }`).
+
+Consequence for the file set per version: `document-v<version>.pdf` (previewable, sorts before `omega-pcf/…zip` because `d` < `o`), `checksums.txt`, and the source zip. Naming the PDF so it sorts first is the zero-assumption path; explicitly setting `default_preview` is the belt-and-braces path *(hypothesis: whether the **legacy** deposit API of [1] accepts a `default_preview` input is unverified — the documented UI route is the Preview checkbox [90], and the InvenioRDM field is documented on the records side [93])*.
+
+### 11.6 The GitHub Actions shape
+
+**Where it sits in the family's Actions phase (§7).** §7 already recommends *"GitHub Action on `release: published` as primary; `pnpm run deposit` as the identical local entry point for manual replay"* with *"one workflow file (none exists today)"* — verified today: none of the eight family checkouts (`01-hilbert-polya`, `02-odd-zeta`, `03-crystalline-worldsheet`, `04-mersenne-cr`, `05-granularity`, `05-kk-golden-throat`, `06-law-instrument`, `07-rep-wh`) has a `.github` directory at all (each prints `no .github`), and the only workflow anywhere under `/mnt/media/dev` that belongs to a repo we own is `m12/.github/workflows/lean_action_ci.yml`, unrelated; `jq -r '.scripts | keys[]' package.json` shows no `deposit` script yet. The Zenodo job is simply the first instance of that shape: **one new file `.github/workflows/zenodo-deposit.yml`, one job, same module (`scripts/deposit/`) that `pnpm run deposit` runs locally.**
+
+**Trigger.** `on: release: types: [published]` — the family's own 2026 workflow used exactly this, both Zenodo actions document it (nmfs: *"on: release: types: [published]"* [37]; zenodraft: *"Publishing a GitHub release … any non-draft releases and prereleases that you make via GitHub's releases page will in turn trigger the workflow"* [36]), and it is the event `release-it` emits via `github.release: true` (`.release-it.ts`). Tag push (`on: push: tags: 'v*'`) was the alternative in 01's earlier `release.yml` (`c040a11`, 2025-11-16) and was itself removed as *"redundant"* (`5fd2f0f`, 2025-11-18) — do not resurrect it: a tag can be pushed without a published release, which would deposit before the assets exist.
+
+**Job skeleton** (design; endpoints and guards all from §11.2):
+
+```yaml
+name: Deposit to Zenodo
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  deposit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Render payload (no LaTeX)
+        run: pnpm run metadata            # §7: CI generates payloads without LaTeX
+      - name: Resolve concept → latest version id
+        env:
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}   # secret manager → GH Secrets
+        run: |
+          REC=$(jq -r '.metadata.doi' package.json | sed 's#10.5281/zenodo.##')
+          LATEST=$(curl -s -o /dev/null -w '%{redirect_url}' -H "Authorization: Bearer ***" \
+                   "https://zenodo.org/api/records/${REC}" | grep -o '[0-9]*$')
+          VER=$(curl -s -H "Authorization: Bearer ***" \
+                 "https://zenodo.org/api/deposit/depositions/${LATEST}" | jq -r '.metadata.version')
+          if [ "$VER" = "${GITHUB_REF_NAME#v}" ]; then
+            echo "already deposited: ${VER}"
+            exit 0
+          fi
+          curl -s -X POST -H "Authorization: Bearer ***" \
+               "https://zenodo.org/api/deposit/depositions/${LATEST}/actions/newversion"
+      - name: Upload files (PDF + checksums + source) and publish
+        run: …  # PUT {bucket}/document-v*.pdf, PUT {bucket}/checksums.txt,
+                # PUT {bucket}/<zipball>, PUT metadata, POST …/actions/publish (202)
+      - name: Record state (artifact only)
+        run: …  # deposits.json → workflow artifact; NO push to main (§7)
+```
+
+**Idempotency guard — never a second record for the same version.** Three independent layers, each grounded:
+
+1. **Pre-check (primary).** Compare the latest version's `metadata.version` against the release tag (`${GITHUB_REF_NAME#v}`) and exit `0` if equal — this is what makes a re-run, a duplicate trigger, and the transition window (integration *and* workflow both live) safe. The version label is trustworthy because the integration transmits it verbatim (*"Every information defined in the Zenodo metadata file is transmitted … as is"* [34]) and `package.json` `version` is the single bumper-owned raw field (§2.1).
+2. **Server-side guarantee.** `newversion` cannot create two drafts: *"calling new version action multiple times will have no effect, as long as the resulting new version deposit from the first call is not published or deleted"* [1].
+3. **Never `POST /depositions` in the steady state.** `POST /api/deposit/depositions` is only for the *first ever* version of a concept that does not exist yet; for the six family repos the concept already exists (§11.2.4), so the job only ever runs `newversion`. A `POST` here is the failure mode that mints a second concept record — the exact defect the integration docs make unavoidable (*"It is not possible to link a GitHub repository with an existing Zenodo record"* [34]).
+
+`deposits.json` stays what §7 says it is: an append-only workflow artifact and release summary, *"no automated push back to `main`"*, with the authoritative state recoverable by querying the API for the concept DOI (§11.2.4).
+
+**Where it replaces the current hook.** The webhook and the job listen to the *same* event (`release: published`), so the two must not both be armed: exclusivity is a functional consequence, not a quoted Zenodo rule — the family already recorded this (*"Zenodo's own docs never state this exclusivity in one sentence — it is a functional consequence, not a quoted rule"*, HANDOFF-002 §D2 correction), and the API tooling ecosystem states it plainly (*"Only one publisher should archive a repo, or you get duplicate/forked concept DOIs … so it must stay disabled when you use this tool"* [96]).
+
+### 11.7 The old Zenodo-API Actions in the family (history)
+
+None exists in any working tree today — every family checkout reports `no .github` (§11.6); the workflows below live only in git history:
+
+| repo | add | last change | delete | file |
+|---|---|---|---|---|
+| 01-hilbert-polya | `798a819` 2026-07-28 *feat(ci): add Zenodo upload workflow via REST API* | `c495aed` 2026-07-29 (zipball fix) | `89a0bc6` 2026-07-29 | `.github/workflows/zenodo-upload.yml` (+ 4 investigation docs) |
+| 02-odd-zeta | `bddc623` 2026-07-28 | `9158243` 2026-07-29 | `bfa6cde` 2026-07-29 | same path |
+| 03-crystalline-worldsheet | `f2cce11` 2026-07-28 | `4336ce7` 2026-07-29 | `64c7157` 2026-07-29 | same path |
+| 04-mersenne-cr | `f92cad8` 2026-07-28 | `c91be77`, `5487981`, `f3fa9e5`, `d2d2c4d`, `885a6ba` (5 fixes, two of them self-reverted) | `3fb6f9c` 2026-07-29 | same path |
+
+Also in 01: `.github/workflows/release.yml` (`c040a11` 2025-11-16, *Add GitHub Actions workflow for automatic releases with PDF*, tag-push trigger, `softprops/action-gh-release`, hard-coded DOI `10.5281/zenodo.17619486` in the body) — removed `5fd2f0f` 2025-11-18 as *"redundant"*; it never touched the Zenodo API, it only created the GitHub release.
+
+**What they did right** (keep): `release: types: [published]` trigger; `gh release download --archive zip` for the source archive (the fix in `c495aed`/`d5f93ca` after `gh api --output` turned out not to exist); `newversion` rather than `POST /depositions` for every release after the first; deleting inherited files before re-upload; uploading **all** release assets, not just the zip; `PUT` of the whole `.zenodo.json` as `metadata`; `permissions: contents: read` (least privilege); printing `doi_url` at the end.
+
+**What they got wrong** (do not inherit):
+
+- **Hard-coded `ZENODO_DEPOSITION_ID` secret.** The id posted to `newversion` was the *first* deposition, but *"The `id` used to create this new version has to be the `id` of the latest version. It is not possible to use the global id that references all the versions"* [1] — the design breaks after the second version. The replacement (`d2d2c4d`, create-if-missing) was written and **reverted the same day** (`323823a`).
+- **No idempotency guard at all** — no version comparison, so a re-run or a double trigger would cut another version; and the "create if missing" branch would have minted a *second concept record* whenever the secret was absent.
+- **Placeholder-file hack** (`echo placeholder > placeholder.txt` → upload → publish, in 04) — a publish driven by a dummy file to unlock the state machine.
+- **Type drift**: 04's workflow hard-coded `"upload_type": "software"` for a preprint — the exact §10 flip-flop, moved into YAML.
+- **`curl -sf` swallowing error bodies** — later commits (`c91be77`, `885a6ba`) added `HTTP %{http_code}` output precisely because failures were invisible.
+- **A discovered sequencing assumption**: `885a6ba` asserts *"edit() required before newversion for state transition"* — plausible for a record left locked by a failed integration run, but it is a workaround, not documented behaviour [1] (the `edit` doc only says *"Unlock already submitted deposition for editing"*, with `409 … please wait 5 minutes`). Reverted `f817283` the same day.
+
+**Maintenance status:** last touched 2026-07-29 in every repo, deleted that day, never re-added. The third-party actions the family compared then are still live today (`api.github.com/repos` → `pushed_at`): `megasanjay/upload-to-zenodo` 2026-12-05 [95], `nmfs-opensci/zenodo-gha` 2026-08-13 [37], `virtualcell/zenodo-maint` 2026-10-10 [96], `zenodraft/action` 2024-02-08 [36] — i.e. the two most relevant references have not been touched since the family's own analysis, which is an argument for the in-family `scripts/deposit/` module (D-3, §7) rather than a marketplace action.
+
+### 11.8 The previous failed attempt
+
+Two different failures, both on 2026-07-29, both documented in-repo:
+
+**(1) The integration itself failed in production.** `docs/zenodo-bug-report.md` (added `798a819`, deleted `89a0bc6`, recovered with `git show c495aed:docs/zenodo-bug-report.md`):
+
+> *"Error: `Record '21662216' has no file 'omega-pcf/04-mersenne-cr-v0.2.1.zip'`. Affects all 4 repos: 01-hilbert-polya, 02-odd-zeta, 03-crystalline-worldsheet, 04-mersenne-cr."*
+> *"Zenodo GitHub integration receives the webhook · Creates a record (e.g. 21662216) · Fails to attach the source zip archive · The `zipball_url` IS present in the GitHub payload"*
+> *"The CITATION.cff displayed on Zenodo is wrong — shows: `cff-version: 1.1.0 … family-names: Joe` … This is NOT our CITATION.cff"*
+
+This is the concrete instance of the "unreliable dashboard" symptom the operator reports: the record exists but is empty, so the panel's listing and the record's contents disagree.
+
+**(2) The API workflow failed on file upload and was reverted.** `docs/zenodo-upload-issue.md` (added `5c8fe7e` 2026-07-29, 04-mersenne-cr):
+
+> *"File uploads to Zenodo's REST API fail with: `{"status": 400, "message": "The file upload transfer failed, please try again."}`. This affects both: PUT to bucket URL (new files API) … POST multipart (old files API)."*
+> *"Token has correct scopes (`deposit:write`, `deposit:actions`) · Deposition creation works fine · Metadata updates work fine · Only file uploads fail · Tested with multiple tokens, multiple depositions, multiple curl approaches · Both `curl` and Python `requests` fail from local machine · Upload takes 10-12s before failing (suggesting timeout, not auth)"*
+> *"Local testing from our server fails due to network/infrastructure issues; Waiting for GitHub Actions run to confirm if runner-based upload works"*
+
+Then the revert, in four repositories with the same message (`89a0bc6`, `bfa6cde`, `64c7157`, `3fb6f9c`, 2026-07-29):
+
+> *"Remove the custom Zenodo upload GitHub Action that proved unreliable. Revert to native Zenodo sync via `.zenodo.json` (generated by citation.ts from CITATION.cff) which handles the GitHub-Zenodo webhook automatically. Also removes investigation docs: zenodo-actions-comparison, zenodo-bug-report, zenodo-github-actions-migration, zenodo-implementation-spec."*
+
+**Why it failed, diagnosed.** The documented cause is *local network* (both upload routes, from this machine, 10–12 s then 400; creation and metadata succeeded — an upload-path failure, not an auth or schema failure). On top of that the design had the defects listed in §11.7 (stale deposition id, no guard, placeholder publish). The family's own later ruling (HANDOFF-002 §D2 correction, 2026-11-29) closed the question for *then*: *"the family already attempted it … was reverted on 2026-07-29 (`89a0bc6`) because it 'proved unreliable'. Not recommended as part of this ruling; it is a separate CI project with a non-seamless migration (disable sync → sandbox rehearsal → token secret → downtime risk)."* This section is that separate project, scoped deliberately: same module (§7), sandbox first (§11.9), guards from §11.6.
+
+**What has changed since** (so the 2026-07 verdict is not simply inherited): the upload failure was local-network, and GitHub runners are a different network — untested *(hypothesis)*; the endpoint docs are unchanged and still official [1]; the action ecosystem moved (`megasanjay/upload-to-zenodo` pushed 2026-12-05 [95]); and the Zenodo help URLs the family cites moved — `curl` shows `https://help.zenodo.org/docs/github/enable-repository` → **404**, `…/docs/github/describe-software/citation-file` → **404**, `…/docs/github/describe-software/zenodo-json` → **404**, while the new paths `https://help.zenodo.org/docs/vcs/enable-repository/`, `…/docs/vcs/describe-software/` → **200** (so `[13]`, `[23]`, `[24]` in this document's Sources are stale URLs, now superseded by `[88]`, `[97]`).
+
+### 11.9 Migration sequence and rollback
+
+Pre-flight (read-only, run today unless noted):
+
+1. **Inventory the concept records** — §11.2.4's table, one `curl` per repo; all six resolve, all with `conceptdoi` + `conceptrecid`.
+2. **Prove the concept is addressable by API without any write** — `curl -sSI https://zenodo.org/api/records/<conceptrecid>` returns `302` to the latest version (§11.2.4 output).
+3. **Mint the token** — Zenodo → Applications → new token with `deposit:write` + `deposit:actions` [1]; store it in the secret manager; mirror to GitHub Secrets as `ZENODO_TOKEN` (§11.3).
+4. **Rehearse on the sandbox** — `https://sandbox.zenodo.org`, separate account/token, test DOIs `10.5072` instead of `10.5281` (*"The sandbox environment will issue test DOIs using the 10.5072 prefix instead of Zenodo's normal prefix (10.5281)"* [1]). Full flow: `newversion` → files → `publish`, plus a deliberate second run to watch the idempotency guard exit `0`.
+
+Switch (per repository, one at a time — 06-law-instrument is the safest pilot: it is public, has two versions, and is the only repo whose concept DOI is pinned in this family's skill):
+
+5. **Turn the integration off** — Zenodo → profile → GitHub → the repository's slider [88]. Verify: `gh api repos/omega-pcf/<repo>/hooks` shows no `zenodo.org/api/hooks/receivers/github/events` with `active: true` (the check the family used in 2026-11), and the Zenodo panel no longer lists the repo as connected.
+6. **Re-verify the records still answer** — repeat steps 1–2; if any `404`, stop: the concept chain is the thing being protected.
+7. **Merge the workflow** (§11.6) with the guard in place. Because the guard compares versions, a release published *before* step 5 is harmless: the job sees `metadata.version == tag` and exits without touching anything.
+8. **Cut the next release** with `pnpm run release`; verify: `curl -sSL https://zenodo.org/api/records/<conceptrecid>` → new latest id, same `conceptdoi`, `metadata.version` = new version, `.files[]` now contains `document-v*.pdf` + `checksums.txt` + the zip, and the landing page shows the preview (§11.5).
+9. **Repeat 5–8 for the remaining five repos**; then update this spec's §6 Phase-1 row and the §5 diagram (a follow-up edit, not part of this survey).
+
+Rollback, in this order:
+
+- **R1 — stop the job first:** delete or `on: workflow_dispatch`-only `.github/workflows/zenodo-deposit.yml`. Never leave the job armed while the integration is re-enabled: both listen to `release: published`, and the documented result of two publishers is duplicate concepts (*"Only one publisher should archive a repo, or you get duplicate/forked concept DOIs"* [96]).
+- **R2 — re-enable the integration:** the same slider [88]. Nothing about the records changes; the next release is archived by the agent again, as before.
+- **R3 — verify the chain survived:** the §11.2.4 `curl`; `conceptdoi` must be byte-identical to the table. It is immutable by construction — *"When you publish an upload for the first time, we register two DOIs"* and only new version DOIs are added afterwards [15].
+- **R4 — orphan drafts:** if the job died between `newversion` and `publish`, the draft is unpublished and holds no DOI; `POST …/actions/discard` or delete it from *My uploads* (the `newversion` contract means the next run reuses it instead of creating a second one [1]).
+- **R5 — never delete a published record as a rollback:** *"Note, once a deposition is published, you can no longer delete it"* [1], and removal leaves a tombstone [93].
+
+### 11.10 Open questions and hypotheses
+
+1. *(hypothesis)* Disabling the integration leaves existing records, ownership and the version chain untouched and the API keeps accepting `newversion` — high confidence, no official sentence exists (§11.2.4). Cheapest confirmation: run steps 3–4 of §11.9 against **one** repo in the sandbox-shaped way before touching production.
+2. *(unverified)* Whether file upload from a GitHub-hosted runner succeeds where this machine failed with `400 "The file upload transfer failed, please try again."` (§11.8). Sandbox rehearsal answers it without risk.
+3. *(unverified)* Whether the legacy deposit API accepts `default_preview`; otherwise rely on the alphanumeric-order rule [90] (§11.5).
+4. *(hypothesis)* `POST /api/deposit/depositions` is safe to use only for a concept that does not exist yet; for the six existing concepts it must never run (§11.6, guard 3).
+5. *(open)* Whether `communities` should be used at all — it submits a request the community owner must accept [1]; no family community exists today.
+6. *(open)* The support FAQ quoted by DOI-PIPELINE-001 (`support.zenodo.org` article 73) could not be fetched from this machine; if the pre-reserve path is ever adopted, re-verify it live before citing it as authority.
+7. *(stale-reference debt)* Sources `[13]`, `[23]`, `[24]` point at `help.zenodo.org/docs/github/…` paths that now return 404 (§11.8); `[88]`/`[97]` are their live replacements. Rewriting those three entries is left to the next pass so this survey stays an append.
+
 ## Sources
 
 [2] https://info.arxiv.org/help/submit_sword.html — arXiv SWORD/APP Deposit API User's Manual
@@ -195,3 +549,17 @@ Both runners execute the same `scripts/deposit/` module: render payloads from th
 [85] https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-citation-files — GitHub Docs — About CITATION files
 [86] https://citation-file-format.github.io — Citation File Format (CFF) — landing page oficial
 [87] https://docs.npmjs.com/cli/v11/configuring-npm/package-json — npm Docs — package.json
+[1] https://developers.zenodo.org/ — Zenodo (CERN) — REST API: depositions, actions (publish/newversion/edit), scopes, files, `prereserve_doi`
+[15] https://zenodo.org/help/versioning — Zenodo FAQ — DOI versioning (concept vs version DOI, two DOIs on first publish)
+[88] https://help.zenodo.org/docs/vcs/enable-repository/ — Zenodo Help — Enable a repository (live path; replaces the 404 `/docs/github/enable-repository` of [13])
+[89] https://help.zenodo.org/docs/vcs/archive-software/vcs-upload/ — Zenodo Help — Archive a release from GitHub or GitLab (Software Heritage; "Wait for the release to be processed")
+[90] https://help.zenodo.org/docs/deposit/manage-files/ — Zenodo Help — Manage files (default preview rule, 100 files/50GB)
+[91] https://help.zenodo.org/docs/deposit/manage-versions/ — Zenodo Help — Manage versions ("completely new record … linked to all previous and future versions")
+[92] https://help.zenodo.org/docs/deposit/describe-records/reserve-doi/ — Zenodo Help — Digital Object Identifier (reserve a DOI, "If you delete the draft upload, the reserved DOI is lost")
+[34] https://rue-a.github.io/github-zenodo-integration/documentation/ — Zenodo-GitHub-Integration documentation (metadata priority, CFF field subset, Limitations)
+[93] https://inveniordm.docs.cern.ch/reference/metadata/ — InvenioRDM — Metadata reference (`parent.id`, `default_preview`, tombstone, `related_identifiers.relation_type`)
+[94] https://github.com/inveniosoftware/invenio-rdm-records/blob/master/invenio_rdm_records/fixtures/data/vocabularies/relation_types.yaml — InvenioRDM relation types vocabulary (`isversionof` → DataCite `IsVersionOf`)
+[95] https://github.com/megasanjay/upload-to-zenodo — GitHub Action — upload-to-zenodo (Marketplace; `newversion` + all release assets)
+[96] https://github.com/virtualcell/zenodo-maint — Zenodo record maintenance workflows (README: sync "must stay disabled" when using the API)
+[97] https://help.zenodo.org/docs/vcs/describe-software/ — Zenodo Help — Describe software (live path; replaces the 404 `/docs/github/describe-software/zenodo-json` of [24])
+[98] https://github.com/datacite/datacite/blob/master/datacite/schemas/datacite-v4.5.json — DataCite schema v4.5 (`IsVersionOf` relation type)
