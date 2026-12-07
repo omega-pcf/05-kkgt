@@ -6,7 +6,7 @@ title: "One object instead of a choice of vacuum to put the observer in de
   candidates and with the cosmological constant"
 type: software
 version: 0.8.0
-date-released: 2026-12-05
+date-released: 2026-12-06
 authors:
   - family-names: González García
     given-names: Jorge Armando
@@ -2003,8 +2003,8 @@ references:
     year: 1975
     notes: 2nd ed. 1978; Routledge, London, 2008 (Classical Texts in Critical
       Realism, introduction by M. Hartwig); pages cited refer to the 2008
-      edition; no DOI for the 1975 edition (Crossref lists only the Routledge
-      e-book)
+      edition, whose Routledge e-book DOI is 10.4324/9780203090732 (Crossref
+      issued 2013-01-28 = e-book publication date); no DOI for the 1975 edition.
     publisher:
       name: Leeds Books
     type: book
