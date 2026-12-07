@@ -74,14 +74,23 @@ committed census equals the regenerated one; `validate` green in both (06: manif
 
 1. **05-granularity** (excluded from the sweep) prints **42 `\tier{L}` marks** — a class the
    family alphabet retired — and tracks no contract. Open arrangement question for the operator.
-2. **04-mersenne-cr** carries one instance of the interpretive-disclaimer class
-   (`03-factor-three:288`, "In this reading the identity is…") — the same family as the
-   "that X is a reading" disclaimers (05 ×9, 02 ×4) that WIT-005 left standing by decision.
-3. **The exclusion registry names a ghost path**: every `shared-files.json` documents the
-   census exclusion as `docs/witness-inventory.md`, but the file lives at
-   `docs/generated/witness-inventory.md` since the consolidation. Documentation-only
-   (`manifest:check` does not check exclusion keys for existence); a one-line key rename per
-   repository would make the registry truthful.
+2. **04-mersenne-cr** carried one instance of the interpretive-disclaimer class
+   (`03-factor-three:288`, "In this reading the identity is…") — **fixed** the same day in
+   `04-mersenne-cr` commit `d4f0666`: the hedge is dropped and the sentence stands as the
+   remark's consequence of the certified result ("The identity is therefore neither an axiom
+   nor a bare definition…"); build 0 errors, validate green. The "that X is a reading"
+   disclaimers (05 ×9, 02 ×4) remain standing by the WIT-005 decision — unifying them is a
+   separate ruling for the operator.
+3. ~~**The exclusion registry names a ghost path**~~ — **resolved**: `manifest.ts` was
+   hardened (an `excluded` entry must name a file this repository carries; the family list
+   gained 07-rep-wh; the stale five/six counts corrected to seven) and run against the old
+   registry **before** the fix, which threw exactly the real stale claims — the census key
+   (ghost in all seven) and `.chktexrc` (ghost in 02/03). The census key was renamed to
+   `docs/generated/witness-inventory.md` everywhere, `.chktexrc` was dropped from 02/03 with
+   its reason made drift-proof in the five repositories that carry it, and `manifest.ts` was
+   repinned. `manifest:check` green in all seven (41 shared files; 10 exclusions, 9 in 02/03);
+   05 `test:build` 33/33 and `validate` 591 passed. Commits: 01 `75e6104`, 02 `8f017f9`,
+   03 `6d386f9`, 04 `7274d0f`, 05 `1bdbb36`, 06 `691d7d1`, 07 `8d42b45`.
 4. **01 and 04 have no protocol paragraph** (they annotate inline: `Lean: \code{…}` /
    audit appendix) — not an error, but an asymmetry with 02/03/05 if the operator wants a
    uniform declaration section.
