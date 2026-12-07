@@ -76,10 +76,7 @@ states each layer with its own owner:
 
 | step | state |
 |---|---|
-| `05`: build + validate | run after this edit (recorded below) |
-| `02`: build + pytest | run after this edit (recorded below) |
-| contract propagation | byte-identical copy + manifest repin in 01, 02, 03, 04, 06, 05-granularity |
-| commits | one per touched repository, scoped paths only |
-
-*(gate results appended after the runs — see the closing section of the session log for this
-report's commit.)*
+| `05`: build + validate | build exit 0, 0 LaTeX errors; validate exit 0 — **591 passed / 3 deselected**, manifest ✓ 41 shared files; commit `59673fe`, pushed |
+| `02`: build + verify:py | build exit 0, 0 LaTeX errors; `verify:py` exit 0 — **233 passed / 13 deselected**; manifest ✓; commit `39ebd9c`, pushed |
+| contract propagation | byte-identical copy + repin committed in 01 (`1d7d4c9`), 03 (`ffbf092`), 04 (`0dcb1ab`), 06 (`417ee81`); `manifest:check` green in all four, trees clean, commits local (siblings stay unpushed by standing) |
+| 05-granularity | **excluded**: the repository carries no `scripts/shared-files.json` (outside the manifest/shared-file convention) and tracks no contract; the copy introduced during propagation was removed, its pre-existing dirty files left untouched. Its 152 marks without a tracked contract is an open arrangement question for the operator. |
