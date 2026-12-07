@@ -15,8 +15,8 @@
 ## Setup
 
 ```bash
-git clone https://github.com/omega-pcf/05-kk-golden-throat.git
-cd 05-kk-golden-throat
+git clone https://github.com/omega-pcf/05-kkgt.git
+cd 05-kkgt
 pnpm install
 ```
 

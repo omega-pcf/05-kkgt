@@ -10,7 +10,7 @@ docs/
 ├── architecture.md    # Release system architecture
 ├── citations.md       # CSL single-source citation pipeline and witness contract
 ├── counts.md          # Generated counts ledger (pnpm run counts; never edited by hand)
-├── figures.md         # Deterministic figure pipeline (the six PDFs)
+├── figures.md         # Deterministic figure pipeline (the seven PDFs)
 ├── installation.md    # Prerequisites and setup
 ├── style-guide.md     # Family style guide v2.2: editorial (§1–§12), code quality D1–D7 (§13), tex/proofreading (§14)
 ├── style/             # Portable extracts of the style guide
@@ -18,7 +18,7 @@ docs/
 ├── usage.md           # Build, release, commit and version conventions (semver + Zenodo)
 ├── witness-contract.md   # The single living norm: rationale, standard (§6) and wave-brief shape (§10)
 ├── witness-decisions.md # The family ledger: one row per question, open and ruled
-├── witness-inventory.md # This repository's census of marks, generated from a measurement
+├── generated/witness-inventory.md # This repository's census of marks, generated from a measurement
 ├── specs/            # Design specifications (dated, id'd, ISO header)
 │   └── 20261116_SPEC-001_deterministic_self_citations.md
 └── reports/           # Specific, repository-tied reports (dated, id'd)
