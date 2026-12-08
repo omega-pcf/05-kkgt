@@ -79,6 +79,7 @@ pnpm install           # once
 pnpm run type-check    # tsc --noEmit
 pnpm run build         # citation sync + Docker latexmk + checksums
 pnpm run build:full    # generate:figures first (idempotent — see docs/figures.md)
+pnpm run metadata      # metadata only: re-render CITATION.cff + .zenodo.json, no LaTeX
 ```
 
 > [!IMPORTANT]

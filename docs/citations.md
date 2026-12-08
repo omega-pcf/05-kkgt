@@ -53,7 +53,7 @@ pnpm run build
 Order of operations (`scripts/build.ts`):
 
 1. `cleanupOldVersions` — clears `build/`.
-2. `syncCitationMetadata` — reads `citation.csl.json`, writes
+2. `syncCitationMetadata` — reads `package.json` and `citation.csl.json`, writes
    `src/bibliography.bib` (BibLaTeX, keys renamed to the CSL `id`s), updates
    `CITATION.cff` and `.zenodo.json`.
 3. `compilePDF` — `latexmk -pdf` inside Docker (the pinned image and every
