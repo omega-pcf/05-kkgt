@@ -1,4 +1,4 @@
-# Witness inventory — 05-kk-golden-throat
+# Witness inventory — 05-kkgt
 
 > **GENERATED** — `pnpm run witness:inventory` (`scripts/tasks/witness-inventory.ts`) rewrites
 > this file from the working tree; `pnpm run inventory:check` (inside `validate`) fails with
