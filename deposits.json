@@ -1,0 +1,4 @@
+{
+  "description": "Append-only deposit state (SPEC-006 §7): one entry per target and version, with the deposit id, DOI and timestamp. The GitHub Action publishes this file as a workflow artifact and in the release summary — it is never pushed to main; a locally replayed deposit is committed by a human through the normal flow.",
+  "entries": []
+}
