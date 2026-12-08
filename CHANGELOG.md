@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.9.0](https://github.com/omega-pcf/05-kkgt/compare/v0.8.0...v0.9.0) (2026-12-08)
+
+### Features
+
+* **dataplane:** adopt the one-way data model (SPEC-006 phase 0) ([e6abb2f](https://github.com/omega-pcf/05-kkgt/commit/e6abb2f721de3c8874b518d46dc3eb75dd7f88d0))
+
+### Bug Fixes
+
+* **citation:** point the Bhaskar note at the e-book DOI ([e73126b](https://github.com/omega-pcf/05-kkgt/commit/e73126b7f291aacc4fde79bf85e6cb5b0204a87e))
+* **manifest:** validate the exclusion registry and name the whole family ([1bdbb36](https://github.com/omega-pcf/05-kkgt/commit/1bdbb365b9bd4519ee6b796581501f75d57e752f))
+
 ## [0.8.0](https://github.com/omega-pcf/05-kkgt/compare/v0.7.0...v0.8.0) (2026-12-05)
 
 ### Features
