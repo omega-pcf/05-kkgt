@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.10.0](https://github.com/omega-pcf/05-kkgt/compare/v0.9.0...v0.10.0) (2026-12-09)
+
+### Features
+
+* **deposit:** add the Figshare mirror dataplane (SPEC-006 phase 2) ([71e857e](https://github.com/omega-pcf/05-kkgt/commit/71e857e8d54c6217684868e9200329f41f01da34))
+* **deposit:** source the Dataverse contact email from package.json ([dff78df](https://github.com/omega-pcf/05-kkgt/commit/dff78df4463d37c6cad8f5a1271d31f32d613351))
+
+### Bug Fixes
+
+* **release:** guard the pyproject bump and relock uv.lock ([c66da13](https://github.com/omega-pcf/05-kkgt/commit/c66da13c8927f66fd19b9cce0d7885bef59f0e59))
+
 ## [0.9.0](https://github.com/omega-pcf/05-kkgt/compare/v0.8.0...v0.9.0) (2026-12-08)
 
 ### Features
