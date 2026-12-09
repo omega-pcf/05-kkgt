@@ -33,7 +33,8 @@
     ],
     "language": "eng",
     "resourceType": "preprint",
-    "accessRight": "open"
+    "accessRight": "open",
+    "contactEmail": "victor@ttamayo.com"
   },
   "type": "module",
   "scripts": {

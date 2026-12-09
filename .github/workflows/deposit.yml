@@ -1,0 +1,125 @@
+# Deposit to every mirror — SPEC-006 §7 (Phase 2 Figshare + Phase 3 Dataverse).
+#
+# ONE workflow file, because §7 asks for one: the job provisions Node/pnpm,
+# gates on the offline tests, and then runs the very same `scripts/deposit/`
+# module `pnpm run deposit` runs locally, so a manual replay reproduces the CI
+# deposit (§9: "local replay reproduces it"). Nothing is duplicated from the
+# module here.
+#
+# Choices worth stating, all from the spec:
+#   - trigger is `release: types [published]`, never a tag push: a tag can be
+#     pushed before the release assets exist (§11.6);
+#   - the payload is schema-validated BEFORE any network call (§8.4); the
+#     offline test run below is the cheap first gate, the adapter's vendored
+#     schema the binding one;
+#   - `deposits.json` becomes a workflow artifact and a release summary line,
+#     NEVER a push back to `main` (§7): no machine→repo commits, no trigger
+#     loops. A locally replayed deposit is committed by a human;
+#   - GitHub CANNOT enumerate repository secrets, so the instance catalog
+#     lives in the repo (`scripts/deposit/targets.json`) and drives the matrix.
+#     Each row resolves its own secret BY NAME — `DATAVERSE_{ID}_TOKEN` — with
+#     the documented index syntax `secrets[format(...)]`. An absent or empty
+#     secret writes an empty value, the entry point skips that target with a
+#     visible warning, and the job stays green: one unconfigured instance must
+#     not take down the deposit of the others.
+#   - `fail-fast: false`: one target failing must not cancel the others.
+#
+# `FIGSHARE_TOKEN` and `DATAVERSE_<ID>_TOKEN` come from repository secrets
+# only, are passed as environment variables, and are never echoed by the
+# workflow or by the module.
+name: Deposit
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    outputs:
+      # The matrix is generated from the catalog in the repository, so adding
+      # an instance to targets.json is all it takes to deposit to it here.
+      matrix: ${{ steps.catalog.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # pnpm is taken from `packageManager` in package.json. The family
+      # gitignores pnpm-lock.yaml, so there is nothing to freeze against and
+      # no dependency cache key either: `pnpm install` resolves fresh.
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Install dependencies
+        run: pnpm install
+
+      # Offline gate: the deposit module's tests never touch the network, so
+      # a broken adapter stops the job before a single record is created.
+      - name: Deposit tests (no network)
+        run: pnpm exec tsx --test scripts/tests/deposit.test.ts
+
+      - name: Build the target matrix from the catalog
+        id: catalog
+        run: |
+          MATRIX=$(jq -c '{include: ([{ "target": "figshare", "id": "FIGSHARE" }] + [.targets[] | { "target": ("dataverse:" + .id), "id": .id }])}' scripts/deposit/targets.json)
+          echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"
+          echo "deposit targets: $MATRIX"
+
+  deposit:
+    needs: tests
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.tests.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Install dependencies
+        run: pnpm install
+
+      # The secret NAME cannot be computed inside `env:` (YAML keys are
+      # static), so the row's token is resolved by the documented index syntax
+      # and then written under the SAME `DATAVERSE_{ID}_TOKEN` name the local
+      # `.env` uses — one naming rule in both runners, no second code path.
+      - name: Resolve the instance token
+        if: matrix.id != 'FIGSHARE'
+        env:
+          TARGET_ID: ${{ matrix.id }}
+          TOKEN: ${{ secrets[format('DATAVERSE_{0}_TOKEN', matrix.id)] }}
+        run: printf 'DATAVERSE_%s_TOKEN=%s\n' "$TARGET_ID" "$TOKEN" >> "$GITHUB_ENV"
+
+      - name: Deposit to ${{ matrix.target }}
+        env:
+          TARGET: ${{ matrix.target }}
+          FIGSHARE_TOKEN: ${{ secrets.FIGSHARE_TOKEN }}
+        run: pnpm run deposit -- --target "$TARGET"
+
+      - name: Record state (workflow artifact — never pushed to main)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deposits-${{ matrix.id }}
+          path: deposits.json
+          if-no-files-found: warn
+
+      - name: Release summary
+        if: always()
+        run: |
+          {
+            echo "### Deposit — ${{ matrix.target }}"
+            echo
+            echo '```json'
+            if [ -f deposits.json ]; then cat deposits.json; else echo '{}'; fi
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
