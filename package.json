@@ -33,8 +33,23 @@
     ],
     "language": "eng",
     "resourceType": "preprint",
+    "dataverseSubject": "Mathematical Sciences",
     "accessRight": "open",
-    "contactEmail": "victor@ttamayo.com"
+    "contactEmail": "victor@ttamayo.com",
+    "deposits": {
+      "dataverse": {
+        "HARVARD": {
+          "parent": "omega-pcf",
+          "pid": "doi:10.7910/DVN/QUJ92W"
+        },
+        "DATAVERSENL": {
+          "parent": "root"
+        },
+        "RECHERCHEGOUVFR": {
+          "parent": "root"
+        }
+      }
+    }
   },
   "type": "module",
   "scripts": {
