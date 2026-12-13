@@ -380,13 +380,6 @@ const REGIONS: Region[] = [
   },
   {
     file: 'main.tex',
-    id: 'sections-map',
-    kind: 'tex',
-    uses: ['kkgt.sections'],
-    render: () => '\\CountSections{} sections',
-  },
-  {
-    file: 'main.tex',
     id: 'suite-total',
     kind: 'tex',
     uses: ['pytest.collected'],
