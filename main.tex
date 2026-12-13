@@ -299,6 +299,17 @@ three von Neumann types the criteria refer to, type~I discrete, type~II of obser
 of the field. The note proves a mathematical signature of each criterion, not the criterion
 itself; that the object is the observer's patch is a physical identification.
 
+\noindent\emph{Evidence tags.} A mark set beside a claim is a pointer to where the claim is
+checked, never a verdict: it says nothing about the truth of the sentence that carries it.
+\witness{P} names a derivation certificate for the formal statement printed beside it: the Lean
+declaration named in the mark, elaborated and verified by the kernel of its module against the
+hypotheses that declaration states; the paper claims the two stating the same proposition, and
+the mark carries the certificate of that claim. A statement carrying \witness{P} is proved in
+Lean: the certificate guarantees the derivation, and the exactness claimed against it is the
+paper's. \witness{N} names a statement verified numerically, the mark carrying the test that
+recomputes it, with the tolerance stated where the number is. A mark is never an alias for
+\emph{proved}.
+
 Where wormholes, black holes and baby universes meet, the word \emph{ensemble} takes two senses,
 and both bear on how the observer is placed. Hawking argued that
 closed universes branching off a nearly flat region act on its fields as effective interactions that
@@ -546,20 +557,11 @@ of \emph{Causal Powers} collected in \emph{Critical Realism: Essential Readings}
 hold that an adequate theory, able to unify disparate phenomena, has a conceptual necessity that
 reflects the natural one~\cite[p.~111]{HM75}.
 
-\noindent\emph{Evidence tags.} A mark set beside a claim is a pointer to where the claim is
-checked, never a verdict: it says nothing about the truth of the sentence that carries it.
-\witness{P} names a derivation certificate for the formal statement printed beside it: the Lean
-declaration named in the mark, elaborated and verified by the kernel of its module against the
-hypotheses that declaration states; the paper claims the two stating the same proposition, and
-the mark carries the certificate of that claim.
-\witness{N} names a statement verified numerically, the mark carrying the test that recomputes
-it, with the tolerance stated where the number is. A mark is never an alias for
-\emph{proved}; the alphabet has two marks, \witness{P} and \witness{N}.
-
 \subsubsection{The necessity of a maximal use of the space of possibility across dimensions}\label{sssec:maxuse}
 This perspective made us see which structures could occupy that place in each domain. In
 mathematics, for example, there is a maximal use of the available space in each dimension: in one
-dimension, the golden step, whose points fall into at most three gap lengths~\cite{Sos58,vRa88} (\testref{test\_gap\_structure\_at\_n1000}) and,
+dimension, the golden step, whose points fall into at most three gap lengths~\cite{Sos58,vRa88}
+\witness[\testref{test\_gap\_structure\_at\_n1000}]{N} and,
 among the irrational steps checked, spread most evenly, with the smallest worst ratio of gap lengths, $\golden^{2}$ up to $5000$ points \witness[\testref{test\_worst\_gap\_ratio\_over\_the\_first\_5000\_levels}]{N}; in two, the hexagon, which gives the
 densest packing and the kissing number $6$~\cite{FT40}; in three, the face-centred cubic packing, the
 densest (Kepler--Hales)~\cite{Hal05,Hal17}, in which each sphere touches twelve others, the kissing
@@ -1015,7 +1017,7 @@ level, type~III in the spacetime of the throat (Imported statement~\ref{imp:weld
 This section shows that reflection positivity, the first of the four conditions, fixes the inner
 product in which the Kaluza--Klein operator of the tower is self-adjoint: the measure of the throat. It comes first because the other three conditions act on
 the spectrum of this operator, whose modes are not orthogonal until that measure is fixed
-(\testref{test\_the\_modes\_are\_orthogonal\_only\_in\_the\_eta\_product}).
+\witness[\testref{test\_the\_modes\_are\_orthogonal\_only\_in\_the\_eta\_product}]{N}.
 
 \begin{imported}[The tower and its scale operator; \cite{gonzalez26cw}, eqs.~(81)--(82), Remark~3.7]\label{imp:tower}
 The levels $\sigma$ carry the throat coordinate $z(\sigma)=\golden^{\sigma}$ and the self-adjoint scale
@@ -2437,7 +2439,7 @@ depth identified with the length of the mirror-invariant interval $[-12,12]$ of 
 bottom to its mirror image, the depth is the clock, $k\pi r=24\log\golden=11.55$, and the throat runs
 from the bottom, $\sigma=12$, to the ultraviolet end at $\sigma=36$, $M\golden^{36}=1.05\times10^{7}$~GeV;
 the vector ratio depends only on the depth, so it is the same on $[-12,12]$ and on $[12,36]$
-(\testref{test\_vector\_ratio\_depends\_only\_on\_the\_depth}); the throat is then a truncated two-brane model
+\witness[\testref{test\_vector\_ratio\_depends\_only\_on\_the\_depth}]{N}; the throat is then a truncated two-brane model
 of the kind of~\cite{DPS08}, the warp does not produce the hierarchy, $M_{\mathrm{Pl}}^2\simeq M_5^3/k$
 makes Newton's constant a datum of its own, and no parameter of the throat is left free; the free number moves to $G_N$, and the identification of the depth is a further one, not a consequence of the mirror \witness[\testref{test\_scales}]{N}. The couplings exclude it: with $k=M\golden^{36}$, $k/\bar M_{\mathrm{Pl}}=4\times10^{-12}$, the candidate at $700$~GeV would have a width of $10^{-21}$~GeV and no production by fusion \witness[\testref{test\_the\_two\_tops\_the\_couplings\_exclude}]{N}. The
 vector ratio, $2.274$ in the first and $2.228$ in the second, does not: both lie inside the present range
