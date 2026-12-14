@@ -16,11 +16,11 @@
 
 ## Open items (author's call)
 
-1. **02 — suite pins the bare shape**: six sites (`04-bridges:546, 549, 567, 571, 899`, `appendix:42`) have their
-   exact `(...\testref{...})` prose asserted verbatim by `tests/test_weil_certificates.py:540/843/473/450/784` and
-   `tests/test_retro_sprints.py:1818` (two of them marked *slow*). Wrapping them in an N tag — as the contract
-   requires — breaks those assertions; they were left bare rather than knowingly break the suite. Resolution is a
-   choice: update the six assertions to the wrapped shape, or document the six as exceptions.
+1. ~~**02 — suite pins the bare shape**~~ — **resolved** (`02` commit `c00555e`, pushed): per the operator's
+   decision the six sites (`04-bridges:546, 549, 567, 571, 899`, `appendix:42`) were wrapped in their N tag and the
+   six assertions (`test_weil_certificates.py:540/843/473/450/784`, `test_retro_sprints.py:1818`) were updated to
+   the wrapped shape in the same commit — the contract is the norm, the suite follows it. Verified: fast subset
+   16 passed, slow subset 2 passed, `test_retro_sprints` 59 passed, full `validate` 233 passed, `manifest ✓ 50`.
 2. **03 — two blocked migrations**: `lambda5_from_curvature` (04-implications:758) and `gap_survives_transmutation`
    (:1751) keep their label ids: their tests assert other content (Λ₅=−6 stated 75 lines earlier with its own P mark;
    gap>0 finite), so migrating would claim a verification that does not exist. A test that asserts the actual claims
