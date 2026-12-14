@@ -15,12 +15,12 @@ Measured over the tracked manuscript sources (`main.tex` and `src/**/*.tex`) —
 | own-line `\witness{P}` (bare) | 0 |
 | own-line `\witness{N}` (bare) | 0 |
 | inline `\witness[ids]{P}` | 199 |
-| inline `\witness[ids]{N}` | 120 |
+| inline `\witness[ids]{N}` | 125 |
 | inline `\witness{P}` (bare) | 14 |
 | inline `\witness{N}` (bare) | 2 |
-| `\witness[\testref{…}]{N}` marks | 121 |
+| `\witness[\testref{…}]{N}` marks | 126 |
 
-Ids carried by `N` marks: **122 ids over 106 distinct**.
+Ids carried by `N` marks: **131 ids over 114 distinct**.
 
 ## Decoration and accounting macros
 
@@ -32,8 +32,8 @@ Ids carried by `N` marks: **122 ids over 106 distinct**.
 | `\LeanCW` | 0 |
 | `\leanline` | 0 |
 | `\code` | 36 |
-| `\testref` | 132 |
-| `\witness` | 343 |
+| `\testref` | 133 |
+| `\witness` | 348 |
 | `\witnessblock` | 0 |
 
 ## Gates measured here
@@ -80,6 +80,6 @@ Ids carried by `N` marks: **122 ids over 106 distinct**.
 
 | file | `\witness` marks |
 |---|--:|
-| `main.tex` | 342 |
+| `main.tex` | 347 |
 
 Re-generate with `pnpm run witness:inventory`; a hand-edited figure is a defect.
