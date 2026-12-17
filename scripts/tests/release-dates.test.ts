@@ -38,7 +38,7 @@ function repoFile(name: string): string {
 }
 
 /** The static Received date of this repository (the first deposit's day). */
-const FIRST_DEPOSIT_DAY = '2026-12-03';
+const FIRST_DEPOSIT_DAY = '2026-11-28';
 /** The declared release date: the value `metadata.dateReleased` must carry. */
 const DATE_RELEASED_DAY = '2026-12-13';
 
@@ -165,11 +165,15 @@ test('(3b) selfcitations --check fails when the printed Received and package.jso
 
     assert.equal(check(), 0, 'the committed tree is green at rest');
 
-    // Drift the printed value only — package.json still declares 2026-12-15.
+    // Drift the printed value only — package.json still declares the first deposit.
     const texPath = join(dir, 'main.tex');
+    const printed = formatCivilDate(
+      (JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')) as { metadata: { receivedDate: string } })
+        .metadata.receivedDate
+    );
     const drifted = readFileSync(texPath, 'utf8').replace(
-      '\\def\\receiveddate{December 3, 2026}',
-      '\\def\\receiveddate{December 4, 2026}'
+      `\\def\\receiveddate{${printed}}`,
+      '\\def\\receiveddate{January 1, 2000}'
     );
     assert.notEqual(drifted, readFileSync(texPath, 'utf8'), 'the fixture must actually drift');
     writeFileSync(texPath, drifted);
