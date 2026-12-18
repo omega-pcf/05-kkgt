@@ -103,6 +103,277 @@ export interface ReleaseMetadata {
 }
 
 /**
+ * Free-text payload fidelity (verbatim root fix) — see `renderBiblatex`.
+ *
+ * citation-js's escaper (`@citation-js/plugin-bibtex` output/value.js)
+ * normalizes NFKD and then maps every remaining codepoint through its own
+ * tables, DELETING whatever falls outside them (`escapeCharacter` ends in
+ * `return ''`) and letting NFKD fold subscripts to digits and double-struck
+ * letters to ASCII.  These helpers re-source payload text from the CSL
+ * record instead, performing only payload-preserving transformations.
+ */
+
+/** Characters biblatex/LaTeX must see escaped — citation-js's own spellings. */
+const FREE_TEXT_ESCAPES: Record<string, string> = {
+  '\\': '\\textbackslash{}',
+  '{': '\\textbraceleft{}',
+  '}': '\\textbraceright{}',
+  '$': '\\textdollar{}',
+  '&': '\\&',
+  '%': '\\%',
+  '#': '\\#',
+  '_': '\\textunderscore{}',
+  '^': '\\textasciicircum{}',
+  '~': '\\textasciitilde{}',
+  '<': '\\textless{}',
+  '>': '\\textgreater{}'
+};
+
+/**
+ * Combining marks -> LaTeX accent command, in citation-js's exact spelling
+ * (`{\' e}`: command, space, base) so a legitimate accent conversion stays
+ * byte-identical to what the formatter has always emitted.
+ */
+const ACCENT_MARKS: Record<string, string> = {
+  '̀': '`',
+  '́': "'",
+  '̂': '^',
+  '̃': '~',
+  '̄': '=',
+  '̆': 'u',
+  '̇': '.',
+  '̈': '"',
+  '̊': 'r',
+  '̋': 'H',
+  '̌': 'v',
+  '̲': 'b',
+  '̣': 'd',
+  '̧': 'c',
+  '̨': 'k',
+  '͡': 't',
+  '̦': 'textcommabelow'
+};
+
+/** Rich-text markup -> LaTeX, the mapping citation-js's formatter applies. */
+const RICH_TEXT_TAGS: Record<string, string> = {
+  i: '\\textit{',
+  b: '\\textbf{',
+  sc: '\\textsc{',
+  sup: '\\textsuperscript{',
+  sub: '\\textsubscript{',
+  'span style="font-variant:small-caps;"': '\\textsc{',
+  'span class="nocase"': '{'
+};
+
+/** Encode one markup-free run of text: escapes, accent sequences, else verbatim. */
+function encodeFreeTextToken(token: string): string {
+  let out = '';
+  let pending: string | null = null;
+  const flush = (): void => {
+    if (pending !== null) {
+      out += pending;
+      pending = null;
+    }
+  };
+  // Canonical decomposition only: precomposed accents split into base +
+  // combining mark so the mark can be wrapped in its LaTeX command, while
+  // compatibility folds (₁, 𝔽, …, ﬁ) are left alone — those must survive.
+  for (const ch of token.normalize('NFD')) {
+    const escape = FREE_TEXT_ESCAPES[ch];
+    if (escape !== undefined) {
+      flush();
+      out += escape;
+      continue;
+    }
+    const mark = ACCENT_MARKS[ch];
+    if (mark !== undefined && pending !== null) {
+      // citation-js wraps successively: each new mark becomes the outer
+      // command around what came before it, spelled `\cmd base` inside
+      // braces — `{\' e}`.
+      pending = `{\\${mark} ${pending}}`;
+      continue;
+    }
+    flush();
+    pending = ch;
+  }
+  flush();
+  return out;
+}
+
+/**
+ * Encode a CSL free-text payload value as a biblatex field value.
+ *
+ * Transforms (all payload-preserving, all citation-js's own spellings):
+ *   - rich-text markup (`<sup>` from sanitizeCsl, `<i>` …) -> LaTeX;
+ *   - LaTeX specials -> escaped;
+ *   - accented letters -> `{\' e}`-style sequences;
+ *   - case-protection braces on title-typed fields (citation-js's
+ *     `formatTitle` regex, byte-identical);
+ * everything else — `∞`, subscripts, Greek, dashes, quotes, CJK — passes
+ * through as the raw codepoints the record carries.
+ */
+export function encodeBiblatexFreeText(value: string, titleCase: boolean): string {
+  // Same token split citation-js's formatRichText uses: text / tag / text …
+  const tokens = String(value).split(/<(\/?(?:i|b|sc|sup|sub|span)|span .*?)>/g);
+  const closing: string[] = [];
+  const encoded = tokens
+    .map((token, index) => {
+      if (index % 2 === 0) return encodeFreeTextToken(token);
+      if (token in RICH_TEXT_TAGS) {
+        closing.push('/' + token.split(' ')[0]);
+        return RICH_TEXT_TAGS[token];
+      }
+      if (token === closing[closing.length - 1]) {
+        closing.pop();
+        return '}';
+      }
+      return '';
+    })
+    .join('');
+  if (!titleCase) return encoded;
+  // Case-protection braces: citation-js's `formatTitle` regex, byte-identical
+  // — colon-separated segments, each word carrying an uppercase letter gets
+  // braced, the segment's first position excepted by the regex's own shape.
+  return encoded
+    .split(/(:\s*)/)
+    .map((part, i) =>
+      i % 2 ? part : part.replace(/([^\\])\b([a-z]*[A-Z].*?)\b/g, '$1{$2}')
+    )
+    .join('');
+}
+
+/**
+ * biblatex free-text groups: one CSL source field, the biblatex carriers it
+ * may be rendered into (the empirical CSL -> biblatex mapping across the
+ * family), and — only where citation-js is known to omit the carrier
+ * entirely for some entry type — the carrier to APPEND when no carrier of
+ * the group is present.  A group without an append fallback rewrites the
+ * carriers that exist and adds nothing: citation-js always emits at least
+ * one of them when the source field exists (measured across the family),
+ * and a carrier it chose NOT to emit for a type is left alone rather than
+ * forced into a field the entry type may not carry.
+ *
+ * `titleCase` marks title-typed carriers, which receive biblatex
+ * case-protection braces (citation-js's fieldTypes value type).
+ */
+interface FreeTextGroup {
+  csl: string;
+  carriers: Array<{ bib: string; titleCase: boolean }>;
+  append?: string;
+}
+
+const FREE_TEXT_GROUPS: FreeTextGroup[] = [
+  { csl: 'title', carriers: [{ bib: 'title', titleCase: true }] },
+  {
+    csl: 'container-title',
+    carriers: [
+      { bib: 'booktitle', titleCase: true },
+      { bib: 'journaltitle', titleCase: false },
+      { bib: 'eventtitle', titleCase: true }
+    ]
+  },
+  {
+    csl: 'container-title-short',
+    carriers: [{ bib: 'shortjournal', titleCase: false }],
+    append: 'shortjournal'
+  },
+  { csl: 'title-short', carriers: [{ bib: 'shorttitle', titleCase: true }] },
+  {
+    csl: 'publisher',
+    carriers: [
+      { bib: 'publisher', titleCase: false },
+      { bib: 'institution', titleCase: false },
+      { bib: 'school', titleCase: false },
+      { bib: 'organization', titleCase: false },
+      { bib: 'howpublished', titleCase: false }
+    ]
+  },
+  { csl: 'publisher-place', carriers: [{ bib: 'location', titleCase: false }] },
+  { csl: 'event-title', carriers: [{ bib: 'eventtitle', titleCase: true }] },
+  { csl: 'event-place', carriers: [{ bib: 'eventlocation', titleCase: false }] },
+  { csl: 'abstract', carriers: [{ bib: 'abstract', titleCase: false }] },
+  {
+    csl: 'note',
+    carriers: [
+      { bib: 'note', titleCase: false },
+      { bib: 'annote', titleCase: false }
+    ]
+  },
+  { csl: 'collection-title', carriers: [{ bib: 'series', titleCase: true }] },
+  { csl: 'edition', carriers: [{ bib: 'edition', titleCase: false }] },
+  {
+    csl: 'genre',
+    carriers: [
+      { bib: 'entrysubtype', titleCase: false },
+      { bib: 'type', titleCase: true }
+    ]
+  },
+  { csl: 'status', carriers: [{ bib: 'pubstate', titleCase: false }] },
+  { csl: 'medium', carriers: [{ bib: 'medium', titleCase: false }], append: 'medium' }
+];
+
+/**
+ * Replace one `field = {…}` value inside an entry, or null when the entry
+ * carries no such field.  Values are citation-js's own braced, single-line
+ * form, so a depth scan finds the closing brace exactly.
+ */
+function replaceFieldValue(entry: string, field: string, newValue: string): string | null {
+  const marker = `\n\t${field} = {`;
+  const at = entry.indexOf(marker);
+  if (at < 0) return null;
+  let depth = 1;
+  let i = at + marker.length;
+  while (i < entry.length && depth > 0) {
+    const ch = entry[i];
+    if (ch === '{') depth += 1;
+    else if (ch === '}') depth -= 1;
+    i += 1;
+  }
+  if (depth !== 0) return null;
+  const valueStart = at + marker.length;
+  return entry.slice(0, valueStart) + newValue + entry.slice(i - 1);
+}
+
+/**
+ * Re-source every free-text payload carrier of one entry from its CSL
+ * record.  Each group rewrites the carriers the entry carries; a group
+ * with an explicit append fallback (shortjournal, medium) adds its carrier
+ * when citation-js emitted none for this entry type, so a payload field
+ * the record carries can never be silently absent from the .bib.
+ */
+function rewriteEntryFreeText(entry: string, item: CslItem): string {
+  const record = item as unknown as Record<string, unknown>;
+  let out = entry;
+  for (const group of FREE_TEXT_GROUPS) {
+    const source = group.csl in record && typeof record[group.csl] === 'string'
+      && (record[group.csl] as string).length > 0
+      ? (record[group.csl] as string)
+      : undefined;
+    if (source === undefined) continue;
+    let rewritten = false;
+    for (const carrier of group.carriers) {
+      const encoded = encodeBiblatexFreeText(source, carrier.titleCase);
+      const replaced = replaceFieldValue(out, carrier.bib, encoded);
+      if (replaced !== null) {
+        out = replaced;
+        rewritten = true;
+      }
+    }
+    // A carrier citation-js never emits for this entry type (shortjournal
+    // on a conference, medium anywhere) is appended only when the group
+    // declares that fallback — keeping the entry's trailing newline intact.
+    if (!rewritten && group.append !== undefined) {
+      const carrier = group.carriers.find(c => c.bib === group.append);
+      if (carrier !== undefined && /\n\}\s*$/.test(out)) {
+        const encoded = encodeBiblatexFreeText(source, carrier.titleCase);
+        out = out.replace(/(\n\})(\s*)$/, `\n\t${carrier.bib} = {${encoded}},$1$2`);
+      }
+    }
+  }
+  return out;
+}
+
+/**
  * Validation Engine
  */
 class ValidationEngine {
@@ -246,7 +517,27 @@ export class MetadataPipeline {
     });
   }
 
-  private syncBibtex(items: CslItem[]): void {
+  /**
+   * Render `citation.csl.json` records to a biblatex string.
+   *
+   * Two stages, deliberately separated (parse-don't-retype):
+   *
+   *   1. citation-js does everything it does correctly — entry type, the
+   *      auto-key generation the positional rewrite below exists to repair,
+   *      author/editor name formatting, dates, numeric fields;
+   *   2. every free-text PAYLOAD field is then re-sourced VERBATIM from the
+   *      CSL record through `encodeBiblatexFreeText`, because citation-js's
+   *      value escaper silently destroys codepoints it has no table entry
+   *      for (`∞` is deleted, `₁` is NFKD-folded to `1`, `𝔽` to `F`) while
+   *      every gate stays green — silent corruption of the printed reference
+   *      list.  The encoder performs only the transformations that preserve
+   *      the payload: LaTeX special-character escaping, Unicode accent
+   *      sequences (`é` -> `{\' e}`, citation-js's own spelling), the
+   *      `<sup>`/`<sub>` markup sanitizeCsl produces, and biblatex
+   *      case-protection braces on title-typed fields.  Everything else —
+   *      any codepoint the CSL carries — reaches the .bib byte for byte.
+   */
+  public renderBiblatex(items: CslItem[]): string {
     // Generate BibLaTeX from CSL (not BibTeX, since we use biber backend).
     // BibLaTeX format produces native biblatex fields (journaltitle, date,
     // location) and entry types (@online, @report), and avoids the
@@ -272,6 +563,28 @@ export class MetadataPipeline {
       }
     }
 
+    // Re-source the free-text payload fields verbatim, entry by entry,
+    // BACKWARDS so the offsets of not-yet-processed entries stay valid
+    // (the same reasoning as the key rewrite above).
+    const entries = [...bib.matchAll(/@\w+\{([^,]+)/g)];
+    const elasts = Math.min(items.length, entries.length) - 1;
+    for (let i = elasts; i >= 0; i--) {
+      const start = entries[i].index;
+      if (start === undefined) continue;
+      const end = i + 1 < entries.length && entries[i + 1].index !== undefined
+        ? entries[i + 1].index!
+        : bib.length;
+      const rewritten = rewriteEntryFreeText(bib.slice(start, end), items[i]);
+      if (rewritten !== bib.slice(start, end)) {
+        bib = bib.slice(0, start) + rewritten + bib.slice(end);
+      }
+    }
+
+    return bib;
+  }
+
+  private syncBibtex(items: CslItem[]): void {
+    const bib = this.renderBiblatex(items);
     writeFileSync(PATHS.BIB, bib);
     console.log(`  ✓ ${PATHS.BIB} generated.`);
   }
@@ -580,6 +893,15 @@ export class MetadataPipeline {
  */
 export function assembleReleaseMetadata(version: string): ReleaseMetadata {
   return new MetadataPipeline().assemble(version);
+}
+
+/**
+ * Render records to a biblatex string without writing anything — the pure
+ * seam the free-text fidelity gate (`scripts/tests/bibliography-fidelity
+ * .test.ts`) exercises, mirroring `assembleReleaseMetadata`'s no-write rule.
+ */
+export function renderBiblatex(items: CslItem[]): string {
+  return new MetadataPipeline().renderBiblatex(items);
 }
 
 export function syncCitationMetadata(version: string): void {

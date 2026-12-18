@@ -5,7 +5,26 @@
 \usepackage[T1]{fontenc}
 % U+2212 (minus sign) reaches the bibliography through biber when a title
 % carries a Unicode superscript minus; pdflatex has no default mapping for it.
-\DeclareUnicodeCharacter{2212}{-}
+% \textminus (not a plain hyphen) keeps the printed glyph the bibliography
+% has always used — the payload now reaches this point verbatim.
+\DeclareUnicodeCharacter{2212}{\textminus}
+% Free-text payload fields are carried verbatim from citation.csl.json into
+% src/bibliography.bib (the syncBibtex root fix); pdflatex has no default
+% mapping for these codepoints either.
+\DeclareUnicodeCharacter{1D53D}{\ensuremath{\mathbb{F}}}
+\DeclareUnicodeCharacter{1D4A9}{\ensuremath{\mathcal{N}}}
+\DeclareUnicodeCharacter{2124}{\ensuremath{\mathbb{Z}}}
+\DeclareUnicodeCharacter{2081}{\textsubscript{1}}
+\DeclareUnicodeCharacter{2082}{\textsubscript{2}}
+\DeclareUnicodeCharacter{2083}{\textsubscript{3}}
+\DeclareUnicodeCharacter{2085}{\textsubscript{5}}
+\DeclareUnicodeCharacter{207B}{\textsuperscript{-}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{221A}{\textsurd}
+\DeclareUnicodeCharacter{039B}{\ensuremath{\Lambda}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C7}{\ensuremath{\chi}}
 \usepackage[margin=1in]{geometry}
 \usepackage{mathtools}
 \usepackage{amsmath,amssymb,amsthm}
