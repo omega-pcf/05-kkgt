@@ -10,6 +10,7 @@ import '@citation-js/plugin-bibtex';
 import '@citation-js/plugin-zenodo';
 import { CslSchemaValidator, formatFinding } from './csl-validate.js';
 import { cleanBuildIntermediates } from './cleanup.js';
+import { createRequire } from 'node:module';
 import type { CslItem } from '@citestyle/types';
 import type {
   CitationFileFormat,
@@ -26,6 +27,8 @@ const PATHS = {
   CFF: 'CITATION.cff',
   ZENODO: '.zenodo.json',
   BIB: 'src/bibliography.bib',
+  /** Per-artifact emission of a DECLARED multi-artifact repository (spec §2b). */
+  BIB_DIR: 'src/bibliography',
   CFF_SCHEMA: 'scripts/schemas/cff-schema.json',
   ZENODO_SCHEMA: 'scripts/schemas/zenodo-schema.json',
   CSL_SCHEMA: 'scripts/schemas/csl-data.json',
@@ -74,6 +77,110 @@ interface PackageJson {
   license: License;
   repository: { url: string };
   metadata: PackageMetadata;
+  /** The declaration (spec §2); absent ⇒ the transition default (spec §5). */
+  artifacts?: ArtifactConfig[];
+}
+
+/**
+ * One entry of package.json's top-level `artifacts` array (multi-artifact
+ * build spec §2): stable id, root-relative tex source, output stem, the
+ * verbatim `\keywords{...}` body this artifact prints, optional figures.
+ *
+ * This is the STRUCTURAL TWIN of the generated `ArtifactConfig` of
+ * `scripts/types.ts`.  `scripts/tasks/citation.ts` is a family file: it must
+ * type-check in every repository of the family, and a repository that has not
+ * received `scripts/schemas/package-artifacts.schema.json` (hence
+ * `generate:types`) has no generated copy to import.  Field for field it is
+ * the same contract; only the generated one may carry the schema's prose.
+ */
+interface ArtifactConfig {
+  id: string;
+  source: string;
+  output: string;
+  keywordsPrinted: string;
+  figures?: string[];
+}
+
+/**
+ * The artifact declaration THIS repository renders (spec §2), resolved the
+ * way `scripts/utils/artifacts.ts` resolves it wherever that module exists.
+ *
+ * The shared resolver is loaded at RUNTIME instead of imported: this file is
+ * a family file, and a static import of `../utils/artifacts.js` would fail
+ * `tsc` in every repository that has not received that module yet — while a
+ * copy of the resolver here would let the two implementations drift apart.
+ * With the module present the family's single resolver runs (declarations
+ * validated, spec §5 default included); without it the declaration is read
+ * directly and the default is what its absence means: ONE artifact, so the
+ * single store is the whole emission.
+ *
+ * Returns `undefined` for the transition default (spec §5) — no array, one
+ * artifact, `main.tex` — so the caller needs no fabricated default object.
+ */
+function resolveCitationArtifacts(pkg: PackageJson): ArtifactConfig[] | undefined {
+  if (existsSync(new URL('../utils/artifacts.ts', import.meta.url))) {
+    const require = createRequire(import.meta.url);
+    const { resolveArtifacts } = require('../utils/artifacts.js') as {
+      resolveArtifacts: (pkg: PackageJson) => ArtifactConfig[];
+    };
+    return resolveArtifacts(pkg);
+  }
+  return pkg.artifacts && pkg.artifacts.length > 0 ? pkg.artifacts : undefined;
+}
+
+/**
+ * The citation keys ONE artifact source cites, in first-appearance order
+ * (multi-artifact build spec §2b: the cited-key scan that decides which
+ * records of the single store belong to this artifact's generated `.bib`).
+ *
+ * The scan is comment-stripped and brace-aware: `\cite[§\ref{B-x}]{key}`
+ * carries a braced optional argument before the key list, and `\citeotro` —
+ * the cross-document macro — is NOT a citation call (its expansion's key sits
+ * in the macro definition itself, where this scan picks it up like any other
+ * `\cite`).
+ */
+export function citedKeys(tex: string): Set<string> {
+  const text = tex.replace(/(^|[^\\])%/gm, '$1');
+  const keys = new Set<string>();
+  for (const match of text.matchAll(/\\cite(?![a-zA-Z])/g)) {
+    let i = match.index! + match[0].length;
+    while (/\s/.test(text.charAt(i))) i += 1;
+    while (text.charAt(i) === '[') {
+      // Optional argument(s), brace-aware so `[\S\ref{B-1}]` is one unit.
+      let brackets = 0;
+      let braces = 0;
+      for (; i < text.length; i += 1) {
+        const ch = text.charAt(i);
+        if (ch === '{') braces += 1;
+        else if (ch === '}') braces -= 1;
+        else if (braces === 0 && ch === '[') brackets += 1;
+        else if (braces === 0 && ch === ']') {
+          brackets -= 1;
+          if (brackets === 0) {
+            i += 1;
+            break;
+          }
+        }
+      }
+      while (/\s/.test(text.charAt(i))) i += 1;
+    }
+    if (text.charAt(i) !== '{') continue;
+    const start = i + 1;
+    let depth = 0;
+    for (; i < text.length; i += 1) {
+      const ch = text.charAt(i);
+      if (ch === '{') depth += 1;
+      else if (ch === '}') {
+        depth -= 1;
+        if (depth === 0) break;
+      }
+    }
+    for (const key of text.slice(start, i).split(',')) {
+      const trimmed = key.trim();
+      if (trimmed !== '') keys.add(trimmed);
+    }
+  }
+  return keys;
 }
 
 /**
@@ -446,8 +553,9 @@ export class MetadataPipeline {
     this.cleanup();
     console.log(`  Initiating standards-compliant metadata sync v${version}...`);
 
-    // 2. Bibliography (handled by citation-js)
-    this.syncBibtex(ir.csl);
+    // 2. Bibliography (handled by citation-js) — one record store, emitted
+    //    per the declaration (spec §2b).
+    this.syncBibliographies(ir.csl);
 
     // 3. Derived artifacts — each a pure render of the IR.
     this.writeCff(ir);
@@ -482,6 +590,16 @@ export class MetadataPipeline {
         console.log(`    - Deleted ${path}`);
       }
     });
+    // The per-artifact bibliographies of a DECLARED repository are rebuilt
+    // from the same single record store a moment later (spec §2b); the whole
+    // directory goes first so a repository that no longer declares the array
+    // (the spec §5 identity run) is left with exactly the `src/` layout the
+    // default build has always had — no stale `<id>.bib` can enter its
+    // source set and move the content-derived development id.
+    if (existsSync(PATHS.BIB_DIR)) {
+      rmSync(PATHS.BIB_DIR, { recursive: true, force: true });
+      console.log(`    - Deleted ${PATHS.BIB_DIR}/`);
+    }
     // `build/` loses its intermediates only: one of the versioned PDFs is a
     // TRACKED artifact, and wiping the whole directory before the render is
     // what used to leave the committed document missing after a failed build.
@@ -515,6 +633,49 @@ export class MetadataPipeline {
       if (item.abstract) item.abstract = sanitize(item.abstract);
       return item;
     });
+  }
+
+  /**
+   * The bibliography emission of ONE run (spec §2b): the single record store
+   * always, plus — in a DECLARED multi-artifact repository — one generated
+   * `.bib` per artifact holding exactly the records that artifact's source
+   * cites.
+   */
+  private syncBibliographies(items: CslItem[]): void {
+    // Generate BibLaTeX from CSL (not BibTeX, since we use biber backend).
+    // The renderer itself lives in `renderBiblatex` below and is shared by
+    // every emission, so the whole store and each per-artifact subset carry
+    // the same field order, the same CSL-id key rewrite and the same
+    // verbatim free-text payloads.
+    const pkg = JSON.parse(readFileSync('package.json', 'utf8')) as PackageJson;
+    const artifacts = resolveCitationArtifacts(pkg);
+
+    this.syncBibtex(items);
+
+    // Transition default (spec §5): ONE artifact means today's single file at
+    // today's path with today's bytes — and nothing else under `src/`, since
+    // `cleanup` already removed any per-artifact directory.
+    if (artifacts === undefined || artifacts.length === 1) return;
+
+    // Declared repository (spec §2b): ONE generated bibliography per
+    // artifact, holding exactly the records that artifact's own source cites.
+    mkdirSync(PATHS.BIB_DIR, { recursive: true });
+    for (const artifact of artifacts) {
+      const cited = citedKeys(readFileSync(artifact.source, 'utf8'));
+      const missing = [...cited].filter((key) => !items.some((item) => String(item.id) === key));
+      if (missing.length > 0) {
+        throw new Error(
+          `${artifact.source} cites key(s) with no record in ${PATHS.CSL}: ${missing.join(', ')} — ` +
+            `the artifact's bibliography would render them as undefined`
+        );
+      }
+      const subset = items.filter((item) => cited.has(String(item.id)));
+      const path = `${PATHS.BIB_DIR}/${artifact.id}.bib`;
+      writeFileSync(path, this.renderBiblatex(subset));
+      console.log(
+        `  ✓ ${path} generated (${subset.length} of ${items.length} records — exactly what ${artifact.source} cites)`
+      );
+    }
   }
 
   /**
@@ -583,10 +744,16 @@ export class MetadataPipeline {
     return bib;
   }
 
+  /**
+   * The single record store: every record of `citation.csl.json`, rendered
+   * by `renderBiblatex` above and written to the one family-wide path.
+   * Every emission mode starts here — the default build writes only this, a
+   * declared repository writes this plus one subset per artifact.
+   */
   private syncBibtex(items: CslItem[]): void {
     const bib = this.renderBiblatex(items);
     writeFileSync(PATHS.BIB, bib);
-    console.log(`  ✓ ${PATHS.BIB} generated.`);
+    console.log(`  ✓ ${PATHS.BIB} generated (${items.length} records).`);
   }
 
   /**
